@@ -1,6 +1,4 @@
-## T3012 - Administration des réseaux (Pratique)
-
-**Wiki du groupe n°24**
+**Wiki du groupe n°24 pour le cours T3012 - Administration des réseaux (Pratique)**
 
 **Contributeurs :**
 * NEUT Hugo (hneut202216)
