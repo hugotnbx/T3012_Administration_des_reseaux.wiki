@@ -145,7 +145,34 @@ Voici les étapes réalisées pour créer un nouveau volume ZFS :
 
 ## 9. Téléchargement d'une image Linux pour l'installation de machines virtuelles
 
-## 10. Installation de machines virtuelles
+## 10. Création et configuration des machines virtuelles
+
+### Création
+
+Nous allons créer 3 machines virtuelles : 
+* VM0 qui sera connecté au réseau vmbr0, vmbr1 et vmbr2
+* VM1 qui sera connecté au réseau vmbr1
+* VM2 qui sera connecté au réseau vmbr2
+
+_Pour la machine virtuelle VM0, le vmbr0 est l'accès vers internet. Comme cette machine virtuelle est la seule à avoir une interface connectée directement à internet, elle servira de routeur aux 2 autres machines virtuelles pour qu'elles puissent elles aussi accéder à internet._
+
+Voici les paramètres de configuration pour l'interface dans le réseau vmbr0 : 
+* IP : 172.16.0.124
+* Passerelle : 172.16.0.1
+
+Nous avons créés et configurées les 3 machines virtuelles en appliquant la procédure se trouvant à [ce lien](test).
+
+Les machines virtuelles VM1 et VM2 ne nécessitent pas plus de configuration. Cependant, nous avons seulement pu réaliser la configuration IP d'une seule des trois interfaces de la VM0. 
+
+### Configuration de VM0
+
+Pour VM0, nous devons donc encore configurer les interfaces dans les réseaux vmbr1 et vmbr2. Pour se faire, nous nous rendons dans l'onglet "Console" de la machine virtuelle et nous nous connectons. 
+
+**Paramètres de connexion :**
+* Identifiant : root
+* Mot de passe : Notre mot de passe
+
+Une fois connecté, nous pouvons aller modifier le fichier de configuration des interfaces se trouvant au chemin "/etc/network/interfaces" en utilisant la commande `nano /etc/network/interfaces`
 
 # Schéma réseau final
 
