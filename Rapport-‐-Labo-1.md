@@ -1,4 +1,6 @@
-# Connexion sur l'interface graphique de [l'hyperviseur Proxmox n°2](https://hyp-02.lssystem.be/#v1:0:=node%2Fhyp-02:4:::::::)
+# Connexion sur l'interface graphique de l'hyperviseur Proxmox
+
+Pour commencer ce Labo, on se connecte via un navigateur web à l'interface graphique de [l'hyperviseur Proxmox n°2](https://hyp-02.lssystem.be/#v1:0:=node%2Fhyp-02:4:::::::).
 
 **Paramètres de connexion :** 
 * Identifiant : stu24
@@ -50,6 +52,14 @@ Nous effectuons donc une connexion RDP depuis l'application "Connexion Bureau à
 Il est possible de recevoir un message d'avertissement qui dit qu'il est impossible de vérifier l'identité de l'ordinateur distant, il faut simplement appuyer sur "Oui" pour pouvoir se connecter.
 
 ![Capture d'écran 2024-10-21 090515](https://github.com/user-attachments/assets/99553b55-d674-440d-be6a-3bbe7a4e1548)
+
+On se connecte à distance au jump de l'hyperviseur n°2.
+
+**Paramètres de connexion :**
+* Identifiant : stu24
+* Mot de passe : Test1234
+
+![Capture d'écran 2024-10-21 104127](https://github.com/user-attachments/assets/a63634e8-ff46-4e1b-af9b-5ce315f55b84)
 
 # Schéma réseau final
 
