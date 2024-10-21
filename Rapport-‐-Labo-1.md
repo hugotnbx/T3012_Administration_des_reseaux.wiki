@@ -68,8 +68,9 @@ Une fois connecté en RDP, nous devons nous connecter à l'interface graphique d
 **Paramètres de connexion :**
 * Identifiant : root
 * Mot de passe : Notre mot de passe (celui crée lors de l'installation de Proxmox)
-* Serveur d'authentification : Proxmox VE
+* Serveur d'authentification : Linux PAM
 
+![Capture d'écran 2024-10-21 112144](https://github.com/user-attachments/assets/662bdf76-0688-4d81-b4a8-1972b2f594ab)
 
 # Schéma réseau final
 
