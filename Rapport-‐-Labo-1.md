@@ -61,6 +61,16 @@ On se connecte à distance au jump de l'hyperviseur n°2.
 
 ![Capture d'écran 2024-10-21 104127](https://github.com/user-attachments/assets/a63634e8-ff46-4e1b-af9b-5ce315f55b84)
 
+# Connexion à l'interface graphique de l'hyperviseur
+
+Une fois connecté en RDP, nous devons nous connecter à l'interface graphique de Proxmox. Pour se faire, il faut ouvrir un navigateur web et aller à l'adresse https://172.16.0.24:8006 qui correspond à l'adresse IP de la machine virtuelle qui accueille l'hyperviseur Proxmox.
+
+**Paramètres de connexion :**
+* Identifiant : root
+* Mot de passe : Notre mot de passe (celui crée lors de l'installation de Proxmox)
+* Serveur d'authentification : Proxmox VE
+
+
 # Schéma réseau final
 
 Voici un schéma représentant le réseau que nous obtenons après avoir réalisé le Labo 1 :
