@@ -9,7 +9,7 @@ Pour commencer ce Labo, on se connecte via un navigateur web à l'interface grap
 
 ![Capture d'écran 2024-10-21 081922](https://github.com/user-attachments/assets/fb5426db-dde9-418d-bbed-d9d646008fc6)
 
-Après la connexion, il est possible d'avoir un message d'avertissement (voir image ci-dessous) qui dit que nous n'avons pas d'abonnement valide. C'est normal, il faut juste appuyer sur OK et ne pas s'en occuper. 
+Après la connexion, il est possible d'avoir un message d'avertissement qui dit que nous n'avons pas d'abonnement valide. C'est normal, il faut juste appuyer sur OK et ne pas s'en occuper. 
 
 ![Capture d'écran 2024-10-21 082037](https://github.com/user-attachments/assets/54533fab-7eba-454b-be42-13a430c844a8)
 
@@ -71,6 +71,10 @@ Une fois connecté en RDP, nous devons nous connecter à l'interface graphique d
 * Serveur d'authentification : Linux PAM
 
 ![Capture d'écran 2024-10-21 112144](https://github.com/user-attachments/assets/662bdf76-0688-4d81-b4a8-1972b2f594ab)
+
+Comme vu auparavant, il est possible d'avoir un message d'avertissement qui dit que nous n'avons pas d'abonnement valide. C'est normal, il faut juste appuyer sur OK et ne pas s'en occuper. 
+
+![Capture d'écran 2024-10-21 082037](https://github.com/user-attachments/assets/54533fab-7eba-454b-be42-13a430c844a8)
 
 # Schéma réseau final
 
