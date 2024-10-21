@@ -151,4 +151,4 @@ Voici les étapes réalisées pour créer un nouveau volume ZFS :
 
 Voici un schéma représentant le réseau que nous obtenons après avoir réalisé le Labo 1 :
 
-![Réseau final VMs](https://github.com/user-attachments/assets/962c7565-47a8-4fbe-8d91-542801bd26ef)
+![Capture d'écran 2024-10-21 214959](https://github.com/user-attachments/assets/c28f5098-851f-48e3-85e0-d06ca26affb6)
