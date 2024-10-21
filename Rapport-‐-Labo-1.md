@@ -15,7 +15,7 @@ Après la connexion, il est possible d'avoir un message d'avertissement qui dit 
 
 # Lancement de la machine virtuelle 
 
-Une fois connecté, on peut trouver la machine virtuelle hyp-stu-241 (machine virtuelle du groupe n°24 pour le Labo 1) dans l'hyperviseur n°2. En cliquant dessus, dans le menu "Console", on peut appuyer sur le bouton "Start Now" pour démarrer la machine virtuelle.
+Une fois connecté, on peut trouver la machine virtuelle hyp-stu-241 (machine virtuelle du groupe n°24 pour le Labo 1) dans l'hyperviseur n°2. En cliquant dessus, dans l'onglet "Console", on peut appuyer sur le bouton "Start Now" pour démarrer la machine virtuelle.
 
 ![Capture d'écran 2024-10-21 083558](https://github.com/user-attachments/assets/2c141355-28f9-4536-8105-71594a5af264)
 
@@ -75,6 +75,33 @@ Une fois connecté en RDP, nous devons nous connecter à l'interface graphique d
 Comme vu auparavant, il est possible d'avoir un message d'avertissement qui dit que nous n'avons pas d'abonnement valide. C'est normal, il faut juste appuyer sur OK et ne pas s'en occuper. 
 
 ![Capture d'écran 2024-10-21 082037](https://github.com/user-attachments/assets/54533fab-7eba-454b-be42-13a430c844a8)
+
+# Création de nouveaux bridges
+
+Une fois connecté, nous pouvons accéder à notre hyperviseur. Nous allons créer 2 nouveaux Linux Bridge pour lesquels nous allons garder les paramètres par défaut et qui nous serviront plus tard. Pour se faire, nous allons dans l'onglet "System" puis dans l'onglet "Network" de notre hyperviseur. Voici les étapes réalisées pour créer un nouveau Linux Bridge : 
+
+1) Appuyer sur le bouton "Create"
+2) Choisir "Linux Bridge"
+3) Choisir le nom du Bridge (vmbr1 pour le premier et vmbr2 pour le second)
+4) Appuyer sur le bouton "Create" pour créer le Bridge
+5) Appuyer sur le bouton "Apply configuration" pour appliquer les changements effectués
+
+![Capture d'écran 2024-10-21 130106](https://github.com/user-attachments/assets/aa43a7ac-70cf-4255-b65e-63c9c6b43741)
+
+# Création d'un volume ZFS
+
+Nous allons ensuite créer un volume ZFS en niveau de RAID 1 à partir de 2 disques déjà existants. Pour se faire, nous allons dans l'onglet "Disks" puis dans l'onglet "ZFS". Voici les étapes réalisées pour créer un nouveau volume ZFS : 
+
+1) Appuyer sur le bouton "Create: ZFS"
+2) Choisir le nom du volume
+3) Choisir l'option "Mirror" au niveau de RAID (Mirror = RAID 1)
+4) Sélectionner les 2 disques déjà existants pour les utiliser en miroir dans le volume
+
+![Capture d'écran 2024-10-21 133216](https://github.com/user-attachments/assets/81804ef0-b6fc-4c67-b54e-10ba8dcd74a6)
+
+# Téléchargement d'une image Linux pour l'installation de machines virtuelles
+
+# Installation de machines virtuelles
 
 # Schéma réseau final
 
