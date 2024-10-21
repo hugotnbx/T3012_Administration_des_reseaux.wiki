@@ -1,4 +1,10 @@
-# Connexion sur l'interface graphique de l'hyperviseur Proxmox
+# Contexte
+
+Ce rapport explique en détails la procédure à suivre pour réaliser le Labo 1 du cours T3012 - Administration des réseaux (Pratique).
+
+# Procédure
+
+## 1. Connexion sur l'interface graphique de l'hyperviseur Proxmox
 
 Pour commencer ce Labo, on se connecte via un navigateur web à l'interface graphique de [l'hyperviseur Proxmox n°2](https://hyp-02.lssystem.be/#v1:0:=node%2Fhyp-02:4:::::::).
 
@@ -13,13 +19,13 @@ Après la connexion, il est possible d'avoir un message d'avertissement qui dit 
 
 ![Capture d'écran 2024-10-21 082037](https://github.com/user-attachments/assets/54533fab-7eba-454b-be42-13a430c844a8)
 
-# Lancement de la machine virtuelle 
+## 2. Lancement de la machine virtuelle 
 
 Une fois connecté, on peut trouver la machine virtuelle hyp-stu-241 (machine virtuelle du groupe n°24 pour le Labo 1) dans l'hyperviseur n°2. En cliquant dessus, dans l'onglet "Console", on peut appuyer sur le bouton "Start Now" pour démarrer la machine virtuelle.
 
 ![Capture d'écran 2024-10-21 083558](https://github.com/user-attachments/assets/2c141355-28f9-4536-8105-71594a5af264)
 
-# Installation de Proxmox
+## 3. Installation de Proxmox
 
 Pour pouvoir utiliser un hyperviseur Proxmox sur lequel nous pourrons ensuite créer nos propres machines virtuelles, il faut d'abord l'installer. Nous allons le faire via le GUI.
 
@@ -67,7 +73,7 @@ _Attention : il faut bien faire attention de choisir l'interface connecté au Br
 
 ![Capture d'écran 2024-10-21 150416](https://github.com/user-attachments/assets/a1e2ff1c-bbcf-4652-a60e-2b045d9db6f0)
 
-# Connexion à la machine virtuelle
+## 4. Connexion à la machine virtuelle
 
 **Paramètres de connexion :**
 * Identifiant : root
@@ -77,7 +83,7 @@ Une fois connecté, on peut se rendre sur l'interface graphique de Proxmox via l
 
 ![Capture d'écran 2024-10-21 084507](https://github.com/user-attachments/assets/0eaee667-8645-4692-b257-5ff8a6a7615f)
 
-# Connexion RDP
+## 5. Connexion RDP
 
 Nous effectuons donc une connexion RDP depuis l'application "Connexion Bureau à distance" sur l'adresse 193.190.65.82:33892.
 
@@ -95,7 +101,7 @@ On se connecte à distance au jump de l'hyperviseur n°2.
 
 ![Capture d'écran 2024-10-21 104127](https://github.com/user-attachments/assets/a63634e8-ff46-4e1b-af9b-5ce315f55b84)
 
-# Connexion à l'interface graphique de l'hyperviseur
+## 6. Connexion à l'interface graphique de l'hyperviseur
 
 Une fois connecté en RDP, nous devons nous connecter à l'interface graphique de Proxmox. Pour se faire, il faut ouvrir un navigateur web et aller à l'adresse https://172.16.0.24:8006 qui correspond à l'adresse IP de la machine virtuelle qui accueille l'hyperviseur Proxmox.
 
@@ -110,9 +116,11 @@ Comme vu auparavant, il est possible d'avoir un message d'avertissement qui dit 
 
 ![Capture d'écran 2024-10-21 082037](https://github.com/user-attachments/assets/54533fab-7eba-454b-be42-13a430c844a8)
 
-# Création de nouveaux bridges
+## 7. Création de nouveaux bridges
 
-Une fois connecté, nous pouvons accéder à notre hyperviseur. Nous allons créer 2 nouveaux Linux Bridge pour lesquels nous allons garder les paramètres par défaut et qui nous serviront plus tard. Pour se faire, nous allons dans l'onglet "System" puis dans l'onglet "Network" de notre hyperviseur. Voici les étapes réalisées pour créer un nouveau Linux Bridge : 
+Une fois connecté, nous pouvons accéder à notre hyperviseur. Nous allons créer 2 nouveaux Linux Bridge pour lesquels nous allons garder les paramètres par défaut et qui nous serviront plus tard. Pour se faire, nous allons dans l'onglet "System" puis dans l'onglet "Network" de notre hyperviseur.
+
+Voici les étapes réalisées pour créer un nouveau Linux Bridge : 
 
 1) Appuyer sur le bouton "Create"
 2) Choisir "Linux Bridge"
@@ -122,9 +130,11 @@ Une fois connecté, nous pouvons accéder à notre hyperviseur. Nous allons cré
 
 ![Capture d'écran 2024-10-21 130106](https://github.com/user-attachments/assets/aa43a7ac-70cf-4255-b65e-63c9c6b43741)
 
-# Création d'un volume ZFS
+## 8. Création d'un volume ZFS
 
-Nous allons ensuite créer un volume ZFS en niveau de RAID 1 à partir de 2 disques déjà existants. Pour se faire, nous allons dans l'onglet "Disks" puis dans l'onglet "ZFS". Voici les étapes réalisées pour créer un nouveau volume ZFS : 
+Nous allons ensuite créer un volume ZFS en niveau de RAID 1 à partir de 2 disques déjà existants. Pour se faire, nous allons dans l'onglet "Disks" puis dans l'onglet "ZFS". 
+
+Voici les étapes réalisées pour créer un nouveau volume ZFS : 
 
 1) Appuyer sur le bouton "Create: ZFS"
 2) Choisir le nom du volume
@@ -133,9 +143,9 @@ Nous allons ensuite créer un volume ZFS en niveau de RAID 1 à partir de 2 disq
 
 ![Capture d'écran 2024-10-21 133216](https://github.com/user-attachments/assets/81804ef0-b6fc-4c67-b54e-10ba8dcd74a6)
 
-# Téléchargement d'une image Linux pour l'installation de machines virtuelles
+## 9. Téléchargement d'une image Linux pour l'installation de machines virtuelles
 
-# Installation de machines virtuelles
+## 10. Installation de machines virtuelles
 
 # Schéma réseau final
 
