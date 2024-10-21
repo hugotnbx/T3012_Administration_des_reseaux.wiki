@@ -27,21 +27,27 @@ Une fois connecté, on peut trouver la machine virtuelle hyp-stu-241 (machine vi
 
 ## 3. Installation de Proxmox
 
-Nous avons installer Proxmox en suivant la procédure complète se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-de-Proxmox)
+Une fois la machine virtuelle démarrée, nous allons installer Proxmox sur celle-ci afin d'ensuite pouvoir l'utiliser comme hyperviseur. 
+
+Nous avons installer Proxmox en suivant la procédure complète se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-de-Proxmox).
 
 ## 4. Connexion à la machine virtuelle
+
+Une fois l'installation de Proxmox terminée, nous pouvons nous connectés à la machine virtuelle.
 
 **Paramètres de connexion :**
 * Identifiant : root
 * Mot de passe : Notre mot de passe
 
-Une fois connecté, on peut se rendre sur l'interface graphique de Proxmox via l'adresse IP de la machine virtuelle dans un navigateur web. Pour notre groupe, nous irons donc à l'adresse https://172.16.0.24:8006. Pour se faire, nous devons nous connecter à distance via une machine qui se trouve dans le LAN du laboratoire (eduroam). 
+Une fois connecté, on peut se rendre sur l'interface graphique de Proxmox via l'adresse IP de la machine virtuelle dans un navigateur web. Pour notre groupe, nous irons donc à l'adresse https://172.16.0.24:8006. Pour se faire, nous devons nous connecter à distance en RDP via une machine qui se trouve dans le LAN du laboratoire. 
+
+_Attention : pour que la connexion en RDP fonctionne, il faut impérativement être soit sur une machine EPHEC, soit sur une machine personnelle mais qui est connectée au réseau "eduroam" de l'EPHEC._
 
 ![Capture d'écran 2024-10-21 084507](https://github.com/user-attachments/assets/0eaee667-8645-4692-b257-5ff8a6a7615f)
 
 ## 5. Connexion RDP
 
-Nous effectuons donc une connexion RDP depuis l'application "Connexion Bureau à distance" sur l'adresse 193.190.65.82:33892.
+Pour effectuer la connexion RDP, nous ouvrons l'application (sur notre machine) "Connexion Bureau à distance" et nous nous connectons sur l'adresse 193.190.65.82:33892.
 
 ![Capture d'écran 2024-10-21 090502](https://github.com/user-attachments/assets/725d8c0f-48bc-4feb-8d77-adc1d2a72cb3)
 
