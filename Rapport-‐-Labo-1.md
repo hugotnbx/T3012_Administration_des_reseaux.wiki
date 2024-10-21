@@ -4,7 +4,7 @@ Pour commencer ce Labo, on se connecte via un navigateur web à l'interface grap
 
 **Paramètres de connexion :** 
 * Identifiant : stu24
-* Mot de passe : Le mot de passe que nous avons changé pour des raisons de sécurité ("Test1234" à la première connexion)
+* Mot de passe : Notre mot de passe ("Test1234" à la première connexion)
 * Serveur d'authentification : Proxmox VE
 
 ![Capture d'écran 2024-10-21 081922](https://github.com/user-attachments/assets/fb5426db-dde9-418d-bbed-d9d646008fc6)
