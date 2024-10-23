@@ -122,6 +122,8 @@ Voici les paramètres de configuration pour l'interface dans le réseau vmbr0 :
 * IP : 172.16.0.124
 * Passerelle : 172.16.0.1
 
+_Attention : Pour la machine virtuelle VM0, on ne pourra réaliser la configuration IP que pour une seule des trois interfaces. Il faut configurer celle connecté au vmbr0, sinon il est possible de rencontrer des problèmes avec "apt" plus tard dans le Labo et de devoir réinstaller toute la machine virtuelle._
+
 Nous avons créés et configurées les 3 machines virtuelles en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Cr%C3%A9ation-et-configuration-d'une-machine-virtuelle-dans-Proxmox).
 
 Les machines virtuelles VM1 et VM2 ne nécessitent pas plus de configuration. Cependant, nous avons seulement pu réaliser la configuration IP d'une seule des trois interfaces de la VM0. 
@@ -134,7 +136,9 @@ Pour VM0, nous devons donc encore configurer les interfaces dans les réseaux vm
 * Identifiant : root
 * Mot de passe : Notre mot de passe
 
-Une fois connecté, nous pouvons aller modifier le fichier de configuration des interfaces se trouvant au chemin "/etc/network/interfaces" en utilisant la commande `nano /etc/network/interfaces`
+Une fois connecté, nous pouvons aller modifier le fichier de configuration des interfaces se trouvant au chemin "/etc/network/interfaces" en utilisant la commande : 
+
+`nano /etc/network/interfaces`
 
 # Schéma réseau final
 
