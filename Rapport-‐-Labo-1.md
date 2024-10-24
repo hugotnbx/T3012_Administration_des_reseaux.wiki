@@ -117,7 +117,7 @@ Ensuite, nous appuyons sur le bouton "Download" et nous attendons que l'image se
 
 ![Capture d'écran 2024-10-24 082851](https://github.com/user-attachments/assets/3bb5209b-0978-431c-8d93-3ba2cdccbd92)
 
-_Pour ce labo, nous avons utilisé l'image Debian version 12.7.0_
+_Pour ce labo, nous avons utilisé l'image Debian version 12.7.0._
 
 ## 10. Création des machines virtuelles
 
