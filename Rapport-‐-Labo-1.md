@@ -168,7 +168,7 @@ Nous ajoutons les interfaces ens19 et ens20 qui sont respectivement dans les ré
 
 _Après avoir fait cela, la VM0 peut faire de la communication IP avec la VM1, la VM2 et Internet. Cependant, VM1 et VM2 ne peuvent ni communiquer entre eux, ni communiquer avec Internet._
 
-## Activation de l'IP forwarding sur VM0
+## 12. Activation de l'IP forwarding sur VM0
 
 Pour que les VM1 et VM2 puissent communiquer ensemble, nous devons activé le forwarding IPv4 sur la VM0 qui sert de routeur pour les 2 autres machines virtuelles. Pour se faire, nous allons modifier le fichier de configuration système se trouvant au chemin "/etc/sysctl.conf" en utilisant la commande : 
 
@@ -192,7 +192,7 @@ _Screenshot d'un ping de VM1 vers VM2._
 
 _Screenshot d'un ping de VM2 vers VM1._
 
-## Configuration de la NAT sur VM0
+## 13. Configuration de la NAT sur VM0
 
 Pour que les VM1 et VM2 puissent communiquer avec Internet, nous devons activer la NAT sur la VM0. Pour configurer la NAT, nous allons utiliser "iptables".
 
