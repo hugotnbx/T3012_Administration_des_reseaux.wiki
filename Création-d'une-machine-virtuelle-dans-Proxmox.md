@@ -23,7 +23,7 @@ Dans la partie "OS", nous choisissons l'image ISO que nous souhaitons utiliser p
 
 ## System
 
-Dans la partie "System", on garde les paramètres par défaut.
+Dans la partie "System", nous gardons les paramètres par défaut.
 
 ![Capture d'écran 2024-10-24 084436](https://github.com/user-attachments/assets/414d8cbe-5d94-49ff-888b-7662bb30464e)
 
@@ -35,13 +35,13 @@ Dans la partie "Disks", nous changeons la taille du disque à 4 GiB maximum. Pou
 
 ## CPU
 
-Dans la partie "CPU", on garde les paramètres par défaut.
+Dans la partie "CPU", nous gardons les paramètres par défaut.
 
 ![Capture d'écran 2024-10-24 084504](https://github.com/user-attachments/assets/386c0879-b07a-4eab-a8c7-5c23a97fecdb)
 
 ## Memory
 
-Dans la partie "Memory", on garde les paramètres par défaut.
+Dans la partie "Memory", nous gardons les paramètres par défaut.
 
 ![Capture d'écran 2024-10-24 084518](https://github.com/user-attachments/assets/7011784a-5997-4615-8f83-5d725bec3a42)
 
