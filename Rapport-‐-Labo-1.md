@@ -122,9 +122,9 @@ _Pour ce labo, nous avons utilisé l'image Debian version 12.7.0._
 ## 10. Création des machines virtuelles
 
 Nous allons créer 3 machines virtuelles : 
-* VM0 qui sera connecté aux Bridges vmbr0, vmbr1 et vmbr2
-* VM1 qui sera connecté au Bridge vmbr1
-* VM2 qui sera connecté au Bridge vmbr2
+* VM0 qui sera connectée aux Bridges vmbr0, vmbr1 et vmbr2
+* VM1 qui sera connectée au Bridge vmbr1
+* VM2 qui sera connectée au Bridge vmbr2
 
 _Pour la machine virtuelle VM0, le vmbr0 est l'accès vers internet. Comme cette machine virtuelle est la seule à avoir une interface connectée directement à internet, elle servira de routeur aux 2 autres machines virtuelles pour qu'elles puissent elles aussi accéder à internet._
 
