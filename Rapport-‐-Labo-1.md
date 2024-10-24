@@ -168,6 +168,52 @@ Nous ajoutons les interfaces ens19 et ens20 qui sont respectivement dans les ré
 
 _Après avoir fait cela, la VM0 peut faire de la communication IP avec la VM1, la VM2 et Internet. Cependant, VM1 et VM2 ne peuvent ni communiquer entre eux, ni communiquer avec Internet._
 
+## Activation de l'IP forwarding sur VM0
+
+Pour que les VM1 et VM2 puissent communiquer ensemble, nous devons activé le forwarding IPv4 sur la VM0 qui sert de routeur pour les 2 autres machines virtuelles. Pour se faire, nous allons modifier le fichier de configuration système se trouvant au chemin "/etc/sysctl.conf" en utilisant la commande : 
+
+`nano /etc/sysctl.conf`
+
+Dans ce fichier, nous enlevons le commentaire devant la ligne `net.ipv4.ip_forward = 1` afin d'activer l'IP forwarding.
+
+![Capture d'écran 2024-10-24 162406](https://github.com/user-attachments/assets/9f1d71fa-56a3-4fd4-b405-a2de714079d2)
+
+Ensuite, on utilise la commande `sysctl -p` afin d'appliquer les changements réalisés.
+
+![Capture d'écran 2024-10-24 162336](https://github.com/user-attachments/assets/7a6bfc97-aea1-4938-b057-d145b7967fdb)
+
+Une fois cette étape réalisée, toutes les machines virtuelles peuvent faire de la communication IP entre elles.
+
+![Capture d'écran 2024-10-24 162635](https://github.com/user-attachments/assets/cdc03252-fbed-4500-ac41-fceb05a015aa)
+
+_Screenshot d'un ping de VM1 vers VM2._
+
+![Capture d'écran 2024-10-24 162734](https://github.com/user-attachments/assets/7395704b-9060-4f7f-9eb4-f8c44e27187a)
+
+_Screenshot d'un ping de VM2 vers VM1._
+
+## Configuration de la NAT sur VM0
+
+Pour que les VM1 et VM2 puissent communiquer avec Internet, nous devons activer la NAT sur la VM0. Pour configurer la NAT, nous allons utiliser "iptables".
+
+Dans la console de la VM0, nous allons utiliser la commande `iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE` afin de fournir l'accès à Internet aux autres machines virtuelles.
+
+![Capture d'écran 2024-10-24 162520](https://github.com/user-attachments/assets/a8721e86-926e-4a42-bcd0-4ca0fabd7f4f)
+
+Pour que cette règle reste appliquée aux prochains démarrages, nous installons "iptables-persistent" via la commande `apt install iptables-persistent`.
+
+![Capture d'écran 2024-10-24 162533](https://github.com/user-attachments/assets/e01a7cca-1bf6-44f6-868a-3b2944138f06)
+
+Une fois ces étapes réalisées, les machines virtuelles VM1 et VM2 peuvent également effectuer de la communication IP avec Internet.
+
+![Capture d'écran 2024-10-24 162815](https://github.com/user-attachments/assets/fe59c61f-8d74-465b-965f-475a39f10c03)
+
+_Screenshot d'un ping de VM1 vers Internet._
+
+![Capture d'écran 2024-10-24 162752](https://github.com/user-attachments/assets/f0b41584-6de5-45bc-93f6-47026a7ca99e)
+
+_Screenshot d'un ping de VM2 vers Internet._
+
 # Schéma réseau final
 
 Voici un schéma représentant le réseau que nous obtenons après avoir réalisé le Labo 1 :
