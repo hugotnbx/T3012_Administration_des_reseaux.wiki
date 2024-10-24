@@ -21,7 +21,7 @@ Après la connexion, il est possible d'avoir un message d'avertissement qui dit 
 
 ## 2. Lancement de la machine virtuelle 
 
-Une fois connecté, nous pouvons trouver la machine virtuelle hyp-stu-241 (machine virtuelle du groupe n°24 pour le Labo 1) dans l'hyperviseur n°2. En cliquant dessus, dans l'onglet "Console", nous pouvons appuyer sur le bouton "Start Now" pour démarrer la machine virtuelle.
+Une fois connecté, nous pouvons trouver la machine virtuelle "hyp-stu-241" (machine virtuelle du groupe n°24 pour le Labo 1) dans l'hyperviseur n°2. En cliquant dessus, dans l'onglet "Console", nous pouvons appuyer sur le bouton "Start Now" pour démarrer la machine virtuelle.
 
 ![Capture d'écran 2024-10-21 083558](https://github.com/user-attachments/assets/2c141355-28f9-4536-8105-71594a5af264)
 
