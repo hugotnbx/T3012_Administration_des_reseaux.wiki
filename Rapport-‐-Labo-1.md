@@ -55,7 +55,7 @@ Il est possible de recevoir un message d'avertissement qui dit qu'il est impossi
 
 ![Capture d'écran 2024-10-21 090515](https://github.com/user-attachments/assets/99553b55-d674-440d-be6a-3bbe7a4e1548)
 
-On se connecte à distance au jump de l'hyperviseur n°2.
+Ensuite, nous nous connectons à distance au jump de l'hyperviseur n°2.
 
 **Paramètres de connexion :**
 * Identifiant : stu24
