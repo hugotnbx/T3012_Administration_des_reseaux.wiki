@@ -17,7 +17,7 @@ Ensuite, nous choisissons le node dans lequel nous allons créer la machine virt
 
 ## OS
 
-Dans la partie "OS", nous choisissons l'image ISO que nous souhaitons pour créer la machine virtuelle.
+Dans la partie "OS", nous choisissons l'image ISO que nous souhaitons utiliser pour créer la machine virtuelle.
 
 ![Capture d'écran 2024-10-24 084411](https://github.com/user-attachments/assets/a3ba6d66-a49e-4480-a817-457a038ed22e)
 
