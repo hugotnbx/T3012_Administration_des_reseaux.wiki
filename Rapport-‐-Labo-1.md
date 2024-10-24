@@ -134,7 +134,7 @@ Il faut donc lui créer 2 nouvelles interfaces pour les connecter aux deux autre
 
 _Nous répétons cette manoeuvre une deuxième fois pour le Bridge vmbr2._
 
-Nous avons crées les 3 machines virtuelles en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Cr%C3%A9ation-d'une-machine-virtuelle-dans-Proxmox).
+Ensuite, nous avons crées les 3 machines virtuelles en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Cr%C3%A9ation-d'une-machine-virtuelle-dans-Proxmox).
 
 ## 11. Configuration des machines virtuelles
 
@@ -166,15 +166,15 @@ Nous ajoutons les interfaces ens19 et ens20 qui sont respectivement dans les ré
 
 ![Capture d'écran 2024-10-24 164238](https://github.com/user-attachments/assets/c99c59a3-eb26-40b6-8316-a1f3a5ca26c1)
 
-_Après avoir fait cela, la VM0 peut faire de la communication IP avec la VM1, la VM2 et Internet. Cependant, VM1 et VM2 ne peuvent ni communiquer entre eux, ni communiquer avec Internet._
+_Après avoir fait cela, la VM0 peut faire de la communication IP avec la VM1, la VM2 et internet. Cependant, les machines virtuelles VM1 et VM2 ne peuvent ni communiquer entre elles, ni communiquer avec internet._
 
 ## 12. Activation de l'IP forwarding sur VM0
 
-Pour que les VM1 et VM2 puissent communiquer ensemble, nous devons activé le forwarding IPv4 sur la VM0 qui sert de routeur pour les 2 autres machines virtuelles. Pour se faire, nous allons modifier le fichier de configuration système se trouvant au chemin "/etc/sysctl.conf" en utilisant la commande : 
+Pour que VM1 et VM2 puissent communiquer ensemble, nous devons activer le forwarding IPv4 sur la VM0 qui sert de routeur pour les 2 autres machines virtuelles. Pour se faire, nous allons modifier le fichier de configuration système se trouvant au chemin "/etc/sysctl.conf" en utilisant la commande : 
 
 `nano /etc/sysctl.conf`
 
-Dans ce fichier, nous enlevons le commentaire devant la ligne `net.ipv4.ip_forward = 1` afin d'activer l'IP forwarding.
+Dans ce fichier, nous enlevons le "#" devant la ligne `net.ipv4.ip_forward = 1` qui sert a mettre la ligne en commentaire afin d'activer l'IP forwarding.
 
 ![Capture d'écran 2024-10-24 162406](https://github.com/user-attachments/assets/9f1d71fa-56a3-4fd4-b405-a2de714079d2)
 
@@ -194,9 +194,9 @@ _Screenshot d'un ping de VM2 vers VM1._
 
 ## 13. Configuration de la NAT sur VM0
 
-Pour que les VM1 et VM2 puissent communiquer avec Internet, nous devons activer la NAT sur la VM0. Pour configurer la NAT, nous allons utiliser "iptables".
+Pour que les VM1 et VM2 puissent communiquer avec internet, nous devons activer la NAT sur la VM0. Pour configurer la NAT, nous allons utiliser "iptables".
 
-Dans la console de la VM0, nous allons utiliser la commande `iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE` afin de fournir l'accès à Internet aux autres machines virtuelles.
+Dans la console de la VM0, nous allons utiliser la commande `iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE` afin de fournir l'accès à internet aux autres machines virtuelles.
 
 ![Capture d'écran 2024-10-24 162520](https://github.com/user-attachments/assets/a8721e86-926e-4a42-bcd0-4ca0fabd7f4f)
 
@@ -204,15 +204,15 @@ Pour que cette règle reste appliquée aux prochains démarrages, nous installon
 
 ![Capture d'écran 2024-10-24 162533](https://github.com/user-attachments/assets/e01a7cca-1bf6-44f6-868a-3b2944138f06)
 
-Une fois ces étapes réalisées, les machines virtuelles VM1 et VM2 peuvent également effectuer de la communication IP avec Internet.
+Une fois ces étapes réalisées, les machines virtuelles VM1 et VM2 peuvent également effectuer de la communication IP avec internet.
 
 ![Capture d'écran 2024-10-24 162815](https://github.com/user-attachments/assets/fe59c61f-8d74-465b-965f-475a39f10c03)
 
-_Screenshot d'un ping de VM1 vers Internet._
+_Screenshot d'un ping de VM1 vers internet._
 
 ![Capture d'écran 2024-10-24 162752](https://github.com/user-attachments/assets/f0b41584-6de5-45bc-93f6-47026a7ca99e)
 
-_Screenshot d'un ping de VM2 vers Internet._
+_Screenshot d'un ping de VM2 vers internet._
 
 # Schéma réseau final
 
