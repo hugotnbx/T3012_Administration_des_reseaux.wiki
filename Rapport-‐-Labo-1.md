@@ -109,7 +109,7 @@ Voici les étapes réalisées pour créer un nouveau volume ZFS :
 
 Nous allons ensuite ensuite télécharger une image Linux pour créer nos machines virtuelles. Pour se faire, nous nous rendons dans le dossier "Storage" qui se trouve en dessous de notre hyperviseur, puis dans "local (hyp-stu-241)". Nous allons ensuite dans l'onglet "ISO Images" et nous cliquons sur le bouton "Download from URL". 
 
-_Pour ce labo, nous avons utilisé l'image suivante : https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-12.7.0-amd64-netinst.iso_
+_Pour ce labo, nous avons utilisé l'image Debian version 12.7.0_
 
 ![Capture d'écran 2024-10-24 082851](https://github.com/user-attachments/assets/3bb5209b-0978-431c-8d93-3ba2cdccbd92)
 
@@ -161,6 +161,12 @@ Pour VM0, nous devons donc encore configurer les interfaces dans les réseaux vm
 Une fois connecté, nous pouvons aller modifier le fichier de configuration des interfaces se trouvant au chemin "/etc/network/interfaces" en utilisant la commande : 
 
 `nano /etc/network/interfaces`
+
+Nous ajoutons les interfaces ens19 et ens20 qui sont respectivement dans les réseaux vmbr1 et vmbr2 et nous leur attribuons leur adresse IP respective.
+
+![Capture d'écran 2024-10-24 164238](https://github.com/user-attachments/assets/c99c59a3-eb26-40b6-8316-a1f3a5ca26c1)
+
+_Après avoir fait cela, la VM0 peut faire de la communication IP avec la VM1, la VM2 et Internet. Cependant, VM1 et VM2 ne peuvent ni communiquer entre eux, ni communiquer avec Internet._
 
 # Schéma réseau final
 
