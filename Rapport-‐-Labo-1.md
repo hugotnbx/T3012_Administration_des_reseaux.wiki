@@ -140,13 +140,13 @@ Ensuite, nous avons créé les 3 machines virtuelles en appliquant la procédure
 
 ### Configuration de VM0, VM1 et VM2
 
-Voici les paramètres de configuration pour l'interface dans le réseau vmbr0 : 
+Voici les paramètres de configuration IP pour l'interface de VM0 qui est liée au Bridge vmbr0 : 
 * IP : 172.16.0.124
 * Passerelle : 172.16.0.1
 
-_Attention : Pour la machine virtuelle VM0, on ne pourra réaliser la configuration IP que pour une seule des trois interfaces. Il faut configurer celle connecté au vmbr0, sinon il est possible de rencontrer des problèmes avec "apt" plus tard dans le Labo et de devoir réinstaller toute la machine virtuelle._
+_Attention : Pour la machine virtuelle VM0, on ne pourra réaliser la configuration IP que pour une seule des trois interfaces lors de l'installation du système d'exploitation de la machine virtuelle. Il faut configurer celle connecté au vmbr0, sinon il est possible de rencontrer des problèmes avec "apt" plus tard dans le Labo et de devoir réinstaller toute la machine virtuelle._
 
-Nous avons configurées les 3 machines virtuelles en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-du-syst%C3%A8me-d'exploitation-d'une-machine-virtuelle).
+Nous avons installé le système d'exploitation de chaque machine virtuelle en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-du-syst%C3%A8me-d'exploitation-d'une-machine-virtuelle).
 
 Les machines virtuelles VM1 et VM2 ne nécessitent pas plus de configuration. Cependant, nous avons seulement pu réaliser la configuration IP d'une seule des trois interfaces de la VM0. 
 
