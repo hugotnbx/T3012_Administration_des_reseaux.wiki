@@ -109,15 +109,15 @@ Voici les étapes réalisées pour créer un nouveau volume ZFS :
 
 Nous allons ensuite ensuite télécharger une image Linux pour créer nos machines virtuelles. Pour se faire, nous nous rendons dans le dossier "Storage" qui se trouve en dessous de notre hyperviseur, puis dans "local (hyp-stu-241)". Nous allons ensuite dans l'onglet "ISO Images" et nous cliquons sur le bouton "Download from URL". 
 
-_Pour ce labo, nous avons utilisé l'image Debian version 12.7.0_
-
-![Capture d'écran 2024-10-24 082851](https://github.com/user-attachments/assets/3bb5209b-0978-431c-8d93-3ba2cdccbd92)
-
 Voici les champs à remplir : 
 * URL : https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-12.7.0-amd64-netinst.iso
 * File name : debian-12.7.0-amd64-netinst.iso
 
 Ensuite, nous appuyons sur le bouton "Download" et nous attendons que l'image se télécharge. Une fois l'image téléchargée, nous pouvons créer nos machines virtuelles.
+
+![Capture d'écran 2024-10-24 082851](https://github.com/user-attachments/assets/3bb5209b-0978-431c-8d93-3ba2cdccbd92)
+
+_Pour ce labo, nous avons utilisé l'image Debian version 12.7.0_
 
 ## 10. Création des machines virtuelles
 
