@@ -29,7 +29,7 @@ Dans la partie "System", nous gardons les paramètres par défaut.
 
 ## Disks
 
-Dans la partie "Disks", nous changeons la taille du disque à 4 GiB maximum. Pour les autres paramètres, on garde les valeurs par défaut.
+Dans la partie "Disks", nous changeons la taille du disque à 4 GiB maximum. Pour les autres paramètres, nous gardons les valeurs par défaut.
 
 ![Capture d'écran 2024-10-24 084454](https://github.com/user-attachments/assets/dd69404f-592c-472e-927d-abde71d63270)
 
