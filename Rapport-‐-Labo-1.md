@@ -107,9 +107,19 @@ Voici les étapes réalisées pour créer un nouveau volume ZFS :
 
 ## 9. Téléchargement d'une image Linux pour l'installation de machines virtuelles
 
-## 10. Création et configuration des machines virtuelles
+Nous allons ensuite ensuite télécharger une image Linux pour créer nos machines virtuelles. Pour se faire, nous nous rendons dans le dossier "Storage" qui se trouve en dessous de notre hyperviseur, puis dans "local (hyp-stu-241)". Nous allons ensuite dans l'onglet "ISO Images" et nous cliquons sur le bouton "Download from URL". 
 
-### Création
+_Pour ce labo, nous avons utilisé l'image suivante : https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-12.7.0-amd64-netinst.iso_
+
+![Capture d'écran 2024-10-24 082851](https://github.com/user-attachments/assets/3bb5209b-0978-431c-8d93-3ba2cdccbd92)
+
+Voici les champs à remplir : 
+* URL : https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-12.7.0-amd64-netinst.iso
+* File name : debian-12.7.0-amd64-netinst.iso
+
+Ensuite, nous appuyons sur le bouton "Download" et nous attendons que l'image se télécharge. Une fois l'image téléchargée, nous pouvons créer nos machines virtuelles.
+
+## 10. Création des machines virtuelles
 
 Nous allons créer 3 machines virtuelles : 
 * VM0 qui sera connecté au réseau vmbr0, vmbr1 et vmbr2
@@ -118,13 +128,21 @@ Nous allons créer 3 machines virtuelles :
 
 _Pour la machine virtuelle VM0, le vmbr0 est l'accès vers internet. Comme cette machine virtuelle est la seule à avoir une interface connectée directement à internet, elle servira de routeur aux 2 autres machines virtuelles pour qu'elles puissent elles aussi accéder à internet._
 
+Il faut donc lui créer 2 nouvelles interfaces pour les connecter aux deux autres machines virtuelles. Pour se faire, nous allons dans l'onglet "Hardware" de la machine virtuelle, et nous appuyons sur le bouton "Add". Nous sélectionnons ensuite le Bridge dans lequel nous voulons ajouter l'interface. 
+
+![Capture d'écran 2024-10-24 083243](https://github.com/user-attachments/assets/a4633185-cf20-43c9-8cac-4b93e1c0fed2)
+
+_Nous répétons cette manoeuvre une deuxième fois pour le Bridge vmbr2._
+
+## 11. Configuration des machines virtuelles
+
 Voici les paramètres de configuration pour l'interface dans le réseau vmbr0 : 
 * IP : 172.16.0.124
 * Passerelle : 172.16.0.1
 
 _Attention : Pour la machine virtuelle VM0, on ne pourra réaliser la configuration IP que pour une seule des trois interfaces. Il faut configurer celle connecté au vmbr0, sinon il est possible de rencontrer des problèmes avec "apt" plus tard dans le Labo et de devoir réinstaller toute la machine virtuelle._
 
-Nous avons créés et configurées les 3 machines virtuelles en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Cr%C3%A9ation-et-configuration-d'une-machine-virtuelle-dans-Proxmox).
+Nous avons configurées les 3 machines virtuelles en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Configuration-d'une-machine-virtuelle-dans-Proxmox).
 
 Les machines virtuelles VM1 et VM2 ne nécessitent pas plus de configuration. Cependant, nous avons seulement pu réaliser la configuration IP d'une seule des trois interfaces de la VM0. 
 
