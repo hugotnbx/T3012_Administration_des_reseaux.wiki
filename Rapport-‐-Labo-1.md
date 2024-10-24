@@ -134,7 +134,7 @@ Il faut donc lui créer 2 nouvelles interfaces pour les connecter aux deux autre
 
 _Nous répétons cette manoeuvre une deuxième fois pour le Bridge vmbr2._
 
-Ensuite, nous avons crées les 3 machines virtuelles en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Cr%C3%A9ation-d'une-machine-virtuelle-dans-Proxmox).
+Ensuite, nous avons créé les 3 machines virtuelles en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Cr%C3%A9ation-d'une-machine-virtuelle-dans-Proxmox).
 
 ## 11. Configuration des machines virtuelles
 
