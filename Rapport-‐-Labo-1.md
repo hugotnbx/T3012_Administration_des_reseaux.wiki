@@ -47,7 +47,7 @@ _Attention : pour que la connexion en RDP fonctionne, il faut impérativement ê
 
 ## 5. Connexion RDP
 
-Pour effectuer la connexion RDP, nous ouvrons l'application (sur notre machine) "Connexion Bureau à distance" et nous nous connectons sur l'adresse 193.190.65.82:33892.
+Pour effectuer la connexion RDP, nous ouvrons l'application (sur notre machine) "Connexion Bureau à distance" et nous nous connectons sur l'adresse "193.190.65.82:33892".
 
 ![Capture d'écran 2024-10-21 090502](https://github.com/user-attachments/assets/725d8c0f-48bc-4feb-8d77-adc1d2a72cb3)
 
