@@ -194,9 +194,9 @@ _Screenshot d'un ping de VM2 vers VM1._
 
 ## 13. Configuration de la NAT sur VM0
 
-Pour que les VM1 et VM2 puissent communiquer avec internet, nous devons activer la NAT sur la VM0. Pour configurer la NAT, nous allons utiliser "iptables".
+Pour que VM1 et VM2 puissent communiquer avec internet, nous devons activer la NAT sur la VM0. Pour configurer la NAT, nous allons utiliser "iptables".
 
-Dans la console de la VM0, nous allons utiliser la commande `iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE` afin de fournir l'accès à internet aux autres machines virtuelles.
+Dans la console de VM0, nous allons utiliser la commande `iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE` afin de fournir l'accès à internet aux autres machines virtuelles.
 
 ![Capture d'écran 2024-10-24 162520](https://github.com/user-attachments/assets/a8721e86-926e-4a42-bcd0-4ca0fabd7f4f)
 
