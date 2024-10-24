@@ -6,7 +6,7 @@ Ce rapport explique en détails la procédure à suivre pour réaliser le Labo 1
 
 ## 1. Connexion sur l'interface graphique de l'hyperviseur Proxmox
 
-Pour commencer ce Labo, on se connecte via un navigateur web à l'interface graphique de [l'hyperviseur Proxmox n°2](https://hyp-02.lssystem.be/#v1:0:=node%2Fhyp-02:4:::::::).
+Pour commencer ce Labo, nous nous connectons via un navigateur web à l'interface graphique de [l'hyperviseur Proxmox n°2](https://hyp-02.lssystem.be/#v1:0:=node%2Fhyp-02:4:::::::).
 
 **Paramètres de connexion :** 
 * Identifiant : stu24
@@ -21,7 +21,7 @@ Après la connexion, il est possible d'avoir un message d'avertissement qui dit 
 
 ## 2. Lancement de la machine virtuelle 
 
-Une fois connecté, on peut trouver la machine virtuelle hyp-stu-241 (machine virtuelle du groupe n°24 pour le Labo 1) dans l'hyperviseur n°2. En cliquant dessus, dans l'onglet "Console", on peut appuyer sur le bouton "Start Now" pour démarrer la machine virtuelle.
+Une fois connecté, nous pouvons trouver la machine virtuelle hyp-stu-241 (machine virtuelle du groupe n°24 pour le Labo 1) dans l'hyperviseur n°2. En cliquant dessus, dans l'onglet "Console", nous pouvons appuyer sur le bouton "Start Now" pour démarrer la machine virtuelle.
 
 ![Capture d'écran 2024-10-21 083558](https://github.com/user-attachments/assets/2c141355-28f9-4536-8105-71594a5af264)
 
