@@ -39,7 +39,7 @@ Une fois l'installation de Proxmox terminée, nous pouvons nous connectés à la
 * Identifiant : root
 * Mot de passe : Notre mot de passe
 
-Une fois connecté, on peut se rendre sur l'interface graphique de Proxmox via l'adresse IP de la machine virtuelle dans un navigateur web. Pour notre groupe, nous irons donc à l'adresse https://172.16.0.24:8006. Pour se faire, nous devons nous connecter à distance en RDP via une machine qui se trouve dans le LAN du laboratoire. 
+Une fois connecté, on peut se rendre sur l'interface graphique de Proxmox via l'adresse IP de la machine virtuelle dans un navigateur web. Pour notre groupe, nous irons donc à l'adresse https://172.16.0.24:8006. Pour ce faire, nous devons nous connecter à distance en RDP via une machine qui se trouve dans le LAN du laboratoire. 
 
 _Attention : pour que la connexion en RDP fonctionne, il faut impérativement être soit sur une machine EPHEC, soit sur une machine personnelle mais qui est connectée au réseau "eduroam" de l'EPHEC._
 
@@ -65,7 +65,7 @@ Ensuite, nous nous connectons à distance au jump de l'hyperviseur n°2.
 
 ## 6. Connexion à l'interface graphique de l'hyperviseur
 
-Une fois connecté en RDP, nous devons nous connecter à l'interface graphique de Proxmox. Pour se faire, il faut ouvrir un navigateur web et aller à l'adresse https://172.16.0.24:8006 qui correspond à l'adresse IP de la machine virtuelle qui accueille l'hyperviseur Proxmox.
+Une fois connecté en RDP, nous devons nous connecter à l'interface graphique de Proxmox. Pour ce faire, il faut ouvrir un navigateur web et aller à l'adresse https://172.16.0.24:8006 qui correspond à l'adresse IP de la machine virtuelle qui accueille l'hyperviseur Proxmox.
 
 **Paramètres de connexion :**
 * Identifiant : root
@@ -80,7 +80,7 @@ Comme vu auparavant, il est possible d'avoir un message d'avertissement qui dit 
 
 ## 7. Création de nouveaux bridges
 
-Une fois connecté, nous pouvons accéder à notre hyperviseur. Nous allons créer 2 nouveaux Linux Bridge pour lesquels nous allons garder les paramètres par défaut et qui nous serviront plus tard. Pour se faire, nous allons dans l'onglet "System" puis dans l'onglet "Network" de notre hyperviseur.
+Une fois connecté, nous pouvons accéder à notre hyperviseur. Nous allons créer 2 nouveaux Linux Bridge pour lesquels nous allons garder les paramètres par défaut et qui nous serviront plus tard. Pour ce faire, nous allons dans l'onglet "System" puis dans l'onglet "Network" de notre hyperviseur.
 
 Voici les étapes réalisées pour créer un nouveau Linux Bridge : 
 
@@ -94,7 +94,7 @@ Voici les étapes réalisées pour créer un nouveau Linux Bridge :
 
 ## 8. Création d'un volume ZFS
 
-Nous allons ensuite créer un volume ZFS en niveau de RAID 1 à partir de 2 disques déjà existants. Pour se faire, nous allons dans l'onglet "Disks" puis dans l'onglet "ZFS". 
+Nous allons ensuite créer un volume ZFS en niveau de RAID 1 à partir de 2 disques déjà existants. Pour ce faire, nous allons dans l'onglet "Disks" puis dans l'onglet "ZFS". 
 
 Voici les étapes réalisées pour créer un nouveau volume ZFS : 
 
@@ -107,7 +107,7 @@ Voici les étapes réalisées pour créer un nouveau volume ZFS :
 
 ## 9. Téléchargement d'une image Linux pour l'installation de machines virtuelles
 
-Nous allons ensuite ensuite télécharger une image Linux pour créer nos machines virtuelles. Pour se faire, nous nous rendons dans le dossier "Storage" qui se trouve en dessous de notre hyperviseur, puis dans "local (hyp-stu-241)". Nous allons ensuite dans l'onglet "ISO Images" et nous cliquons sur le bouton "Download from URL". 
+Nous allons ensuite ensuite télécharger une image Linux pour créer nos machines virtuelles. Pour ce faire, nous nous rendons dans le dossier "Storage" qui se trouve en dessous de notre hyperviseur, puis dans "local (hyp-stu-241)". Nous allons ensuite dans l'onglet "ISO Images" et nous cliquons sur le bouton "Download from URL". 
 
 Voici les champs à remplir : 
 * URL : https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-12.7.0-amd64-netinst.iso
@@ -128,7 +128,7 @@ Nous allons créer 3 machines virtuelles :
 
 _Pour la machine virtuelle VM0, le vmbr0 est l'accès vers internet. Comme cette machine virtuelle est la seule à avoir une interface connectée directement à internet, elle servira de routeur aux 2 autres machines virtuelles pour qu'elles puissent elles aussi accéder à internet._
 
-Il faut donc lui créer 2 nouvelles interfaces pour les connecter aux deux autres machines virtuelles. Pour se faire, nous allons dans l'onglet "Hardware" de la machine virtuelle, et nous appuyons sur le bouton "Add". Nous sélectionnons ensuite le Bridge dans lequel nous voulons ajouter l'interface. 
+Il faut donc lui créer 2 nouvelles interfaces pour les connecter aux deux autres machines virtuelles. Pour ce faire, nous allons dans l'onglet "Hardware" de la machine virtuelle, et nous appuyons sur le bouton "Add". Nous sélectionnons ensuite le Bridge dans lequel nous voulons ajouter l'interface. 
 
 ![Capture d'écran 2024-10-24 083243](https://github.com/user-attachments/assets/a4633185-cf20-43c9-8cac-4b93e1c0fed2)
 
@@ -148,11 +148,11 @@ _Attention : Pour la machine virtuelle VM0, on ne pourra réaliser la configurat
 
 Nous avons installé le système d'exploitation de chaque machine virtuelle en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-du-syst%C3%A8me-d'exploitation-d'une-machine-virtuelle).
 
-Les machines virtuelles VM1 et VM2 ne nécessitent pas plus de configuration. Cependant, nous avons seulement pu réaliser la configuration IP d'une seule des trois interfaces de la VM0. 
+Les machines virtuelles VM1 et VM2 ne nécessitent pas plus de configuration. Cependant, nous avons seulement pu réaliser la configuration IP d'une seule des trois interfaces de VM0. 
 
 ### Configuration supplémentaire de VM0
 
-Pour VM0, nous devons donc encore configurer les interfaces dans les réseaux vmbr1 et vmbr2. Pour se faire, nous nous rendons dans l'onglet "Console" de la machine virtuelle et nous nous connectons. 
+Pour VM0, nous devons donc encore configurer les interfaces liées aux Bridges vmbr1 et vmbr2. Pour ce faire, nous nous rendons dans l'onglet "Console" de la machine virtuelle et nous nous connectons. 
 
 **Paramètres de connexion :**
 * Identifiant : root
@@ -162,7 +162,7 @@ Une fois connecté, nous pouvons aller modifier le fichier de configuration des 
 
 `nano /etc/network/interfaces`
 
-Nous ajoutons les interfaces ens19 et ens20 qui sont respectivement dans les réseaux vmbr1 et vmbr2 et nous leur attribuons leur adresse IP respective.
+Nous ajoutons les interfaces ens19 et ens20 qui sont respectivement liées aux Bridges vmbr1 et vmbr2 et nous leur attribuons leur adresse IP respective.
 
 ![Capture d'écran 2024-10-24 164238](https://github.com/user-attachments/assets/c99c59a3-eb26-40b6-8316-a1f3a5ca26c1)
 
@@ -170,7 +170,7 @@ _Après avoir fait cela, la VM0 peut faire de la communication IP avec la VM1, l
 
 ## 12. Activation de l'IP forwarding sur VM0
 
-Pour que VM1 et VM2 puissent communiquer ensemble, nous devons activer le forwarding IPv4 sur la VM0 qui sert de routeur pour les 2 autres machines virtuelles. Pour se faire, nous allons modifier le fichier de configuration système se trouvant au chemin "/etc/sysctl.conf" en utilisant la commande : 
+Pour que VM1 et VM2 puissent communiquer ensemble, nous devons activer le forwarding IPv4 sur la VM0 qui sert de routeur pour les deux autres machines virtuelles. Pour ce faire, nous allons modifier le fichier de configuration système se trouvant au chemin "/etc/sysctl.conf" en utilisant la commande : 
 
 `nano /etc/sysctl.conf`
 
