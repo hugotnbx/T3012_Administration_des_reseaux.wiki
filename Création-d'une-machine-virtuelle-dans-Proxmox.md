@@ -47,7 +47,7 @@ Dans la partie "Memory", nous gardons les paramètres par défaut.
 
 ## Network
 
-Dans la partie "Network", nous choisissons le Bridge auxquel nous voulons que la machine virtuelle soit connecté.
+Dans la partie "Network", nous choisissons le Bridge auquel nous voulons que la machine virtuelle soit connectée.
 
 ![Capture d'écran 2024-10-24 084540](https://github.com/user-attachments/assets/bfde00f0-2ee0-45f6-a053-5d443689eca7)
 
