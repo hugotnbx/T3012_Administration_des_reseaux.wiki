@@ -138,6 +138,8 @@ Nous avons crées les 3 machines virtuelles en appliquant la procédure se trouv
 
 ## 11. Configuration des machines virtuelles
 
+### Configuration de VM0, VM1 et VM2
+
 Voici les paramètres de configuration pour l'interface dans le réseau vmbr0 : 
 * IP : 172.16.0.124
 * Passerelle : 172.16.0.1
@@ -148,7 +150,7 @@ Nous avons configurées les 3 machines virtuelles en appliquant la procédure se
 
 Les machines virtuelles VM1 et VM2 ne nécessitent pas plus de configuration. Cependant, nous avons seulement pu réaliser la configuration IP d'une seule des trois interfaces de la VM0. 
 
-### Configuration de VM0
+### Configuration supplémentaire de VM0
 
 Pour VM0, nous devons donc encore configurer les interfaces dans les réseaux vmbr1 et vmbr2. Pour se faire, nous nous rendons dans l'onglet "Console" de la machine virtuelle et nous nous connectons. 
 
