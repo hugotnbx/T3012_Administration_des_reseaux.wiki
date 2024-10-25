@@ -204,7 +204,7 @@ Voici l'explication de chaque paramètre de la commande :
 * `-t nat` : spécifie que nous voulons manipuler la table NAT
 * `-A POSTROUTING` : spécifie que nous voulons ajouté une règle à la fin de la chaine "POSTROUTING" qui est une chaine qui spécifie les paquets qui ont été routés et qui s'apprêtent à quitter une interface réseau
 * `-o ens18` : spécifie l'interface réseau de sortie
-* `-j MASQUERADE``: spécifie que l'adresse source des paquets doit être modifiée en fonction de l'adresse IP de l'interface de sortie
+* `-j MASQUERADE`: spécifie que l'adresse source des paquets doit être modifiée en fonction de l'adresse IP de l'interface de sortie
 
 ![Capture d'écran 2024-10-24 162520](https://github.com/user-attachments/assets/a8721e86-926e-4a42-bcd0-4ca0fabd7f4f)
 
