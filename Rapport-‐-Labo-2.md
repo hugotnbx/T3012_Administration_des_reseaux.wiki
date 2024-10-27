@@ -14,7 +14,7 @@ Comme nous avons 2 hyperviseurs différents, il faut créer un bridge pour chaqu
 
 ### 2.1 Création du bridge "san"
 
-Le bridge que nous avons crée pour l'hyperviseur a pour nom san. Il faut qu'il ait l'adresse ipv4 10.250.2.24.
+Le bridges que nous avons crées pour les 2 hyperviseurs ont pour nom san. Il faut que celui de l'hyperviseur 1 ait l'adresse ipv4 10.250.2.24.
 
 ### 2.2 Création du bridge "migration"
 
