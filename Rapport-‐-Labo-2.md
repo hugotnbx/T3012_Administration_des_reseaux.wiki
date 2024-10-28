@@ -24,14 +24,32 @@ Le bridges que nous avons crées pour les 2 hyperviseurs ont pour nom "san". Il 
 
 ## 4. Configuration du SAN
 
-## 5. Validation
-
-## Migration d'une machine virtuelle
+## 5. Migration d'une machine virtuelle
 
 Après avoir réaliser les étapes de migration de la machine virtuelle VM2, nous pouvons observer que VM1 se trouve toujours sur notre premier hyperviseur "hyp-stu-241", tandis que VM2 se trouve sur notre deuxième hyperviseur "hyp-stu-242".
 
 <img src="https://github.com/user-attachments/assets/9b366fd1-644e-4322-884d-72fd27be5b57" width="49%" height="150px"/>
 <img src="https://github.com/user-attachments/assets/310bc792-df6a-4aa0-915e-d69e25d89f28" width="49%" height="150px"/>
+
+## 6. Validation
+
+Une fois l'une des machines virtuelles migrée sur le deuxième hyperviseur, nous vérifions que les machines virtuelles savent encore réaliser de la communication IP entre elles et avec internet.
+
+![Capture_decran_2024-10-25_144031](https://github.com/user-attachments/assets/29d961c1-010f-4b39-b43f-6bedf50385c1)
+
+_Screenshot d'un ping de VM1 vers VM2._
+
+![Capture_decran_2024-10-25_144111](https://github.com/user-attachments/assets/07c29a37-b92c-443f-975a-bbaca56d13b8)
+
+_Screenshot d'un ping de VM1 vers internet._
+
+![Capture_decran_2024-10-25_144142](https://github.com/user-attachments/assets/99e826f9-9622-4ccc-88da-6d05942decd8)
+
+_Screenshot d'un ping de VM2 vers VM1._
+
+![Capture_decran_2024-10-25_144200](https://github.com/user-attachments/assets/8da679ec-4368-4c5d-a9de-37aec13222b1)
+
+_Screenshot d'un ping de VM2 vers internet._
 
 
 
