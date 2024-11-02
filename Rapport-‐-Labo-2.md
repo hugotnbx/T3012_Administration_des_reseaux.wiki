@@ -14,13 +14,26 @@ Comme nous avons 2 hyperviseurs différents, il faut créer un bridge pour chaqu
 
 ### 2.1 Création du bridge "san"
 
-Le bridges que nous avons crées pour les 2 hyperviseurs ont pour nom "san". Il faut que celui de l'hyperviseur "hyp-stu-241" ait l'adresse ipv4 10.250.2.24.
+Les bridges que nous avons crées pour les 2 hyperviseurs ont pour nom "san". Il faut que celui de l'hyperviseur "hyp-stu-241" ait l'adresse ipv4 10.250.2.24 et celui de l'hyperviseur "hyp-stu-242" doit avoir l'adresse 10.250.2.224.
 
 ### 2.2 Création du bridge "migration"
 
+Nous avons appelés les bridges que nous allons utilisés pour la migration "migration". Idem que pour l'étape d'avant, nous devons crée un bridge pour chaque hyperviseur. Le bridge de l'hyperviseur "hyp-stu-241" aura l'adresse ipv4 10.250.2.24 tandis que celui de l'hyperviseur "hyp-stu-242" aura l'adresse 10.250.2.224.
+
 ### 2.3 Création du bridge "lan"
 
+Les bridges de lan que nous avons crées pour les 2 hyperviseurs ont pour nom "lan". Il faut que celui de l'hyperviseur "hyp-stu-241" ait l'adresse ipv4 10.250.2.24 et celui de l'hyperviseur "hyp-stu-242" aura l'adresse 10.250.2.224.
+
 ## 3. Création du cluster 
+
+Pour créer un cluster, il faut aller dans le menu principal. En choisissant le Datacenter, Proxmox nous propose un bouton "Cluster". Dans cette section il y aura un bouton créer un cluster.
+
+Un menu contextuel va apparaître et nous demander de remplir le nom du Cluster ainsi que son adresse réseau. Pour conclure nous pouvons juste appuyer sur le bouton "Créer".
+
+### 3.1 Rejoindre un cluster
+
+À la fin de la création du cluster, nous devons recevoir un lien qui permettra de faire rejoindre un noeud dans le cluster .
+
 
 ## 4. Configuration du SAN
 
