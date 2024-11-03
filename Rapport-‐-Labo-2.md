@@ -12,7 +12,11 @@ Pour le moment, nous avons un hyperviseur nommé "hyp-stu-241" qui héberge troi
 
 Lors de l’installation du système d’exploitation Proxmox sur un hyperviseur, le système est configuré par défaut pour utiliser le dépôt payant (qui permet de recevoir les mises à jour de sécurité). Toutefois, il est possible de ne pas payer tout en conservant ces mises à jour. Pour ce faire, nous nous connectons au CLI de chacun de nos hyperviseurs, et nous supprimons le contenu du dossier `/etc/apt/sources.list.d`
 
-Pour supprimer tout le contenu du dossier, nous utilisons la commande `rm -rf /etc/apt/sources.list.d/`
+![Capture d'écran 2024-10-21 151053](https://github.com/user-attachments/assets/4446b644-5961-4d15-bf0e-e7aeb035a1a8)
+
+Pour supprimer tout le contenu du dossier, nous utilisons la commande suivante : `rm /etc/apt/sources.list.d/*`
+
+![Capture d'écran 2024-10-21 151117](https://github.com/user-attachments/assets/a7bc02cb-74d2-483e-b9b4-e1ca6f5813bd)
 
 Ensuite, nous devons remplacer le contenu du fichier `/etc/apt/sources.list` par le contenu ci-dessous : 
 
