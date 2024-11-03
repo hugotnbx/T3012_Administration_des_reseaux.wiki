@@ -61,7 +61,7 @@ Ce bridge est utilisé pour la communication entre les machines virtuelles des h
 
 ## 3. Création du cluster 
 
-### 3.2 Créer un cluster
+### 3.1 Créer un cluster
 
 Pour créer un cluster, il faut aller dans le menu principal. En choisissant le Datacenter puis choisir le premier hyperviseur, Proxmox nous propose une section "Cluster". Dans cette section il y aura un bouton créer un cluster.
 
