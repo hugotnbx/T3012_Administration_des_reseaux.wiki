@@ -89,8 +89,9 @@ Dans un deuxième temps nous devons créer un LVM, pour ce faire nous allons de 
 
 Dans base storage nous allons sélectionner notre iSCSI. Pour le volume de base il faut trouver celui qui correspond à notre groupe dans notre cas, il s'agit du groupe 24. Nous devons aussi cocher l'option Shared et enfin vérifier que Nodes soit bien mis à All.
 
-<img src="https://github.com/user-attachments/assets/106a6e48-c13d-4d8d-b6ff-3600bdee8add" width="49%" height="150px"/>
+
 <img src="https://github.com/user-attachments/assets/425c2516-17c1-45c1-908f-e444af871e8a" width="49%" height="150px"/>
+<img src="https://github.com/user-attachments/assets/ab036cf6-7bc8-4850-a60f-086246be947c" width="49%" height="150px"/>
 
 
 ## 5. Migration d'une machine virtuelle
