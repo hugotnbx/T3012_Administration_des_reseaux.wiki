@@ -8,9 +8,9 @@ Ce rapport explique en détails la procédure à suivre pour réaliser le Labo 2
 
 Les configurations suivantes sont la continuation du [Labo 1](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Rapport-%E2%80%90-Labo-1#proc%C3%A9dure). Veuillez en tenir compte pour assurer un déroulement plus fluide.
 
-Pour l'instant nous avons un "hyp-stu-241"qui possède 3 machine virtuelle. Pour ce Labo il est demander d'en créer une deuxième sous le nom de "hyp-stu-242" qui possédera l'IP **172.16.0.224**. **Ne créez pas** de machine virtuelle dans celui-ci.
+Pour l’instant, nous avons un hyperviseur nommé "hyp-stu-241" qui possède trois machines virtuelles. Pour ce labo, il est demandé de créer un second hyperviseur sous le nom "hyp-stu-242" avec l’IP 172.16.0.224. Ne créez pas de machines virtuelles sur ce dernier.
 
-Lors de l'installation du système d'exploitation Proxmox sur "hyp-stu-24X", le système est configuré par défaut pour utiliser le dépôt payant (qui permet de recevoir les mises à jour de sécurité). Toutefois, il est possible de ne pas payer tout en conservant ces mises à jour. Pour ce faire, connectez vous au CLI de chacun de vos "hyp-stu-24X", supprimez le contenu du dossier `/etc/apt/sources.list.d/*`
+Lors de l’installation du système d’exploitation Proxmox sur "hyp-stu-24X", le système est configuré par défaut pour utiliser le dépôt payant (qui permet de recevoir les mises à jour de sécurité). Toutefois, il est possible de ne pas payer tout en conservant ces mises à jour. Pour ce faire, connectez vous au CLI de chacun de vos "hyp-stu-24X", puis supprimez le contenu du dossier`/etc/apt/sources.list.d/*`
 
 avec la commande : 
 `rm -rf /etc/apt/sources.list.d/`
@@ -37,13 +37,21 @@ Comme nous avons 2 hyperviseurs différents, il faut créer un bridge pour chaqu
 
 Les bridges que nous avons crées pour les 2 hyperviseurs ont pour nom "san". Il faut que celui de l'hyperviseur "hyp-stu-241" ait l'adresse ipv4 10.250.2.24 et celui de l'hyperviseur "hyp-stu-242" doit avoir l'adresse 10.250.2.224.
 
+![san](https://github.com/user-attachments/assets/453470f5-db73-4972-80c9-24d8eaf58bed)
+
 ### 2.2 Création du bridge "migration"
 
 Nous avons appelés les bridges que nous allons utilisés pour la migration "migration". Idem que pour l'étape d'avant, nous devons crée un bridge pour chaque hyperviseur. Le bridge de l'hyperviseur "hyp-stu-241" aura l'adresse ipv4 10.250.2.24 tandis que celui de l'hyperviseur "hyp-stu-242" aura l'adresse 10.250.2.224.
 
+![migration](https://github.com/user-attachments/assets/3f459d09-d50c-49a9-9532-aeb12888b6f3)
+
+
 ### 2.3 Création du bridge "lan"
 
 Les bridges de lan que nous avons crées pour les 2 hyperviseurs ont pour nom "lan". Il faut que celui de l'hyperviseur "hyp-stu-241" ait l'adresse ipv4 10.250.2.24 et celui de l'hyperviseur "hyp-stu-242" aura l'adresse 10.250.2.224.
+
+![lan](https://github.com/user-attachments/assets/628e5c43-01f8-4583-97f1-b9f4f826f811)
+
 
 ## 3. Création du cluster 
 
@@ -51,13 +59,22 @@ Pour créer un cluster, il faut aller dans le menu principal. En choisissant le 
 
 Un menu contextuel va apparaître et nous demander de remplir le nom du Cluster ainsi que son réseau(on choisira le bridge migration). Pour conclure nous pouvons juste appuyer sur le bouton "Create Cluster".
 
+![create_cluster](https://github.com/user-attachments/assets/e6984694-0279-4f6d-a751-2aedb695e9b1)
+
+
 À la fin de la création du cluster, nous devons recevoir un lien qui permettra de faire rejoindre un noeud dans le cluster.
+
+![join_cluster_info](https://github.com/user-attachments/assets/f0f97ab3-d001-4527-a3bd-c92109ba7f30)
+
 
 ### 3.1 Rejoindre un cluster
 
 Pour rejoindre un cluster, nous devons sélectionner le second noeud qui va rejoindre le cluster. Il s'agira ici de notre second hyperviseur.
 
 Dans la section "Cluster" du deuxième hyperviseur nous pouvons retrouver un bouton "Rejoindre un cluster", un menu contextuel va apparaître et nous demander d'entrer un lien d'invitation. Nous allons récupérer le lien obtenu à la fin de l'étape de la création du cluster et l'utiliser comme invitation.
+
+<img width="1440" alt="join_cluster" src="https://github.com/user-attachments/assets/f0f6a1de-ac99-42a6-a015-11c6e4edf0f7">
+
 
 
 ## 4. Configuration du SAN
