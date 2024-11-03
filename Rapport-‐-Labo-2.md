@@ -33,25 +33,25 @@ deb http://security.debian.org/debian-security bookworm-security main contrib
 
 ## 2. Création de bridges Linux
 
-Pour créer un bridge Linux nous avons sélectionner le menu correspondant dans l'onglet Network. Lorsque le menu contextuel est apparu, nous avons du remplir les différents champs contenant les différents champs permettant de créer le bridge(name, ipv4/CIDR, Gateway ipv4, autostart, VLAN aware, bridge ports, ipv6/CIDR, comment, Gateway ipv6).
+Comme nous avons maintenant deux hyperviseurs, nous avons répété les étapes ci-dessous sur chacun des hyperviseurs.
 
-Comme nous avons 2 hyperviseurs différents, il faut créer un bridge pour chaque 
+Pour créer un bridge Linux, nous avons sélectionner le menu correspondant dans l'onglet "Network". Lorsque le menu contextuel est apparu, nous avons rempli les différents champs permettant de créer le bridge (name, ipv4/CIDR, Gateway ipv4, autostart, VLAN aware, bridge ports, ipv6/CIDR, comment, Gateway ipv6).
 
 ### 2.1 Création du bridge "san"
 
-Les bridges que nous avons crées pour les 2 hyperviseurs ont pour nom "san". Il faut que celui de l'hyperviseur "hyp-stu-241" ait l'adresse ipv4 10.250.2.24 et celui de l'hyperviseur "hyp-stu-242" doit avoir l'adresse 10.250.2.224.
+Ce bridge est utilisé pour la gestion du stockage entre les hyperviseurs. Nous lui donnons pour nom "san". Nous attribuons l'adresse IP 10.250.2.24 à celui de l'hyperviseur "hyp-stu-241" et l'adresse IP 10.250.2.224 à celui de l'hyperviseur "hyp-stu-242".
 
 ![san](https://github.com/user-attachments/assets/453470f5-db73-4972-80c9-24d8eaf58bed)
 
 ### 2.2 Création du bridge "migration"
 
-Nous avons appelés les bridges que nous allons utilisés pour la migration "migration". Idem que pour l'étape d'avant, nous devons crée un bridge pour chaque hyperviseur. Le bridge de l'hyperviseur "hyp-stu-241" aura l'adresse ipv4 10.250.2.24 tandis que celui de l'hyperviseur "hyp-stu-242" aura l'adresse 10.250.2.224.
+Ce bridge est utilisé pour la migration des machines virtuelles entre les hyperviseurs. Nous lui donnons pour nom "migration". Nous attribuons l'adresse IP 10.250.2.24 à celui de l'hyperviseur "hyp-stu-241" et l'adresse IP 10.250.2.224 à celui de l'hyperviseur "hyp-stu-242".
 
 ![migration](https://github.com/user-attachments/assets/3f459d09-d50c-49a9-9532-aeb12888b6f3)
 
 ### 2.3 Création du bridge "lan"
 
-Les bridges de lan que nous avons crées pour les 2 hyperviseurs ont pour nom "lan". Il faut que celui de l'hyperviseur "hyp-stu-241" ait l'adresse ipv4 10.250.2.24 et celui de l'hyperviseur "hyp-stu-242" aura l'adresse 10.250.2.224.
+Ce bridge est utilisé pour la communication entre les machines virtuelles des hyperviseurs. Nous lui donnons pour nom "lan". Nous attribuons l'adresse IP 10.250.2.24 à celui de l'hyperviseur "hyp-stu-241" et l'adresse IP 10.250.2.224 à celui de l'hyperviseur "hyp-stu-242".
 
 ![lan](https://github.com/user-attachments/assets/628e5c43-01f8-4583-97f1-b9f4f826f811)
 
