@@ -87,13 +87,15 @@ Pour la configuration du SAN, nous allons dans le Datacenter et nous choisissons
 
 Lorsque on ajoute un nouveau iSCSI un menu contextuel apparaît en nous demandant de remplir différent champs : ID, Portal, Target, Nodes, Enable, Use LUNs. 
 
-Le portail du iSCSI est le 10.250.2.1 comme nous sommes dans l'hyperviseur n°2. Nous devons aussi nous assurer que l'option "Nodes" soit mis sur "All (No restrictions)". La target doit correspondre à celui de notre groupe qui est le "Iqn.2005-10.org.freenas.ctf:group24".
+Le portail du iSCSI est le 10.250.2.1 comme nous sommes dans l'hyperviseur n°2. Nous devons aussi nous assurer que l'option "Nodes" soit bien mise sur "All (No restrictions)". La target doit correspondre à celui de notre groupe qui est le "Iqn.2005-10.org.freenas.ctf:group24".
 
 ![truenas](https://github.com/user-attachments/assets/425c2516-17c1-45c1-908f-e444af871e8a)
 
-Dans un deuxième temps nous devons créer un LVM, pour ce faire nous allons de nouveau dans Datacenter, Storage  et add. Au lieu de sélectionner iSCSI nous allons pouvoir choisir LVM. Dans ce menu contextuel nous aurons les options : ID, Base storage, Base volume, Volume group, Content, Nodes, Enable, Shared, Wipe Removed Volumes.
+Ensuite, nous allons créer un LVM qui nous permettra de stocker les disques virtuels. Pour ce faire,  nous allons dans le Datacenter et nous choisissons l'onglet "Storage". En cliquant dessus, un menu déroulant "add" apparait et nous propose plusieurs choix, nous choisissons l'option "iSCSI". 
 
-Dans base storage nous allons sélectionner notre iSCSI. Pour le volume de base il faut trouver celui qui correspond à notre groupe dans notre cas, il s'agit du groupe 24. Nous devons aussi cocher l'option Shared et enfin vérifier que Nodes soit bien mis à All.
+Un menu contextuel apparait avec les champs suivants : ID, Base storage, Base volume, Volume group, Content, Nodes, Enable, Shared, Wipe Removed Volumes.
+
+Pour le "Base Storage", nous sélectionnons l'iSCSI que nous venons de créer. Pour le "Base volume", nous choisissons celui correspondant au numéro de notre groupe (24). Nous cochons l'option "Shared" et nous vérifions que l'option "Nodes" soit bien mise sur "All (No restrictions)".
 
 ![lvm](https://github.com/user-attachments/assets/ab036cf6-7bc8-4850-a60f-086246be947c)
 
