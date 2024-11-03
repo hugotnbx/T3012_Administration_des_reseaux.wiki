@@ -26,13 +26,17 @@ Les bridges de lan que nous avons crées pour les 2 hyperviseurs ont pour nom "l
 
 ## 3. Création du cluster 
 
-Pour créer un cluster, il faut aller dans le menu principal. En choisissant le Datacenter, Proxmox nous propose un bouton "Cluster". Dans cette section il y aura un bouton créer un cluster.
+Pour créer un cluster, il faut aller dans le menu principal. En choisissant le Datacenter puis choisir le premier hyperviseur, Proxmox nous propose une section "Cluster". Dans cette section il y aura un bouton créer un cluster.
 
-Un menu contextuel va apparaître et nous demander de remplir le nom du Cluster ainsi que son adresse réseau. Pour conclure nous pouvons juste appuyer sur le bouton "Créer".
+Un menu contextuel va apparaître et nous demander de remplir le nom du Cluster ainsi que son réseau(on choisira le bridge migration). Pour conclure nous pouvons juste appuyer sur le bouton "Create Cluster".
+
+À la fin de la création du cluster, nous devons recevoir un lien qui permettra de faire rejoindre un noeud dans le cluster.
 
 ### 3.1 Rejoindre un cluster
 
-À la fin de la création du cluster, nous devons recevoir un lien qui permettra de faire rejoindre un noeud dans le cluster .
+Pour rejoindre un cluster, nous devons sélectionner le second noeud qui va rejoindre le cluster. Il s'agira ici de notre second hyperviseur.
+
+Dans la section "Cluster" du deuxième hyperviseur nous pouvons retrouver un bouton "Rejoindre un cluster", un menu contextuel va apparaître et nous demander d'entrer un lien d'invitation. Nous allons récupérer le lien obtenu à la fin de l'étape de la création du cluster et l'utiliser comme invitation.
 
 
 ## 4. Configuration du SAN
