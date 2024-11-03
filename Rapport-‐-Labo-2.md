@@ -85,12 +85,14 @@ Lorsque on ajoute un nouveau iSCSI un menu contextuel apparaît en nous demandan
 
 Le portail du iSCSI est le 10.250.2.1 comme nous sommes dans l'hyperviseur 2. Nous devons aussi nous assurer que l'option "Nodes" soit mis sur "All (No restrictions)". La target doit correspondre à celui de notre groupe qui est le Iqn.2005-10.org.freenas.ctf:group24.
 
+<img src="https://github.com/user-attachments/assets/425c2516-17c1-45c1-908f-e444af871e8a" width="49%" height="150px"/>
+
+
 Dans un deuxième temps nous devons créer un LVM, pour ce faire nous allons de nouveau dans Datacenter, Storage  et add. Au lieu de sélectionner iSCSI nous allons pouvoir choisir LVM. Dans ce menu contextuel nous aurons les options : ID, Base storage, Base volume, Volume group, Content, Nodes, Enable, Shared, Wipe Removed Volumes.
 
 Dans base storage nous allons sélectionner notre iSCSI. Pour le volume de base il faut trouver celui qui correspond à notre groupe dans notre cas, il s'agit du groupe 24. Nous devons aussi cocher l'option Shared et enfin vérifier que Nodes soit bien mis à All.
 
 
-<img src="https://github.com/user-attachments/assets/425c2516-17c1-45c1-908f-e444af871e8a" width="49%" height="150px"/>
 <img src="https://github.com/user-attachments/assets/ab036cf6-7bc8-4850-a60f-086246be947c" width="49%" height="150px"/>
 
 
