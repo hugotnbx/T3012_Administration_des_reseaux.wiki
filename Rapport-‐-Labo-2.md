@@ -49,13 +49,11 @@ Nous avons appelés les bridges que nous allons utilisés pour la migration "mig
 
 ![migration](https://github.com/user-attachments/assets/3f459d09-d50c-49a9-9532-aeb12888b6f3)
 
-
 ### 2.3 Création du bridge "lan"
 
 Les bridges de lan que nous avons crées pour les 2 hyperviseurs ont pour nom "lan". Il faut que celui de l'hyperviseur "hyp-stu-241" ait l'adresse ipv4 10.250.2.24 et celui de l'hyperviseur "hyp-stu-242" aura l'adresse 10.250.2.224.
 
 ![lan](https://github.com/user-attachments/assets/628e5c43-01f8-4583-97f1-b9f4f826f811)
-
 
 ## 3. Création du cluster 
 
@@ -65,11 +63,9 @@ Un menu contextuel va apparaître et nous demander de remplir le nom du Cluster 
 
 ![create_cluster](https://github.com/user-attachments/assets/e6984694-0279-4f6d-a751-2aedb695e9b1)
 
-
 À la fin de la création du cluster, nous devons recevoir un lien qui permettra de faire rejoindre un noeud dans le cluster.
 
 ![join_cluster_info](https://github.com/user-attachments/assets/f0f97ab3-d001-4527-a3bd-c92109ba7f30)
-
 
 ### 3.1 Rejoindre un cluster
 
@@ -77,9 +73,7 @@ Pour rejoindre un cluster, nous devons sélectionner le second noeud qui va rejo
 
 Dans la section "Cluster" du deuxième hyperviseur nous pouvons retrouver un bouton "Rejoindre un cluster", un menu contextuel va apparaître et nous demander d'entrer un lien d'invitation. Nous allons récupérer le lien obtenu à la fin de l'étape de la création du cluster et l'utiliser comme invitation.
 
-<img width="1440" alt="join_cluster" src="https://github.com/user-attachments/assets/f0f6a1de-ac99-42a6-a015-11c6e4edf0f7">
-
-
+![join cluster](https://github.com/user-attachments/assets/f0f6a1de-ac99-42a6-a015-11c6e4edf0f7)
 
 ## 4. Configuration du SAN
 
@@ -99,10 +93,36 @@ Dans base storage nous allons sélectionner notre iSCSI. Pour le volume de base 
 
 ## 5. Migration d'une machine virtuelle
 
+### Migration
+
+Nous allons maintenant migrer une de nos machines virtuelles qui est actuellement hébergée sur l'hyperviseur "hyp-stu-241" sur l'hyperviseur "hyp-stu-242" afin de faire de la répartition de charges. Nous allons ici migrer VM2.
+
+Pour ce faire, nous allons faire un clique droit sur VM2 et cliquer sur le bouton "Migrate".
+
+![Capture_decran_2024-10-25_142014](https://github.com/user-attachments/assets/ccb4745a-5f43-4810-a8a6-d8a0e7bcce6a)
+
+Ensuite, dans l'option "Target node" qui représente le noeud du cluster vers lequel nous voulons migrer VM2, nous choisissons l'hyperviseur "hyp-stu-242". 
+
+![Capture_decran_2024-10-25_142044](https://github.com/user-attachments/assets/3526dfd9-48ef-495a-bd87-b9e4572c8ac5)
+
+Nous pouvons constater que le bouton "Migrate" n'est pas cliquable car la VM ne peut pas être migrée avec le "local CD/DVD". Pour résoudre ce problème, nous devons nous rendre dans l'onglet "Hardware" de la machine virtuelle VM2 et modifier le "CD/DVD Drive". Nous choisissons l'option "Do not use any media" afin de résoudre le problème. 
+
+![Capture_decran_2024-10-25_143702](https://github.com/user-attachments/assets/9cf8bc68-108b-4e3a-8222-9570e78c9f3c)
+
+Après avoir réalisé cette manipulation, nous pouvons cliquer sur le bouton "Migrate" afin de migrer VM2 sur l'hyperviseur "hyp-stu-242".
+
+![Capture_decran_2024-10-25_143724](https://github.com/user-attachments/assets/0bb5cf43-0e57-4e5f-8648-9dc36976a75e)
+
+Une fois que la page affiche "TASK OK", VM2 a correctement été migrée vers l'hyperviseur "hyp-stu-242" est est toujours bien actif.
+
+![Capture_decran_2024-10-25_143810](https://github.com/user-attachments/assets/84a1b456-146a-4340-85f9-43cc9aabf5fc)
+
+### Vérification
+
 Après avoir réaliser les étapes de migration de la machine virtuelle VM2, nous pouvons observer que VM1 se trouve toujours sur notre premier hyperviseur "hyp-stu-241", tandis que VM2 se trouve sur notre deuxième hyperviseur "hyp-stu-242".
 
-![Capture_decran_2024-10-25_144219](https://github.com/user-attachments/assets/41cd92ce-c049-4323-afe1-4445113aea38)
-![Capture_decran_2024-10-25_144235](https://github.com/user-attachments/assets/c48284b7-04c3-4aeb-a245-afa31747410b)
+![Capture_decran_2024-10-25_144219](https://github.com/user-attachments/assets/04bbb062-c55b-4ec0-98bf-8b9b87da1bf3)
+![Capture_decran_2024-10-25_144235](https://github.com/user-attachments/assets/0bdad660-2e11-46fc-92dc-a8efdb5d26a1)
 
 ## 6. Validation
 
@@ -123,7 +143,3 @@ _Screenshot d'un ping de VM2 vers VM1._
 ![Capture_decran_2024-10-25_144200](https://github.com/user-attachments/assets/8da679ec-4368-4c5d-a9de-37aec13222b1)
 
 _Screenshot d'un ping de VM2 vers internet._
-
-
-
-
