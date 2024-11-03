@@ -39,19 +39,23 @@ Pour créer un bridge Linux, nous avons sélectionner le menu correspondant dans
 
 ### 2.1 Création du bridge "san"
 
-Ce bridge est utilisé pour la gestion du stockage entre les hyperviseurs. Nous lui donnons pour nom "san". Nous attribuons l'adresse IP 10.250.2.24 à celui de l'hyperviseur "hyp-stu-241" et l'adresse IP 10.250.2.224 à celui de l'hyperviseur "hyp-stu-242".
+Ce bridge est utilisé pour la gestion du stockage entre les hyperviseurs. Nous lui donnons pour nom "san". Nous attribuons l'adresse IP 10.250.2.24 à celui de l'hyperviseur "hyp-stu-241" et l'adresse IP 10.250.2.224 à celui de l'hyperviseur "hyp-stu-242". Pour le "Bridge ports", nous le lions avec l'interface physique qui est connecté au réseau "san". Nous devons ensuite cocher la case "Advanced" afin de pouvoir changer le MTU à 9000.
 
-![san](https://github.com/user-attachments/assets/453470f5-db73-4972-80c9-24d8eaf58bed)
+![Capture_decran_2024-10-24_174306](https://github.com/user-attachments/assets/b125f822-a18b-4ce0-93d1-d5cff0c33390)
+
+_Si une erreur apparait pour le MTU, il faut aller changer le MTU de l'interface physique à 9000 également._
+
+![Capture_decran_2024-10-24_174445](https://github.com/user-attachments/assets/f2bef4ca-aeeb-4e43-b7fa-e9104c397d62)
 
 ### 2.2 Création du bridge "migration"
 
-Ce bridge est utilisé pour la migration des machines virtuelles entre les hyperviseurs. Nous lui donnons pour nom "migration". Nous attribuons l'adresse IP 10.250.2.24 à celui de l'hyperviseur "hyp-stu-241" et l'adresse IP 10.250.2.224 à celui de l'hyperviseur "hyp-stu-242".
+Ce bridge est utilisé pour la migration des machines virtuelles entre les hyperviseurs. Nous lui donnons pour nom "migration". Nous attribuons l'adresse IP 10.250.24.24 à celui de l'hyperviseur "hyp-stu-241" et l'adresse IP 10.250.24.224 à celui de l'hyperviseur "hyp-stu-242". Pour le "Bridge ports", nous le lions avec l'interface physique qui est connecté au réseau "mig".
 
-![migration](https://github.com/user-attachments/assets/3f459d09-d50c-49a9-9532-aeb12888b6f3)
+![Capture_decran_2024-10-24_174248](https://github.com/user-attachments/assets/d3e7e927-fb44-4673-aff6-dbcdd03b21aa)
 
 ### 2.3 Création du bridge "lan"
 
-Ce bridge est utilisé pour la communication entre les machines virtuelles des hyperviseurs. Nous lui donnons pour nom "lan". Nous attribuons l'adresse IP 10.250.2.24 à celui de l'hyperviseur "hyp-stu-241" et l'adresse IP 10.250.2.224 à celui de l'hyperviseur "hyp-stu-242".
+Ce bridge est utilisé pour la communication entre les machines virtuelles des hyperviseurs. Nous lui donnons pour nom "lan". Pour ce bridge, nous n'attribuons pas d'adresses IP et nous cochons la case "VLAN aware" afin d'activer les VLANs. Pour le "Bridge ports", nous le lions avec l'interface physique qui est connecté au réseau "lan".
 
 ![lan](https://github.com/user-attachments/assets/628e5c43-01f8-4583-97f1-b9f4f826f811)
 
