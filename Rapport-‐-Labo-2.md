@@ -4,6 +4,27 @@ Ce rapport explique en détails la procédure à suivre pour réaliser le Labo 2
 
 # Procédure
 
+## 0.Pérequis
+
+Les configurations suivantes sont la continuation du [Labo 1](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Rapport-%E2%80%90-Labo-1#proc%C3%A9dure). Veuillez en tenir compte pour assurer un déroulement plus fluide.
+
+Pour l'instant nous avons un "hyp-stu-241"qui possède 3 machine virtuelle. Pour ce Labo il est demander d'en créer une deuxième sous le nom de "hyp-stu-242" qui possédera l'IP **172.16.0.224**. **Ne créez pas** de machine virtuelle dans celui-ci.
+
+Lors de l'installation du système d'exploitation Proxmox sur "hyp-stu-24X", le système est configuré par défaut pour utiliser le dépôt payant (qui permet de recevoir les mises à jour de sécurité). Toutefois, il est possible de ne pas payer tout en conservant ces mises à jour. Pour ce faire, connectez vous au CLI de chacun de vos "hyp-stu-24X", supprimez le contenu du dossier `/etc/apt/sources.list.d/*`
+
+avec la commande : 
+`rm -rf /etc/apt/sources.list.d/`
+
+, puis remplacez le contenu du fichier `/etc/apt/sources.list` par le contenu ci-joint.
+
+```deb http://ftp.debian.org/debian bookworm main contrib
+deb http://ftp.debian.org/debian bookworm-updates main contrib
+# Proxmox VE pve-no-subscription repository provided by proxmox.com,
+# NOT recommended for production use
+deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
+# security updates
+deb http://security.debian.org/debian-security bookworm-security main contrib
+```
 ## 1. Tableau d'informations sur les interfaces réseaux
 
 ## 2. Création de bridges Linux
