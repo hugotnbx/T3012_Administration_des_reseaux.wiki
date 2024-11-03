@@ -63,7 +63,7 @@ Ce bridge est utilisé pour la communication entre les machines virtuelles des h
 
 Pour créer un cluster, il faut aller dans le menu principal. En choisissant le Datacenter puis choisir le premier hyperviseur, Proxmox nous propose une section "Cluster". Dans cette section il y aura un bouton créer un cluster.
 
-Un menu contextuel va apparaître et nous demander de remplir le nom du Cluster ainsi que son réseau (on choisira le bridge migration). Pour conclure nous pouvons juste appuyer sur le bouton "Create Cluster".
+Un menu contextuel va apparaître et nous demander de choisir le nom du Cluster ainsi que son réseau (nous choisissons le bridge "migration"). Nouss appuyons ensuite sur le bouton "Create Cluster" pour clôturer la création du cluster.
 
 ![create_cluster](https://github.com/user-attachments/assets/e6984694-0279-4f6d-a751-2aedb695e9b1)
 
