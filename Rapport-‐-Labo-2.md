@@ -63,29 +63,29 @@ Ce bridge est utilisé pour la communication entre les machines virtuelles des h
 
 Pour créer un cluster, il faut aller dans le menu principal. En choisissant le Datacenter puis choisir le premier hyperviseur, Proxmox nous propose une section "Cluster". Dans cette section il y aura un bouton créer un cluster.
 
-Un menu contextuel va apparaître et nous demander de remplir le nom du Cluster ainsi que son réseau(on choisira le bridge migration). Pour conclure nous pouvons juste appuyer sur le bouton "Create Cluster".
+Un menu contextuel va apparaître et nous demander de remplir le nom du Cluster ainsi que son réseau (on choisira le bridge migration). Pour conclure nous pouvons juste appuyer sur le bouton "Create Cluster".
 
 ![create_cluster](https://github.com/user-attachments/assets/e6984694-0279-4f6d-a751-2aedb695e9b1)
 
-À la fin de la création du cluster, nous devons recevoir un lien qui permettra de faire rejoindre un noeud dans le cluster.
+Après avoir créer le cluster, nous pouvons copier les informations de celui-ci afin de pouvoir les utiliser sur l'autre hyperviseur pour qu'il puisse également le rejoindre.
 
 ![join_cluster_info](https://github.com/user-attachments/assets/f0f97ab3-d001-4527-a3bd-c92109ba7f30)
 
 ### 3.1 Rejoindre un cluster
 
-Pour rejoindre un cluster, nous devons sélectionner le second noeud qui va rejoindre le cluster. Il s'agira ici de notre second hyperviseur.
+Pour rejoindre un cluster, nous sélectionnons le deuxième hyperviseur "hyp-stu-242" qui sera le deuxième noeud du cluster.
 
-Dans la section "Cluster" du deuxième hyperviseur nous pouvons retrouver un bouton "Rejoindre un cluster", un menu contextuel va apparaître et nous demander d'entrer un lien d'invitation. Nous allons récupérer le lien obtenu à la fin de l'étape de la création du cluster et l'utiliser comme invitation.
+Dans la l'onglet "Cluster", nous pouvons appuyer sur le bouton "Rejoindre un cluster", un menu contextuel va apparaître et nous demander d'entrer les informations du cluster. Nous collons les informations que nous avons copier à l'étape précédente et nous appuyons ensuite sur le bouton "Join" afin de rejoindre le cluster. 
 
 ![join cluster](https://github.com/user-attachments/assets/f0f6a1de-ac99-42a6-a015-11c6e4edf0f7)
 
 ## 4. Configuration du SAN
 
-Pour la configuration du SAN, nous devons aller dans Datacenter et choisir la section storage. En cliquant dessus on retrouvera un menu déroulant "add" qui nous proposera plusieurs choix, celui qui nous intéresse est le iSCSI.
+Pour la configuration du SAN, nous allons dans le Datacenter et nous choisissons l'onglet "Storage". En cliquant dessus, un menu déroulant "add" apparait et nous propose plusieurs choix, nous choisissons l'option "iSCSI".
 
 Lorsque on ajoute un nouveau iSCSI un menu contextuel apparaît en nous demandant de remplir différent champs : ID, Portal, Target, Nodes, Enable, Use LUNs. 
 
-Le portail du iSCSI est le 10.250.2.1 comme nous sommes dans l'hyperviseur 2. Nous devons aussi nous assurer que l'option "Nodes" soit mis sur "All (No restrictions)". La target doit correspondre à celui de notre groupe qui est le Iqn.2005-10.org.freenas.ctf:group24.
+Le portail du iSCSI est le 10.250.2.1 comme nous sommes dans l'hyperviseur n°2. Nous devons aussi nous assurer que l'option "Nodes" soit mis sur "All (No restrictions)". La target doit correspondre à celui de notre groupe qui est le "Iqn.2005-10.org.freenas.ctf:group24".
 
 ![truenas](https://github.com/user-attachments/assets/425c2516-17c1-45c1-908f-e444af871e8a)
 
