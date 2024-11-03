@@ -61,17 +61,19 @@ Ce bridge est utilisé pour la communication entre les machines virtuelles des h
 
 ## 3. Création du cluster 
 
+### 3.2 Créer un cluster
+
 Pour créer un cluster, il faut aller dans le menu principal. En choisissant le Datacenter puis choisir le premier hyperviseur, Proxmox nous propose une section "Cluster". Dans cette section il y aura un bouton créer un cluster.
 
 Un menu contextuel va apparaître et nous demander de choisir le nom du Cluster ainsi que son réseau (nous choisissons le bridge "migration"). Nouss appuyons ensuite sur le bouton "Create Cluster" pour clôturer la création du cluster.
 
 ![create_cluster](https://github.com/user-attachments/assets/e6984694-0279-4f6d-a751-2aedb695e9b1)
 
-Après avoir créer le cluster, nous pouvons copier les informations de celui-ci afin de pouvoir les utiliser sur l'autre hyperviseur pour qu'il puisse également le rejoindre.
+Après avoir créé le cluster, nous pouvons copier les informations de celui-ci afin de pouvoir les utiliser sur l'autre hyperviseur pour qu'il puisse également le rejoindre.
 
 ![join_cluster_info](https://github.com/user-attachments/assets/f0f97ab3-d001-4527-a3bd-c92109ba7f30)
 
-### 3.1 Rejoindre un cluster
+### 3.2 Rejoindre un cluster
 
 Pour rejoindre un cluster, nous sélectionnons le deuxième hyperviseur "hyp-stu-242" qui sera le deuxième noeud du cluster.
 
@@ -97,7 +99,7 @@ Dans base storage nous allons sélectionner notre iSCSI. Pour le volume de base 
 
 ## 5. Migration d'une machine virtuelle
 
-### Migration
+### 5.1 Migration
 
 Nous allons maintenant migrer une de nos machines virtuelles qui est actuellement hébergée sur l'hyperviseur "hyp-stu-241" sur l'hyperviseur "hyp-stu-242" afin de faire de la répartition de charges. Nous allons ici migrer VM2.
 
@@ -121,7 +123,7 @@ Une fois que la page affiche "TASK OK", VM2 a correctement été migrée vers l'
 
 ![Capture_decran_2024-10-25_143810](https://github.com/user-attachments/assets/84a1b456-146a-4340-85f9-43cc9aabf5fc)
 
-### Vérification
+### 5.2 Vérification
 
 Après avoir réaliser les étapes de migration de la machine virtuelle VM2, nous pouvons observer que VM1 se trouve toujours sur notre premier hyperviseur "hyp-stu-241", tandis que VM2 se trouve sur notre deuxième hyperviseur "hyp-stu-242".
 
