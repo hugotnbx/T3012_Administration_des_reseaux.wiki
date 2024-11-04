@@ -31,6 +31,25 @@ deb http://security.debian.org/debian-security bookworm-security main contrib
 ```
 ## 1. Tableau d'informations sur les interfaces réseaux
 
+### Hyperviseur "hyp-stu-241"
+
+| Interface réseau | MAC adresse | Bridge Linux associé |
+| ------- | -------------- | -------------- |
+| enp6s18 | bc:24:11:5e:la:6a | vmbr0 |
+| enp6s19 | bc:24:11:52:25:3c | migration |
+| enp6s20 | bc:24:11:bf:77:a6 | san |
+| enp6s21 | bc:24:11:5e:la:6a | lan |
+
+### Hyperviseur "hyp-stu-242"
+
+| Interface réseau | MAC adresse | Bridge Linux associé |
+| ------- | -------------- | -------------- |
+| enp6s18 | bc:24:11:e4:8e:b9 | vmbr0 |
+| enp6s19 | bc:24:11:63:e5:5c | migration |
+| enp6s20 | bc:24:11:70:0a:61 | san |
+| enp6s21 | bc:24:11:cd:35:24 | lan |
+
+
 ## 2. Création de bridges Linux
 
 Comme nous avons maintenant deux hyperviseurs, nous avons répété les étapes ci-dessous sur chacun des hyperviseurs.
