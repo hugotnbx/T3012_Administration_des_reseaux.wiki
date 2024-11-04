@@ -171,3 +171,9 @@ _Screenshot d'un ping de VM2 vers VM1._
 <img src="https://github.com/user-attachments/assets/8da679ec-4368-4c5d-a9de-37aec13222b1" width="80%">
 
 _Screenshot d'un ping de VM2 vers internet._
+
+# Schéma réseau final
+
+Voici un schéma représentant le réseau que nous obtenons après avoir réalisé le Labo 2 :
+
+![Sans-titre-2024-05-15-1101](https://github.com/user-attachments/assets/71867fcc-ca41-4fb6-a692-574910cc888a)
