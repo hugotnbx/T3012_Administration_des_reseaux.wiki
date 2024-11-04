@@ -49,7 +49,6 @@ deb http://security.debian.org/debian-security bookworm-security main contrib
 | enp6s20 | bc:24:11:70:0a:61 | san |
 | enp6s21 | bc:24:11:cd:35:24 | lan |
 
-
 ## 2. Création de bridges Linux
 
 Comme nous avons maintenant deux hyperviseurs, nous avons répété les étapes ci-dessous sur chacun des hyperviseurs.
@@ -88,12 +87,11 @@ Pour créer un cluster, il faut aller dans le menu principal. En choisissant le 
 
 Un menu contextuel va apparaître et nous demander de choisir le nom du Cluster ainsi que son réseau (nous choisissons le bridge "migration"). Nouss appuyons ensuite sur le bouton "Create Cluster" pour clôturer la création du cluster.
 
-![create_cluster](https://github.com/user-attachments/assets/e6984694-0279-4f6d-a751-2aedb695e9b1)
-<img src="https://github.com/user-attachments/assets/a7bc02cb-74d2-483e-b9b4-e1ca6f5813bd" width="50%">
+<img src="https://github.com/user-attachments/assets/e6984694-0279-4f6d-a751-2aedb695e9b1" width="50%">
 
 Après avoir créé le cluster, nous pouvons copier les informations de celui-ci afin de pouvoir les utiliser sur l'autre hyperviseur pour qu'il puisse également le rejoindre.
 
-![join_cluster_info](https://github.com/user-attachments/assets/f0f97ab3-d001-4527-a3bd-c92109ba7f30)
+<img src="https://github.com/user-attachments/assets/f0f97ab3-d001-4527-a3bd-c92109ba7f30" width="50%">
 
 ### 3.2 Rejoindre un cluster
 
@@ -101,7 +99,7 @@ Pour rejoindre un cluster, nous sélectionnons le deuxième hyperviseur "hyp-stu
 
 Dans la l'onglet "Cluster", nous pouvons appuyer sur le bouton "Rejoindre un cluster", un menu contextuel va apparaître et nous demander d'entrer les informations du cluster. Nous collons les informations que nous avons copier à l'étape précédente et nous appuyons ensuite sur le bouton "Join" afin de rejoindre le cluster. 
 
-![join cluster](https://github.com/user-attachments/assets/f0f6a1de-ac99-42a6-a015-11c6e4edf0f7)
+<img src="https://github.com/user-attachments/assets/f0f6a1de-ac99-42a6-a015-11c6e4edf0f7" width="50%">
 
 ## 4. Configuration du SAN
 
@@ -111,7 +109,7 @@ Lorsque on ajoute un nouveau iSCSI un menu contextuel apparaît en nous demandan
 
 Le portail du iSCSI est le 10.250.2.1 comme nous sommes dans l'hyperviseur n°2. Nous devons aussi nous assurer que l'option "Nodes" soit bien mise sur "All (No restrictions)". La target doit correspondre à celui de notre groupe qui est le "Iqn.2005-10.org.freenas.ctf:group24".
 
-![truenas](https://github.com/user-attachments/assets/425c2516-17c1-45c1-908f-e444af871e8a)
+<img src="https://github.com/user-attachments/assets/425c2516-17c1-45c1-908f-e444af871e8a" width="50%">
 
 Ensuite, nous allons créer un LVM qui nous permettra de stocker les disques virtuels. Pour ce faire,  nous allons dans le Datacenter et nous choisissons l'onglet "Storage". En cliquant dessus, un menu déroulant "add" apparait et nous propose plusieurs choix, nous choisissons l'option "iSCSI". 
 
@@ -119,7 +117,7 @@ Un menu contextuel apparait avec les champs suivants : ID, Base storage, Base vo
 
 Pour le "Base Storage", nous sélectionnons l'iSCSI que nous venons de créer. Pour le "Base volume", nous choisissons celui correspondant au numéro de notre groupe (24). Nous cochons l'option "Shared" et nous vérifions que l'option "Nodes" soit bien mise sur "All (No restrictions)".
 
-![lvm](https://github.com/user-attachments/assets/ab036cf6-7bc8-4850-a60f-086246be947c)
+<img src="https://github.com/user-attachments/assets/ab036cf6-7bc8-4850-a60f-086246be947c" width="50%">
 
 ## 5. Migration d'une machine virtuelle
 
@@ -129,47 +127,47 @@ Nous allons maintenant migrer une de nos machines virtuelles qui est actuellemen
 
 Pour ce faire, nous allons faire un clique droit sur VM2 et cliquer sur le bouton "Migrate".
 
-![Capture_decran_2024-10-25_142014](https://github.com/user-attachments/assets/ccb4745a-5f43-4810-a8a6-d8a0e7bcce6a)
+<img src="https://github.com/user-attachments/assets/16607149-a851-41f8-bddc-4f0e7866e212" width="50%">
 
 Ensuite, dans l'option "Target node" qui représente le noeud du cluster vers lequel nous voulons migrer VM2, nous choisissons l'hyperviseur "hyp-stu-242". 
 
-![Capture_decran_2024-10-25_142044](https://github.com/user-attachments/assets/3526dfd9-48ef-495a-bd87-b9e4572c8ac5)
+<img src="https://github.com/user-attachments/assets/3526dfd9-48ef-495a-bd87-b9e4572c8ac5" width="50%">
 
 Nous pouvons constater que le bouton "Migrate" n'est pas cliquable car la VM ne peut pas être migrée avec le "local CD/DVD". Pour résoudre ce problème, nous devons nous rendre dans l'onglet "Hardware" de la machine virtuelle VM2 et modifier le "CD/DVD Drive". Nous choisissons l'option "Do not use any media" afin de résoudre le problème. 
 
-![Capture_decran_2024-10-25_143702](https://github.com/user-attachments/assets/9cf8bc68-108b-4e3a-8222-9570e78c9f3c)
+<img src="https://github.com/user-attachments/assets/9cf8bc68-108b-4e3a-8222-9570e78c9f3c" width="100%">
 
 Après avoir réalisé cette manipulation, nous pouvons cliquer sur le bouton "Migrate" afin de migrer VM2 sur l'hyperviseur "hyp-stu-242".
 
-![Capture_decran_2024-10-25_143724](https://github.com/user-attachments/assets/0bb5cf43-0e57-4e5f-8648-9dc36976a75e)
+<img src="https://github.com/user-attachments/assets/0bb5cf43-0e57-4e5f-8648-9dc36976a75e" width="100%">
 
 Une fois que la page affiche "TASK OK", VM2 a correctement été migrée vers l'hyperviseur "hyp-stu-242" est est toujours bien actif.
 
-![Capture_decran_2024-10-25_143810](https://github.com/user-attachments/assets/84a1b456-146a-4340-85f9-43cc9aabf5fc)
+<img src="https://github.com/user-attachments/assets/84a1b456-146a-4340-85f9-43cc9aabf5fc" width="100%">
 
 ### 5.2 Vérification
 
 Après avoir réaliser les étapes de migration de la machine virtuelle VM2, nous pouvons observer que VM1 se trouve toujours sur notre premier hyperviseur "hyp-stu-241", tandis que VM2 se trouve sur notre deuxième hyperviseur "hyp-stu-242".
 
-![Capture_decran_2024-10-25_144219](https://github.com/user-attachments/assets/04bbb062-c55b-4ec0-98bf-8b9b87da1bf3)
-![Capture_decran_2024-10-25_144235](https://github.com/user-attachments/assets/0bdad660-2e11-46fc-92dc-a8efdb5d26a1)
+<img src="https://github.com/user-attachments/assets/04bbb062-c55b-4ec0-98bf-8b9b87da1bf3" width="50%">
+<img src="https://github.com/user-attachments/assets/0bdad660-2e11-46fc-92dc-a8efdb5d26a1" width="50%">
 
 ## 6. Validation
 
 Une fois l'une des machines virtuelles migrée sur le deuxième hyperviseur, nous vérifions que les machines virtuelles savent encore réaliser de la communication IP entre elles et avec internet.
 
-![Capture_decran_2024-10-25_144031](https://github.com/user-attachments/assets/29d961c1-010f-4b39-b43f-6bedf50385c1)
+<img src="https://github.com/user-attachments/assets/29d961c1-010f-4b39-b43f-6bedf50385c1" width="50%">
 
 _Screenshot d'un ping de VM1 vers VM2._
 
-![Capture_decran_2024-10-25_144111](https://github.com/user-attachments/assets/07c29a37-b92c-443f-975a-bbaca56d13b8)
+<img src="https://github.com/user-attachments/assets/07c29a37-b92c-443f-975a-bbaca56d13b8" width="50%">
 
 _Screenshot d'un ping de VM1 vers internet._
 
-![Capture_decran_2024-10-25_144142](https://github.com/user-attachments/assets/99e826f9-9622-4ccc-88da-6d05942decd8)
+<img src="https://github.com/user-attachments/assets/99e826f9-9622-4ccc-88da-6d05942decd8" width="50%">
 
 _Screenshot d'un ping de VM2 vers VM1._
 
-![Capture_decran_2024-10-25_144200](https://github.com/user-attachments/assets/8da679ec-4368-4c5d-a9de-37aec13222b1)
+<img src="https://github.com/user-attachments/assets/8da679ec-4368-4c5d-a9de-37aec13222b1" width="50%">
 
 _Screenshot d'un ping de VM2 vers internet._
