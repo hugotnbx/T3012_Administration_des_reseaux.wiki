@@ -12,11 +12,11 @@ Pour le moment, nous avons un hyperviseur nommé "hyp-stu-241" qui héberge troi
 
 Lors de l’installation du système d’exploitation Proxmox sur un hyperviseur, le système est configuré par défaut pour utiliser le dépôt payant (qui permet de recevoir les mises à jour de sécurité). Toutefois, il est possible de ne pas payer tout en conservant ces mises à jour. Pour ce faire, nous nous connectons au CLI de chacun de nos hyperviseurs, et nous supprimons le contenu du dossier `/etc/apt/sources.list.d`
 
-![Capture d'écran 2024-10-21 151053](https://github.com/user-attachments/assets/4446b644-5961-4d15-bf0e-e7aeb035a1a8)
+<img src="https://github.com/user-attachments/assets/4446b644-5961-4d15-bf0e-e7aeb035a1a8" width="50%">
 
 Pour supprimer tout le contenu du dossier, nous utilisons la commande suivante : `rm /etc/apt/sources.list.d/*`
 
-![Capture d'écran 2024-10-21 151117](https://github.com/user-attachments/assets/a7bc02cb-74d2-483e-b9b4-e1ca6f5813bd)
+<img src="https://github.com/user-attachments/assets/a7bc02cb-74d2-483e-b9b4-e1ca6f5813bd" width="50%">
 
 Ensuite, nous devons remplacer le contenu du fichier `/etc/apt/sources.list` par le contenu ci-dessous : 
 
@@ -62,23 +62,23 @@ Ce bridge est utilisé pour la gestion du stockage entre les hyperviseurs. Nous 
 
 Nous changeons le MTU à 9000 afin de faire en sorte que chaque paquet transporte plus de données. Cela permet d'améliorer les performances car les composants réseau (par exemple les switchs) ont moins de paquets à traiter. Cela sert donc à transporter de grandes trames, ce qui réduit le temps de traitement car il y a tout simplement moins de trames à traiter. Le CPU voit également sa charge diminuer.
 
-![Capture_decran_2024-10-24_174306](https://github.com/user-attachments/assets/b125f822-a18b-4ce0-93d1-d5cff0c33390)
+<img src="https://github.com/user-attachments/assets/b125f822-a18b-4ce0-93d1-d5cff0c33390" width="50%">
 
 _Si une erreur apparait pour le MTU, il faut aller changer le MTU de l'interface physique à 9000 également._
 
-![Capture_decran_2024-10-24_174445](https://github.com/user-attachments/assets/f2bef4ca-aeeb-4e43-b7fa-e9104c397d62)
+<img src="https://github.com/user-attachments/assets/f2bef4ca-aeeb-4e43-b7fa-e9104c397d62" width="50%">
 
 ### 2.2 Création du bridge "migration"
 
 Ce bridge est utilisé pour la migration des machines virtuelles entre les hyperviseurs. Nous lui donnons pour nom "migration". Nous attribuons l'adresse IP 10.250.24.24 à celui de l'hyperviseur "hyp-stu-241" et l'adresse IP 10.250.24.224 à celui de l'hyperviseur "hyp-stu-242". Pour le "Bridge ports", nous le lions avec l'interface physique qui est connecté au réseau "mig".
 
-![Capture_decran_2024-10-24_174248](https://github.com/user-attachments/assets/d3e7e927-fb44-4673-aff6-dbcdd03b21aa)
+<img src="https://github.com/user-attachments/assets/d3e7e927-fb44-4673-aff6-dbcdd03b21aa" width="50%">
 
 ### 2.3 Création du bridge "lan"
 
 Ce bridge est utilisé pour la communication entre les machines virtuelles des hyperviseurs. Nous lui donnons pour nom "lan". Pour ce bridge, nous n'attribuons pas d'adresses IP et nous cochons la case "VLAN aware" afin d'activer les VLANs. Pour le "Bridge ports", nous le lions avec l'interface physique qui est connecté au réseau "lan".
 
-![lan](https://github.com/user-attachments/assets/628e5c43-01f8-4583-97f1-b9f4f826f811)
+<img src="https://github.com/user-attachments/assets/628e5c43-01f8-4583-97f1-b9f4f826f811" width="50%">
 
 ## 3. Création du cluster 
 
@@ -89,6 +89,7 @@ Pour créer un cluster, il faut aller dans le menu principal. En choisissant le 
 Un menu contextuel va apparaître et nous demander de choisir le nom du Cluster ainsi que son réseau (nous choisissons le bridge "migration"). Nouss appuyons ensuite sur le bouton "Create Cluster" pour clôturer la création du cluster.
 
 ![create_cluster](https://github.com/user-attachments/assets/e6984694-0279-4f6d-a751-2aedb695e9b1)
+<img src="https://github.com/user-attachments/assets/a7bc02cb-74d2-483e-b9b4-e1ca6f5813bd" width="50%">
 
 Après avoir créé le cluster, nous pouvons copier les informations de celui-ci afin de pouvoir les utiliser sur l'autre hyperviseur pour qu'il puisse également le rejoindre.
 
