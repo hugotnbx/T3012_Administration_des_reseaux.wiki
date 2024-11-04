@@ -41,6 +41,8 @@ Pour créer un bridge Linux, nous avons sélectionner le menu correspondant dans
 
 Ce bridge est utilisé pour la gestion du stockage entre les hyperviseurs. Nous lui donnons pour nom "san". Nous attribuons l'adresse IP 10.250.2.24 à celui de l'hyperviseur "hyp-stu-241" et l'adresse IP 10.250.2.224 à celui de l'hyperviseur "hyp-stu-242". Pour le "Bridge ports", nous le lions avec l'interface physique qui est connecté au réseau "san". Nous devons ensuite cocher la case "Advanced" afin de pouvoir changer le MTU à 9000.
 
+Nous changeons le MTU à 9000 afin de faire en sorte que chaque paquet transporte plus de données. Cela permet d'améliorer les performances car les composants réseau (par exemple les switchs) ont moins de paquets à traiter. Cela sert donc à transporter de grandes trames, ce qui réduit le temps de traitement car il y a tout simplement moins de trames à traiter. Le CPU voit également sa charge diminuer.
+
 ![Capture_decran_2024-10-24_174306](https://github.com/user-attachments/assets/b125f822-a18b-4ce0-93d1-d5cff0c33390)
 
 _Si une erreur apparait pour le MTU, il faut aller changer le MTU de l'interface physique à 9000 également._
