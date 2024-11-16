@@ -146,11 +146,15 @@ On choisit le drive sur lequel installer le système d'exploitation.
 
 Une fois l'installation de Windows accomplie sur la VM WINDOWS-SERVER, nous pouvons passer à la configuration du Server Domain Controller. Au lancement de la machine nous pouvons choisir le Server Manager. Il y'a plusieurs sections à notre disposition tels que Dashboard, Local Server, All Servers et File and Storage Services.
 
-La première chose à faire est de changer le nom et le fuseau horaire de notre serveur. En allant dans la section Local Server nous observons que le nom par défaut de l'ordinateur est WIN-4RIRT7A9GLV et son fuseau horaire est réglé sur le (UTC-8:00)Pacific Time (US & Canada). (Le processus pour changer de nom et de fuseau horaire est le même pour WIN-CLIENT et WIN-SERVER, nous allons utiliser la démarche. 
+La première chose à faire est de changer le nom et le fuseau horaire de notre serveur. En allant dans la section Local Server nous observons que le nom par défaut de l'ordinateur est WIN-4RIRT7A9GLV et son fuseau horaire est réglé sur le (UTC-8:00)Pacific Time (US & Canada). (Le processus pour changer de nom et de fuseau horaire est le même pour WIN-CLIENT et WIN-SERVER, nous allons utiliser les photos de la démarche de WIN-CLIENT pour illustrer nos propos.) 
 
 ![server_manager](https://github.com/user-attachments/assets/3f1c71e6-c9eb-49f0-ba63-8ada271cf9db)
 
+![name](https://github.com/user-attachments/assets/cd1af0b2-5cd0-4a3a-8115-0b972e58f2a9)
+
 ![nom](https://github.com/user-attachments/assets/955c2de0-ef32-484f-b9fd-3a0699863ae8)
+
+![timeZone](https://github.com/user-attachments/assets/830d6618-d6de-4d4d-bfaf-0fec23cb2f3c)
 
 
 La deuxième étape à effectuer est de donner une adresse IP statique à notre serveur. Pour cela, nous devons d'abord installer une carte réseau (NIC) sur notre VM. Pour installer une NIC sur notre VM, nous devons retourner sur le driver VirtiO et utiliser le wizard "virtio-win-gt-x64".
@@ -167,6 +171,21 @@ Après avoir accepté les termes d'installation, nous avons une liste de fonctio
 
 ![installer](https://github.com/user-attachments/assets/12dd4bb3-3196-482f-af84-4772ee30c1fa)
 
+Une fois l'installation terminé, nous pouvons voir que dans le section Network and Internet qui se trouve dans les paramètres Windows qu'il y'a un périphérique "Ethernet" qui est apparu. En choisissant le bouton propriété nous pouvons accéder a une liste avec plusieurs fonctionnalités. Il faut choisir Internet Protocol Version 4 (TCP/IPv4) puis le bouton propriété afin de pouvoir éditer son adresse ipv4. À la fin de ce processus il faut redémarrer notre VM et nous pourrons nous connecter à un internet.
+
+![ethernet](https://github.com/user-attachments/assets/40864256-3460-4caf-90da-0beb98eff26e)
+
+![ipv4](https://github.com/user-attachments/assets/e0c00af2-2b1f-4d13-b9f0-2ca4f6fa74d0)
+
+![ip](https://github.com/user-attachments/assets/b868a28e-5757-4a7a-a93f-50c9171b6676)
+
+![statusOK](https://github.com/user-attachments/assets/1229a1a2-0663-4d36-a1ec-9391359c62e6)
+
+![restart](https://github.com/user-attachments/assets/576e52fe-5420-4a88-9bf4-73593132361b)
+
+![authorization](https://github.com/user-attachments/assets/ff665e5e-8650-42bf-b26c-176ddc8ac04c)
+
+![network](https://github.com/user-attachments/assets/c4aea832-1b5c-4d5d-bee7-b6b58ef0fac4)
 
 ## 3. Gestion de l'Active Directory (AD)
 
