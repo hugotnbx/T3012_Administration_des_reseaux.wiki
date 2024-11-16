@@ -49,7 +49,9 @@ La deuxième étape consiste à créer un Directory au niveau du Datacenter Pour
 ![image](https://github.com/user-attachments/assets/4c54b5d9-79ba-4ca8-a644-3b15050e4fd4)
 
 
-## 1. Installations des VMs sous "Windows Server 2022"
+## 1. Installation de Windows Server 2022
+
+[Installer VM avec comme os Windows Server 2022](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Création-d'une-machine-virtuelle-Windows-Server-2022)
 
 ## 2. Configuration du Server Domain Controller
 
