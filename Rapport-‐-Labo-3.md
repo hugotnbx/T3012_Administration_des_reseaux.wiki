@@ -62,22 +62,27 @@ Voici les différents options que nous avons rentrés pour les différents secti
 
 * Général:
 Dans cette section, nous avons choisi d'utiliser l'hyperviseur hyp-stu-241 comme node pour la VM. On lui a donné l'ID 103 et le nom de WIN-SERVER.
+
 ![general](https://github.com/user-attachments/assets/a1211b4c-5ce1-44d1-8ed5-f0c4bb7d8692)
 
 * OS :
 Dans la partie OS il faut préciser que le stockage se fait sur DIR-241. On choisit l'ISO Windows sur laquelle on construit notre VM serveur en précisant qu'il est du type Windows. Il ne faut pas oublier de cocher la case "add additional drive for VirtiO drivers" afin de rajouter notre fichier virtio-win.iso. 
+
 ![OS](https://github.com/user-attachments/assets/0dc385a9-ad48-43b6-bbb7-d57537947963)
 
 * System :
 Pour les informations systèmes, nous avons choisi d'utiliser SPICE en carte graphique, q35 pour machine, VirtiO SCSI single en SCSI Controller, OVMF(UEFI) pour le BIOS. Nous avons cocher les options add EFI Disk, Qemu Agent, Add TPM, ainsi que Pre-Enroll keys. Pour les options EFI Storage et le TPM Storage nous avons choisi d'utiliser le DIR-241. Pour le format nous l'avons laissé en QEMU image format(qcow2) et la version en 2.0.
+
 ![system](https://github.com/user-attachments/assets/df4aafed-51c6-48b1-9731-b086bd79d07e)
 
 * Disks : 
-Sur la section Disks nous avons laissé les options de bases pour la plupart es options. Cependant il faut s'assurer qu'on ne donne pas plus de 50 GB de stockage à notre disque virtuel et que le stockage se fasse sur DIR-241.
-![windowsServer](https://github.com/user-attachments/assets/6bbec567-ee75-45d5-aef9-5a6633c6a525)
+Sur la section Disks nous avons laissé les options de bases pour la plupart des options. Cependant il faut s'assurer qu'on ne donne pas plus de 50 GB de taille à notre disque virtuel et que le stockage se fasse sur LVMs.
+
+![lvms](https://github.com/user-attachments/assets/c9784747-f8d3-4ab3-a815-e3b212fe2d29)
 
 * CPU : 
 Pour les options de la section CPU, nous avons laissé les options au minimum en fonction du matériel disponible.
+
 ![CPU les 2 VM](https://github.com/user-attachments/assets/08eb2e4a-6edc-4073-a1c7-9f3a6a54581b)
 
 * Memory : 
@@ -86,10 +91,12 @@ Pour la mémoire nous l'avons mise à 2GB de ram car nous n'avons que 8GB de ram
 
 * Network : 
 C'est dans cette section que nous configurons les vlans pour chaque VM. 
+
 ![vlanVM1](https://github.com/user-attachments/assets/8499a912-6230-469d-ae04-fc5038deba44)
 
 * Confirm : 
 Dans cette section nous avons un récapitulatif des options que nous avons complétés.
+
 ![confirmVM1](https://github.com/user-attachments/assets/021705f0-97f7-45d4-a213-051e855e1926)
 
 ### Installation du système d'exploitation Windows sur les VMs
@@ -100,6 +107,8 @@ Par la suite, le menu nous propose un bouton permettant d'installer windows. En 
 ![installer](https://github.com/user-attachments/assets/9d985eab-b78c-45e0-ad9a-b4c31122a8b4)
 
 Nous enchaînons avec le menu des drivers à installer. Nous avons choisi le driver VirtiO de Red Hat que nous avons installé préalablement.
+
+
 ![diver](https://github.com/user-attachments/assets/e3df1b83-660f-450c-8a0e-6f4e4d724536)
 
 Après avoir choisi le driver d'installation, une clause concernant l'installation de Windows apparaît.
@@ -107,19 +116,57 @@ Après avoir choisi le driver d'installation, une clause concernant l'installati
 ![accepter](https://github.com/user-attachments/assets/d422a6ef-ccf1-49ec-9d27-42afc4b5d189)
 
 Une fois que nous avons lu et choisi d'accepter la clause d'installation, nous pouvons choisir la version de Windows à installer. Dans notre cas nous avons choisi le Windows Server 2022 Standard Evaluation (Desktop Experience) afin d'avoir accès à un GUI.  
+
+
 ![Capture_decran_2024-11-06_161641](https://github.com/user-attachments/assets/2fc0a345-a2cf-49c6-8307-7c4b73004b94)
 
 
 Pour le choix du type d'installation que nous devons faire, nous avons choisi la méthode Custom.
+
 ![option](https://github.com/user-attachments/assets/225b8882-34d8-41ff-91e8-5eee155696ca)
 
 Après avoir choisi la méthode custom il faut définir le driver qu'on va utiliser pour l'installation. Nous pouvons choisir un local driver en cliquant sur le bouton associé. Par la suite nous allons dans VirtiO, puis le dossier amd64. Nous cherchons le dossier 2K22 qui va nous servir à installer Windows Server 2022.
+
 ![localDriver](https://github.com/user-attachments/assets/d2524990-4c8b-4cad-ae8a-e877c4bc2036)
 ![Capture_decran_2024-11-06_161833](https://github.com/user-attachments/assets/a440effb-0adc-4121-a2c6-034f82b3bef8)
 ![2k22](https://github.com/user-attachments/assets/52e2ac7b-7eaa-4910-b2a2-90bba2d91c09)
 
+On choisit le drive sur lequel installer le système d'exploitation.
+![drive0](https://github.com/user-attachments/assets/3e2e606c-dfcc-4abe-af21-9a70b2dd82a0)
+
+À la fin de l'installation de Windows, on doit choisir le mot de passe de l'administrateur.La machine redémarre et lance la page de connexion pour un utilisateur. 
+
+![admin](https://github.com/user-attachments/assets/e3067ed3-fa11-4760-987e-8c05b330a777)
+
+![login](https://github.com/user-attachments/assets/b97522d5-71b6-497f-bff6-d6c18839d931)
+
+
 
 ## 2. Configuration du Server Domain Controller
+
+Une fois l'installation de Windows accomplie sur la VM WINDOWS-SERVER, nous pouvons passer à la configuration du Server Domain Controller. Au lancement de la machine nous pouvons choisir le Server Manager. Il y'a plusieurs sections à notre disposition tels que Dashboard, Local Server, All Servers et File and Storage Services.
+
+La première chose à faire est de changer le nom et le fuseau horaire de notre serveur. En allant dans la section Local Server nous observons que le nom par défaut de l'ordinateur est WIN-4RIRT7A9GLV et son fuseau horaire est réglé sur le (UTC-8:00)Pacific Time (US & Canada). (Le processus pour changer de nom et de fuseau horaire est le même pour WIN-CLIENT et WIN-SERVER, nous allons utiliser la démarche. 
+
+![server_manager](https://github.com/user-attachments/assets/3f1c71e6-c9eb-49f0-ba63-8ada271cf9db)
+
+![nom](https://github.com/user-attachments/assets/955c2de0-ef32-484f-b9fd-3a0699863ae8)
+
+
+La deuxième étape à effectuer est de donner une adresse IP statique à notre serveur. Pour cela, nous devons d'abord installer une carte réseau (NIC) sur notre VM. Pour installer une NIC sur notre VM, nous devons retourner sur le driver VirtiO et utiliser le wizard "virtio-win-gt-x64".
+
+![wizardLocation](https://github.com/user-attachments/assets/b32e3f82-268b-452e-b575-bc493eae8795)
+
+![startWiz](https://github.com/user-attachments/assets/fdc7e3da-1869-4ca6-b3fb-9a35244ebcb7)
+
+![Terms](https://github.com/user-attachments/assets/3ef0cb66-ca9f-4800-8145-6d83a83ded36)
+
+Après avoir accepté les termes d'installation, nous avons une liste de fonctionnalités qui apparaît. Nous allons installer celui qui s'intitule Network. Nous pouvons ensuite appuyer sur le bouton installer.
+
+![network](https://github.com/user-attachments/assets/761f14d7-790c-46df-b216-7261f600f3f4)
+
+![installer](https://github.com/user-attachments/assets/12dd4bb3-3196-482f-af84-4772ee30c1fa)
+
 
 ## 3. Gestion de l'Active Directory (AD)
 
