@@ -10,44 +10,43 @@ Ce rapport explique en détails la procédure à suivre pour réaliser le Labo 3
 
 # Procédure
 
-
 ## 0. Prérequis 
 _Les configurations suivantes sont réalisées dans la continuité du [Labo 2](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Rapport-%E2%80%90-Labo-2)._
 
+Pour réaliser le Labo 3, il est nécessaire d'effectuer quelques modifications sur l'infrastructure que nous avons à la fin du Labo 2. Ces modifications sont développées ci-dessous.
 
-Pour configurer l'infrastructure de ce Labo 3, il est nécessaire de procéder à quelques modifications sur le Labo 2. Ces mises à jour incluent :
+### Suppression de l'espace de stockage ZFS
 
-### La suppression de l'espace de stockage précédemment créé sur les disques locaux des hyperviseurs.
+Nous allons d'abord supprimer l'espace de stockage ZFS que nous avions créé sur les disques locaux de nos deux hyperviseurs afin de le remplacer par un nouvel espace de stockage de type Directory. Celui-ci nous permettra de stocker les ISO des machines virtuelles Windows Server 2022 qui sont assez volumineux.
 
-### La suppression de l'espace de stockage ZFS.
+Pour ce faire, nous nous rendons dans l'onglet "ZFS" de l'un de nos hyperviseurs, et nous cliquons sur le bouton "More", puis sur l'option "Destroy". 
 
-Pour réaliser cette opération, il est nécessaire de suivre deux étapes de suppression.
+![Capture d'écran 2024-11-06 144004](https://github.com/user-attachments/assets/5498fcd3-c1e1-4595-b3c4-f8f67aa2b37d)
 
-La première consiste à accéder à l'un des deux hyperviseurs nommés hyp-stu-24X en se rendant dans l'onglet ZFS où il faudra cliquer sur l'option More située en haut à droite puis sur Destroy Une fenêtre de confirmation s'affichera et il faudra valider l'action en cliquant sur le bouton correspondant. Cette procédure doit être répétée sur le second hyperviseur.
+Un pop-up de confirmation s'affiche et il nous suffit d'entrer le nom du volume ZFS et de cliquer sur le bouton "Remove" afin de confirmer la suppression.
 
 ![image](https://github.com/user-attachments/assets/b59a26ed-88bb-45e9-91e7-627fbe871438)
 
-
-
-La deuxième étape se déroule dans Datacenter Il faut accéder à l'onglet Storage et supprimer le stockage de type ZFS qui avait été nommé VMs.
+Nous allons ensuite également le supprimer dans l'onglet "Storage" de notre cluster "Datacenter".
 
 ![Capture_decran_2024-11-06_144115](https://github.com/user-attachments/assets/70e22e6b-bcb9-41a6-bbed-7be9b800d65b)
 
-### La création d'un nouvel espace de stockage de type Directory.
+### Création d'un nouvel espace de stockage de type Directory
 
-Cette opération s'effectue en deux étapes principales
+Nous allons donc créer 2 espaces de stockage de type Directory afin de remplacer le ZFS.
 
-Dans un premier temps, il faut créer un Directory sur chacun des hyperviseurs hyp-stu-24X Pour cela, accédez au menu Disks et sélectionnez l'onglet Directory Ensuite, créez un nouveau Directory en lui attribuant un nom qui fait référence à l'hyperviseur sur lequel il est situé. Répétez cette procédure pour le second hyperviseur.
-
+Nous créons le premier sur notre hyperviseur "hyp-stu-241". Pour ce faire, nous allons dans l'onglet "Disks", puis dans l'onglet "Directory". 
+Nous cliquons ensuite sur le bouton "Create: Directory" et choisissons le premier disque disponible sur lequel le stocker. 
 
 ![image](https://github.com/user-attachments/assets/9d8d4dcb-9b9d-4143-8e65-cc502eee627c)
 
-La deuxième étape consiste à créer un Directory au niveau du Datacenter Pour ce faire, allez dans l'onglet Storage du Datacenter, cliquez sur Add, puis sélectionnez Directory Vous pourrez ensuite associer ce Directory aux deux hyperviseurs en lui attribuant le nom iso et en spécifiant qu'il sera utilisé pour stocker des images ISO.
+Nous allons créer le deuxième sur le cluster. Dans l'onglet "Storage", nous cliquons sur le bouton "Add" et choisissons l'option "Directory".
 
 ![image](https://github.com/user-attachments/assets/8b022519-6e3a-4099-a0b2-bcb2be000c3c)
 
-![image](https://github.com/user-attachments/assets/4c54b5d9-79ba-4ca8-a644-3b15050e4fd4)
+Nou choisissons les deux hyperviseur dans "Node" afin que les deux puissent accéder à cet espace de stockage et nous choisissons ISO image pour le "Content" car cet espace servira à stocker les images ISO des machines virtuelles.
 
+![image](https://github.com/user-attachments/assets/4c54b5d9-79ba-4ca8-a644-3b15050e4fd4)
 
 ## 1. Installation de Windows Server 2022
 
