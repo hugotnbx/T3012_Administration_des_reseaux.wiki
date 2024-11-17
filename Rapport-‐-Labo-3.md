@@ -167,60 +167,69 @@ Et nous redémarrons la machine pour que les changements puissent être correcte
 
 ![Capture d'écran 2024-11-07 091915](https://github.com/user-attachments/assets/425ca3d6-4840-4b1f-90b1-2e139f03151a)
 
-## 4. Configuration du Server Domain Controller
+### 3.5. Vérification
 
-Une fois l'installation de Windows accomplie sur la VM WINDOWS-SERVER, nous pouvons passer à la configuration du Server Domain Controller. Au lancement de la machine nous pouvons choisir le Server Manager. Il y'a plusieurs sections à notre disposition tels que Dashboard, Local Server, All Servers et File and Storage Services.
-
-La première chose à faire est de changer le nom et le fuseau horaire de notre serveur. En allant dans la section Local Server nous observons que le nom par défaut de l'ordinateur est WIN-4RIRT7A9GLV et son fuseau horaire est réglé sur le (UTC-8:00)Pacific Time (US & Canada). (Le processus pour changer de nom et de fuseau horaire est le même pour WIN-CLIENT et WIN-SERVER, nous allons utiliser les photos de la démarche de WIN-CLIENT pour illustrer nos propos.) 
-
-![name](https://github.com/user-attachments/assets/cd1af0b2-5cd0-4a3a-8115-0b972e58f2a9)
-
-![nom](https://github.com/user-attachments/assets/955c2de0-ef32-484f-b9fd-3a0699863ae8)
-
-![timeZone](https://github.com/user-attachments/assets/830d6618-d6de-4d4d-bfaf-0fec23cb2f3c)
-
-![ethernet](https://github.com/user-attachments/assets/40864256-3460-4caf-90da-0beb98eff26e)
-
-![ipv4](https://github.com/user-attachments/assets/e0c00af2-2b1f-4d13-b9f0-2ca4f6fa74d0)
-
-![ip](https://github.com/user-attachments/assets/b868a28e-5757-4a7a-a93f-50c9171b6676)
-
-![statusOK](https://github.com/user-attachments/assets/1229a1a2-0663-4d36-a1ec-9391359c62e6)
-
-![restart](https://github.com/user-attachments/assets/576e52fe-5420-4a88-9bf4-73593132361b)
+Après que la machine ai été redémarrée, nous acceptons que la machine soit visible par les autres machines sur le réseau.
 
 ![authorization](https://github.com/user-attachments/assets/ff665e5e-8650-42bf-b26c-176ddc8ac04c)
 
+Et nous pouvons ensuite constater que nous sommes correctement connecté au réseau et que la machine a accès à internet.
+
 ![network](https://github.com/user-attachments/assets/c4aea832-1b5c-4d5d-bee7-b6b58ef0fac4)
 
-Pour configurer les rôles de notre serveur nous pouvons aller dans la section Manage puis "Add Role and Features". Un wizard d'installation va se lancer afin d'installer cette fonctionnalité. On choisit l'option "Role-based or feature-based installation" puis le serveur sur lequel lancer l'installation.
- 
+![statusOK](https://github.com/user-attachments/assets/1229a1a2-0663-4d36-a1ec-9391359c62e6)
+
+## 4. Configuration du Domain Controller
+
+Ces différentes opérations sont effectuées sur la machine virtuelle qui sert de serveur.
+
+### 4.1. Ajout des rôles et des fonctionnalités 
+
+Pour ajouter des rôles et des fonctionnalités à notre serveur, nous allons dans la section "Manage" puis dans l'option "Add Role and Features". 
+
+![Capture d'écran 2024-11-10 152735](https://github.com/user-attachments/assets/74e61e4a-ca8d-47d3-8df2-8b306d1ea910)
+
+Un wizard d'installation est lancé et nous cliquons sur l'option "Next".
+
 ![roleswizard](https://github.com/user-attachments/assets/e8a526c4-e3f5-45d1-b04f-937699b4e872)
+
+Nous choisissons ensuite l'option "Role-based or feature-based installation".
 
 ![rbased](https://github.com/user-attachments/assets/fc83ee8b-58ac-464e-b4f0-4bfc4bce8542)
 
+Nous choisissons également le serveur sur lequel nous voulons installer les rôles et les fonctionnalités. 
+
 ![location](https://github.com/user-attachments/assets/1011e7b0-9ad2-4b1d-8956-dea4480409f7)
 
-
-Par la suite, nous pouvons choisir les rôles que l'on souhaite ajouté dans notre cas nous avons choisi "File and Storage Services","Active Directory Domain Services", "DHCP Server", et "DNS Server" . 
+Nous pouvons maintenant choisir les rôles que le serveur va tenir et que nous voulons ajouter. Nous sélectionnons donc les options suivantes : 
+- File and Storage Services
+- Active Directory Domain Services
+- DHCP Server
+- DNS Server 
 
 ![roles](https://github.com/user-attachments/assets/b0e6b44b-1309-484f-9de2-8284e0163fd8)
 
-Normalement si il y'a des dépendances, le wizard vous demandera si vous voulez les installer en même temps. 
+A chaque fois qu'on coche un nouveau rôle, il faut cliquer sur l'option "Add features" du pop-up qui est apparu.
 
-![depedn](https://github.com/user-attachments/assets/475b7900-fdb7-46ae-bf0e-9c9d9a8f228e)
+![Capture d'écran 2024-11-10 153028](https://github.com/user-attachments/assets/9f6982a9-4133-447c-8ce0-b9044025db61)
 
-Dans la section Features nous avons ajouter "Group Policy Management".
+Nous ajoutons seulement la fonctionnalité "Group Policy Management" et cliquons sur l'option "Next".
+
 ![Features](https://github.com/user-attachments/assets/6570c1e6-d7ed-4ec4-8aed-38b9d81f9f7e)
 
-Passons directement les sections DHCP et DNS avant de clôturer l'installation.
-
+Nous cliquons sur l'option "Next".
 
 ![DHCP](https://github.com/user-attachments/assets/455ef4bf-505a-4750-bb06-1951d3b0ee7c)
 
+Nous cliquons sur l'option "Next".
+
 ![DNS](https://github.com/user-attachments/assets/efbf7cf5-d27f-4500-97d5-65c9746ea65f)
 
+Nous cliquons sur l'option "Installer" afin de clôturer l'ajout des rôles et des fonctionnalités du serveur.
+
 ![confirmation](https://github.com/user-attachments/assets/6a6b4a65-4b8f-447a-a452-8e7e80941598)
+
+### 4.2. Configuration du Domain Controller
 
 Lors de la configuration du Domain Controller le nom de domaine que nous avons choisi pour notre serveur est "stu24.lab".
 ![DomainController](https://github.com/user-attachments/assets/efad4b4c-bc51-474b-9505-ff00919f9a4d)
