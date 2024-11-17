@@ -58,3 +58,12 @@ Vous pouvez maintenant tenter de vous connecter avec votre nom d'utilisateur. Si
 ![image](https://github.com/user-attachments/assets/5bb67739-5f19-4d00-92b6-33e0751e3088)
 
 
+
+
+
+![Capture_decran_2024-11-11_172427](https://github.com/user-attachments/assets/c4d5493d-8557-4a32-9ec1-62e0d6cfb049)
+![Capture_decran_2024-11-11_171040](https://github.com/user-attachments/assets/41aa16d5-655c-4c27-b121-d1115e8ac8a7)
+
+![Capture_decran_2024-11-11_170940](https://github.com/user-attachments/assets/414574c7-a432-4ca4-807e-f025031cfbd6)
+![Capture_decran_2024-11-11_192203](https://github.com/user-attachments/assets/c456bd4b-6f4d-4a04-bcbc-64607e65fa4e)
+
