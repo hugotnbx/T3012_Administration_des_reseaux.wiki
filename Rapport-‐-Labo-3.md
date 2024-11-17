@@ -21,15 +21,15 @@ Nous allons d'abord supprimer l'espace de stockage ZFS que nous avions créé su
 
 Pour ce faire, nous nous rendons dans l'onglet "ZFS" de l'un de nos hyperviseurs, et nous cliquons sur le bouton "More", puis sur l'option "Destroy". 
 
-![Capture d'écran 2024-11-06 144004](https://github.com/user-attachments/assets/5498fcd3-c1e1-4595-b3c4-f8f67aa2b37d)
+<img src="https://github.com/user-attachments/assets/5498fcd3-c1e1-4595-b3c4-f8f67aa2b37d" width="80%">
 
 Un pop-up de confirmation s'affiche et il nous suffit d'entrer le nom du volume ZFS et de cliquer sur le bouton "Remove" afin de confirmer la suppression.
 
-![image](https://github.com/user-attachments/assets/b59a26ed-88bb-45e9-91e7-627fbe871438)
+<img src="https://github.com/user-attachments/assets/b59a26ed-88bb-45e9-91e7-627fbe871438" width="80%">
 
 Nous allons ensuite également le supprimer dans l'onglet "Storage" de notre cluster "Datacenter".
 
-![Capture_decran_2024-11-06_144115](https://github.com/user-attachments/assets/70e22e6b-bcb9-41a6-bbed-7be9b800d65b)
+<img src="https://github.com/user-attachments/assets/70e22e6b-bcb9-41a6-bbed-7be9b800d65b" width="80%">
 
 ### Création d'un nouvel espace de stockage de type Directory
 
@@ -38,15 +38,15 @@ Nous allons donc créer 2 espaces de stockage de type Directory afin de remplace
 Nous créons le premier sur notre hyperviseur "hyp-stu-241". Pour ce faire, nous allons dans l'onglet "Disks", puis dans l'onglet "Directory". 
 Nous cliquons ensuite sur le bouton "Create: Directory" et choisissons le premier disque disponible sur lequel le stocker. 
 
-![image](https://github.com/user-attachments/assets/9d8d4dcb-9b9d-4143-8e65-cc502eee627c)
+<img src="https://github.com/user-attachments/assets/9d8d4dcb-9b9d-4143-8e65-cc502eee627c" width="80%">
 
 Nous allons créer le deuxième sur le cluster. Dans l'onglet "Storage", nous cliquons sur le bouton "Add" et choisissons l'option "Directory".
 
-![image](https://github.com/user-attachments/assets/8b022519-6e3a-4099-a0b2-bcb2be000c3c)
+<img src="https://github.com/user-attachments/assets/8b022519-6e3a-4099-a0b2-bcb2be000c3c" width="80%">
 
 Nou choisissons les deux hyperviseur dans "Node" afin que les deux puissent accéder à cet espace de stockage et nous choisissons ISO image pour le "Content" car cet espace servira à stocker les images ISO des machines virtuelles.
 
-![image](https://github.com/user-attachments/assets/4c54b5d9-79ba-4ca8-a644-3b15050e4fd4)
+<img src="https://github.com/user-attachments/assets/4c54b5d9-79ba-4ca8-a644-3b15050e4fd4" width="80%">
 
 ## 1. Création des machines virtuelles Windows Server 2022
 
@@ -60,9 +60,9 @@ Afin de pouvoir créer les machines virtuelles Windows Server 2022, nous allons 
 
 Pour télécharger ces images, nous nous rendons dans le dossier "Storage" qui se trouve en dessous de notre hyperviseur, puis dans l'espace de stockage Directory que nous avons précédemment créé. Nous allons ensuite dans l'onglet "ISO Images" et nous cliquons sur le bouton "Download from URL".
 
-![Capture d'écran 2024-11-06 154010](https://github.com/user-attachments/assets/c261f519-2a5b-4a21-984b-38d2948bab21)
+<img src="https://github.com/user-attachments/assets/c261f519-2a5b-4a21-984b-38d2948bab21" width="80%">
 
-![Capture d'écran 2024-11-06 155425](https://github.com/user-attachments/assets/f9d87c9c-73aa-49a4-b80c-1df518facecc)
+<img src="https://github.com/user-attachments/assets/f9d87c9c-73aa-49a4-b80c-1df518facecc" width="80%">
 
 ### 1.2. Création des machines virtuelles
 
@@ -70,50 +70,7 @@ Dans le cadre de l'Active Directory, nous allons créer 2 machines virtuelles Wi
 
 Nous avons créer les 2 machines virtuelles Windows Server 2022 en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Création-d'une-machine-virtuelle-Windows-Server-2022).
 
-## 2. Installation du système d'exploitation Windows Server 2O22 sur les machines virtuelles
-
-Une fois qu'on a crées et lancés les VMs un menu contextuel apparaît et nous demande de choisir la langue, la time zone ainsi que le clavier à installer.
-
-![langueWindows](https://github.com/user-attachments/assets/e2f70d44-ea86-4ccd-aa96-4c8fc69e6875)
-
-Par la suite, le menu nous propose un bouton permettant d'installer windows. En cliquant dessus 
-![installer](https://github.com/user-attachments/assets/9d985eab-b78c-45e0-ad9a-b4c31122a8b4)
-
-Nous enchaînons avec le menu des drivers à installer. Nous avons choisi le driver VirtiO de Red Hat que nous avons installé préalablement.
-
-
-![diver](https://github.com/user-attachments/assets/e3df1b83-660f-450c-8a0e-6f4e4d724536)
-
-Après avoir choisi le driver d'installation, une clause concernant l'installation de Windows apparaît.
-
-![accepter](https://github.com/user-attachments/assets/d422a6ef-ccf1-49ec-9d27-42afc4b5d189)
-
-Une fois que nous avons lu et choisi d'accepter la clause d'installation, nous pouvons choisir la version de Windows à installer. Dans notre cas nous avons choisi le Windows Server 2022 Standard Evaluation (Desktop Experience) afin d'avoir accès à un GUI.  
-
-
-![Capture_decran_2024-11-06_161641](https://github.com/user-attachments/assets/2fc0a345-a2cf-49c6-8307-7c4b73004b94)
-
-
-Pour le choix du type d'installation que nous devons faire, nous avons choisi la méthode Custom.
-
-![option](https://github.com/user-attachments/assets/225b8882-34d8-41ff-91e8-5eee155696ca)
-
-Après avoir choisi la méthode custom il faut définir le driver qu'on va utiliser pour l'installation. Nous pouvons choisir un local driver en cliquant sur le bouton associé. Par la suite nous allons dans VirtiO, puis le dossier amd64. Nous cherchons le dossier 2K22 qui va nous servir à installer Windows Server 2022.
-
-![localDriver](https://github.com/user-attachments/assets/d2524990-4c8b-4cad-ae8a-e877c4bc2036)
-![Capture_decran_2024-11-06_161833](https://github.com/user-attachments/assets/a440effb-0adc-4121-a2c6-034f82b3bef8)
-![2k22](https://github.com/user-attachments/assets/52e2ac7b-7eaa-4910-b2a2-90bba2d91c09)
-
-On choisit le drive sur lequel installer le système d'exploitation.
-![drive0](https://github.com/user-attachments/assets/3e2e606c-dfcc-4abe-af21-9a70b2dd82a0)
-
-À la fin de l'installation de Windows, on doit choisir le mot de passe de l'administrateur.La machine redémarre et lance la page de connexion pour un utilisateur. 
-
-![admin](https://github.com/user-attachments/assets/e3067ed3-fa11-4760-987e-8c05b330a777)
-
-![login](https://github.com/user-attachments/assets/b97522d5-71b6-497f-bff6-d6c18839d931)
-
-
+## 2. Installation du système d'exploitation Windows Server 2022 sur les machines virtuelles
 
 ## 3. Configuration du Server Domain Controller
 
