@@ -1,15 +1,16 @@
 # Contexte 
 
-Ce document explique en détails la procédure à suivre pour installer le système d'exploitation Windows Server 2022 sur une machine virtuelle.
+Ce document explique en détails la procédure à suivre pour installer Windows Server 2022 sur une machine virtuelle.
 
 # Procédure 
 
-Une fois qu'on a crées et lancés les VMs un menu contextuel apparaît et nous demande de choisir la langue, la time zone ainsi que le clavier à installer.
+Une fois la machine virtuelle démarrée, la première chose à faire est de choisir la langue, la zone et le clavier à installer.
 
-![langueWindows](https://github.com/user-attachments/assets/e2f70d44-ea86-4ccd-aa96-4c8fc69e6875)
+<img src="https://github.com/user-attachments/assets/e2f70d44-ea86-4ccd-aa96-4c8fc69e6875" width="80%">
 
-Par la suite, le menu nous propose un bouton permettant d'installer windows. En cliquant dessus 
-![installer](https://github.com/user-attachments/assets/9d985eab-b78c-45e0-ad9a-b4c31122a8b4)
+Ensuite, nous cliquons sur le bouton "Install" pour démarrer le processus d'installation de Windows Server 2022.
+
+<img src="https://github.com/user-attachments/assets/9d985eab-b78c-45e0-ad9a-b4c31122a8b4" width="80%">
 
 Nous enchaînons avec le menu des drivers à installer. Nous avons choisi le driver VirtiO de Red Hat que nous avons installé préalablement.
 
