@@ -48,58 +48,16 @@ Nou choisissons les deux hyperviseur dans "Node" afin que les deux puissent acc�
 
 ![image](https://github.com/user-attachments/assets/4c54b5d9-79ba-4ca8-a644-3b15050e4fd4)
 
-## 1. Installation de Windows Server 2022
+## 1. Création des machines virtuelles Windows Server 2022
 
-[Installer VM avec comme os Windows Server 2022](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Création-d'une-machine-virtuelle-Windows-Server-2022)
+Dans le cadre de l'Active Directory, nous allons créer 2 machines virtuelles Windows Server 2022. Une des deux jouera le rôle de serveur et donc de contrôleur de domaine, et l'autre sera un simple client du domaine.
 
-Dans le cadre de ce laboratoire, nous devons effectuer la démarche 2 fois. Une première fois pour créer la VM qui nous servira de serveur, et la seconde fois pour créer la VM qui nous servira de client.
+Nous avons créer les 2 machines virtuelles Windows Server 2022 en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Création-d'une-machine-virtuelle-Windows-Server-2022).
 
-### Création des VM Windows
-Pour commencer nous allons dans le menu créer une nouvelle VM. Un menu contextuel va apparaître avec les différents champs à remplir.
+## 2. Installation du système d'exploitation Windows Server 2O22 sur les machines virtuelles
 
-Voici les différents options que nous avons rentrés pour les différents sections de la création d'une VM Windows:
-
-* Général:
-Dans cette section, nous avons choisi d'utiliser l'hyperviseur hyp-stu-241 comme node pour la VM. On lui a donné l'ID 103 et le nom de WIN-SERVER.
-
-![general](https://github.com/user-attachments/assets/a1211b4c-5ce1-44d1-8ed5-f0c4bb7d8692)
-
-* OS :
-Dans la partie OS il faut préciser que le stockage se fait sur DIR-241. On choisit l'ISO Windows sur laquelle on construit notre VM serveur en précisant qu'il est du type Windows. Il ne faut pas oublier de cocher la case "add additional drive for VirtiO drivers" afin de rajouter notre fichier virtio-win.iso. 
-
-![OS](https://github.com/user-attachments/assets/0dc385a9-ad48-43b6-bbb7-d57537947963)
-
-* System :
-Pour les informations systèmes, nous avons choisi d'utiliser SPICE en carte graphique, q35 pour machine, VirtiO SCSI single en SCSI Controller, OVMF(UEFI) pour le BIOS. Nous avons cocher les options add EFI Disk, Qemu Agent, Add TPM, ainsi que Pre-Enroll keys. Pour les options EFI Storage et le TPM Storage nous avons choisi d'utiliser le DIR-241. Pour le format nous l'avons laissé en QEMU image format(qcow2) et la version en 2.0.
-
-![system](https://github.com/user-attachments/assets/df4aafed-51c6-48b1-9731-b086bd79d07e)
-
-* Disks : 
-Sur la section Disks nous avons laissé les options de bases pour la plupart des options. Cependant il faut s'assurer qu'on ne donne pas plus de 50 GB de taille à notre disque virtuel et que le stockage se fasse sur LVMs.
-
-![lvms](https://github.com/user-attachments/assets/c9784747-f8d3-4ab3-a815-e3b212fe2d29)
-
-* CPU : 
-Pour les options de la section CPU, nous avons laissé les options au minimum en fonction du matériel disponible.
-
-![CPU les 2 VM](https://github.com/user-attachments/assets/08eb2e4a-6edc-4073-a1c7-9f3a6a54581b)
-
-* Memory : 
-Pour la mémoire nous l'avons mise à 2GB de ram car nous n'avons que 8GB de ram disponible.
-![Capture_decran_2024-11-06_160925](https://github.com/user-attachments/assets/135e45b7-8389-4f8a-ba38-053cbcbad2cf)
-
-* Network : 
-C'est dans cette section que nous configurons les vlans pour chaque VM. 
-
-![vlanVM1](https://github.com/user-attachments/assets/8499a912-6230-469d-ae04-fc5038deba44)
-
-* Confirm : 
-Dans cette section nous avons un récapitulatif des options que nous avons complétés.
-
-![confirmVM1](https://github.com/user-attachments/assets/021705f0-97f7-45d4-a213-051e855e1926)
-
-### Installation du système d'exploitation Windows sur les VMs
 Une fois qu'on a crées et lancés les VMs un menu contextuel apparaît et nous demande de choisir la langue, la time zone ainsi que le clavier à installer.
+
 ![langueWindows](https://github.com/user-attachments/assets/e2f70d44-ea86-4ccd-aa96-4c8fc69e6875)
 
 Par la suite, le menu nous propose un bouton permettant d'installer windows. En cliquant dessus 
@@ -141,7 +99,7 @@ On choisit le drive sur lequel installer le système d'exploitation.
 
 
 
-## 2. Configuration du Server Domain Controller
+## 3. Configuration du Server Domain Controller
 
 Une fois l'installation de Windows accomplie sur la VM WINDOWS-SERVER, nous pouvons passer à la configuration du Server Domain Controller. Au lancement de la machine nous pouvons choisir le Server Manager. Il y'a plusieurs sections à notre disposition tels que Dashboard, Local Server, All Servers et File and Storage Services.
 
@@ -239,15 +197,15 @@ Nous pouvons clôturer la configuration du contrôleur de domaine avec les secti
 ![prérequis](https://github.com/user-attachments/assets/36490e8d-5958-4028-8350-99bdbd6887a8)
 
 
-## 3. Gestion de l'Active Directory (AD)
+## 4. Gestion de l'Active Directory (AD)
 
 
 
 Pour gérer les différents rôles de notre active directory, 
 
-## 4. Gestion du Domaine
+## 5. Gestion du Domaine
 
-## 5. Question
+## 6. Questions
 
 > 1. A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? Expliquez brièvement le concept associé.
 > 2. Qu’est-ce qu’une GPO? A quoi ça sert?
