@@ -187,7 +187,45 @@ Une fois l'installation terminé, nous pouvons voir que dans le section Network 
 
 ![network](https://github.com/user-attachments/assets/c4aea832-1b5c-4d5d-bee7-b6b58ef0fac4)
 
+Pour configurer les rôles de notre serveur nous pouvons aller dans la section Manage puis "Add Role and Features". Un wizard d'installation va se lancer afin d'installer cette fonctionnalité. On choisit l'option "Role-based or feature-based installation" puis le serveur sur lequel lancer l'installation. 
+
+Par la suite, nous pouvons choisir les rôles que l'on souhaite ajouté dans notre cas nous avons choisi "File and Storage Services","Active Directory Domain Services", "DHCP Server", et "DNS Server" . 
+
+Normalement si il y'a des dépendances, le wizard vous demandera si vous voulez les installer en même temps. 
+
+Dans la section Features nous avons ajouter "Group Policy Management".
+
+Passons directement les sections DHCP et DNS avant de clôturer l'installation.
+
+
+
+![addRoles](https://github.com/user-attachments/assets/77673673-5c89-4e4b-a663-b7be7357ad0f)
+
+![roleswizard](https://github.com/user-attachments/assets/e8a526c4-e3f5-45d1-b04f-937699b4e872)
+
+![rbased](https://github.com/user-attachments/assets/fc83ee8b-58ac-464e-b4f0-4bfc4bce8542)
+
+![location](https://github.com/user-attachments/assets/1011e7b0-9ad2-4b1d-8956-dea4480409f7)
+
+![roles](https://github.com/user-attachments/assets/b0e6b44b-1309-484f-9de2-8284e0163fd8)
+
+![Features](https://github.com/user-attachments/assets/6570c1e6-d7ed-4ec4-8aed-38b9d81f9f7e)
+
+![depedn](https://github.com/user-attachments/assets/475b7900-fdb7-46ae-bf0e-9c9d9a8f228e)
+
+![DHCP](https://github.com/user-attachments/assets/455ef4bf-505a-4750-bb06-1951d3b0ee7c)
+
+![DNS](https://github.com/user-attachments/assets/efbf7cf5-d27f-4500-97d5-65c9746ea65f)
+
+![confirmation](https://github.com/user-attachments/assets/6a6b4a65-4b8f-447a-a452-8e7e80941598)
+
+
+
 ## 3. Gestion de l'Active Directory (AD)
+
+
+
+Pour gérer les différents rôles de notre active directory, 
 
 ## 4. Gestion du Domaine
 
