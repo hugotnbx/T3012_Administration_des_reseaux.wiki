@@ -45,3 +45,16 @@ Pour créer un groupe pour les utilisateurs, faites un clic droit sur l'OU group
 Pour poursuivre, sélectionnez l’utilisateur créé dans l’OU utilisateurs, faites un clic droit, puis choisissez Add to Group. Sélectionnez le groupe que vous avez créé et cliquez sur OK.
 
 ![image](https://github.com/user-attachments/assets/da413e64-3896-45f3-bf7f-8d7152dee302)
+
+
+
+Vous devez modifier la configuration réseau de votre poste client pour utiliser le WIN-SERVER comme serveur DNS. Pour ce faire, il suffit de mettre à jour les paramètres DNS dans les propriétés de votre connexion réseau, en entrant l'adresse IP du WIN-SERVER comme serveur DNS principal.
+
+![image](https://github.com/user-attachments/assets/a91aa4b8-3a75-45fd-9709-3331f4736ce8)
+
+Vous pouvez maintenant tenter de vous connecter avec votre nom d'utilisateur. Si vous avez suivi les étapes correctement, vous devriez pouvoir accéder à votre compte.
+
+![image](https://github.com/user-attachments/assets/8966dd98-a232-4f97-8ac3-997c9b0eb92d)
+![image](https://github.com/user-attachments/assets/5bb67739-5f19-4d00-92b6-33e0751e3088)
+
+
