@@ -267,9 +267,15 @@ Une fois ces étapes finies, la machine va redémarrer car l'Active Directory a 
 
 ![Capture d'écran 2024-11-11 121401](https://github.com/user-attachments/assets/331f608b-e19f-48c4-bcc4-deaafd10b8d6)
 
-Et l'administrateur se trouve maintenant dans le domaine STU24.
+### 4.3. Vérification
+
+Nous pouvons maintenant constater que le compte de l'administrateur se trouve dans le domaine STU24.
 
 ![Capture d'écran 2024-11-11 121739](https://github.com/user-attachments/assets/b3019231-5546-4693-be57-46e80c04375d)
+
+Nous effectuons la commande "dcdiag" afin de vérifier que les connexions et le DNS sont correctement configurés.
+
+![Capture d'écran 2024-11-11 122024](https://github.com/user-attachments/assets/0c939bdf-d4e9-4a79-bc99-8f3d93169e56)
 
 ## 5. Gestion de l'Active Directory (AD)
 
