@@ -50,6 +50,22 @@ Nou choisissons les deux hyperviseur dans "Node" afin que les deux puissent acc�
 
 ## 1. Création des machines virtuelles Windows Server 2022
 
+### 1.1. Téléchargements des images ISO
+
+Nous allons ensuite ensuite télécharger une image Linux pour créer nos machines virtuelles. Pour ce faire, nous nous rendons dans le dossier "Storage" qui se trouve en dessous de notre hyperviseur, puis dans "local (hyp-stu-241)". Nous allons ensuite dans l'onglet "ISO Images" et nous cliquons sur le bouton "Download from URL".
+
+Afin de pouvoir créer les machines virtuelles Windows Server 2022, nous allons devoir télécharger deux ISO : 
+- L'image de la machine virtuelle Windows Server 2022 : https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US
+- L'image d'un matériel virtuel de type "virtio" qui nous permettra d'ajouter des drivers dans Windows : https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
+
+Pour télécharger ces images, nous nous rendons dans le dossier "Storage" qui se trouve en dessous de notre hyperviseur, puis dans l'espace de stockage Directory que nous avons précédemment créé. Nous allons ensuite dans l'onglet "ISO Images" et nous cliquons sur le bouton "Download from URL".
+
+![Capture d'écran 2024-11-06 154010](https://github.com/user-attachments/assets/c261f519-2a5b-4a21-984b-38d2948bab21)
+
+![Capture d'écran 2024-11-06 155425](https://github.com/user-attachments/assets/f9d87c9c-73aa-49a4-b80c-1df518facecc)
+
+### 1.2. Création des machines virtuelles
+
 Dans le cadre de l'Active Directory, nous allons créer 2 machines virtuelles Windows Server 2022. Une des deux jouera le rôle de serveur et donc de contrôleur de domaine, et l'autre sera un simple client du domaine.
 
 Nous avons créer les 2 machines virtuelles Windows Server 2022 en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Création-d'une-machine-virtuelle-Windows-Server-2022).
