@@ -72,36 +72,112 @@ Nous avons créer les 2 machines virtuelles Windows Server 2022 en appliquant la
 
 ## 2. Installation du système d'exploitation Windows Server 2022 sur les machines virtuelles
 
-## 3. Configuration du Server Domain Controller
+## 2.1. Installation du système d'exploitation
+
+Nous avons installer Windows Server 2022 sur les machines virtuelles en appliquant la procédure disponible à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-de-Windows-Server-2022-sur-une-machine-virtuelle).
+
+## 2.2. Connexion au compte de l'administrateur
+
+Une fois la machine virtuelle démarrée, nous arrivons sur cette page : 
+
+<img src="https://github.com/user-attachments/assets/4228511d-e128-424f-b665-eced8ff5a24d" width="80%">
+
+Pour arriver à la page de connexion, l'utilisation du "Ctrl+Alt+Delete" ne marche pas car elle s'applique sur la machine hôte de l'utilisateur. Pour régler le problème, il faut ouvrir la barre de contrôle sur le côté gauche de l'écran. Ensuite, il faut appuyer sur le premier bouton et une nouvelle série d'options s'affichent. Il faut cliquer sur le dernier bouton de la liste, celui-ci réalise l'équivalent du "Ctrl+Alt+Delete". 
+
+<img src="https://github.com/user-attachments/assets/e1969cc6-a81a-4bf1-b7e5-d30194f02e41" width="80%">
+
+Nous avons maintenant accès à la page de connexion et pouvons entrer notre mot de passe. 
+
+<img src="https://github.com/user-attachments/assets/8db7e5e0-d1f0-48d5-aef6-3472675f843b" width="80%">
+
+## 3. Configurations de base de la machine virtuelle 
+
+Nous allons maintenant réaliser les configurations de base de notre machine serveur et de notre machine client. Les opérations ci-dessous sont donc à réaliser sur les deux machines.
+
+Au lancement de la machine virtuelle, l'application "Server Manager" va automatiquement s'ouvrir. C'est dans cette interface que nous allons pouvoir renommer la machine, lui attribuer une adresse IP, changer son Time zone, gérer l'Active Directory, etc. Nous pouvons remarquer qu'il n'y a pas d'option permettant d'attribuer une adresse IP à la machine. Cela veut dire qu'il n'y a aucune carte réseau d'installer. 
+
+![server_manager](https://github.com/user-attachments/assets/3f1c71e6-c9eb-49f0-ba63-8ada271cf9db)
+
+### 3.1. Installation d'une carte réseau
+
+Nous allons donc installer une carte réseau afin de pouvoir attribuer une adresse IP statique à notre machine. Pour ce faire, nous nous rendons sur le driver VirtiO et utilisons le wizard "virtio-win-gt-x64".
+
+![wizardLocation](https://github.com/user-attachments/assets/b32e3f82-268b-452e-b575-bc493eae8795)
+
+Nous cliquons sur l'option "Next".
+
+![startWiz](https://github.com/user-attachments/assets/fdc7e3da-1869-4ca6-b3fb-9a35244ebcb7)
+
+Nous acceptons les termes et cliquons sur l'option "Next".
+
+![Terms](https://github.com/user-attachments/assets/3ef0cb66-ca9f-4800-8145-6d83a83ded36)
+
+Nous laissons les fonctionnalités par défaut qui vont être installées et cliquons sur l'option "Next".
+
+![network](https://github.com/user-attachments/assets/761f14d7-790c-46df-b216-7261f600f3f4)
+
+Nous cliquons sur l'option "Install" afin d'installer la carte réseau et cliquons sur "Finish" après que l'installation soit terminée.
+
+![installer](https://github.com/user-attachments/assets/12dd4bb3-3196-482f-af84-4772ee30c1fa)
+![Capture d'écran 2024-11-07 091040](https://github.com/user-attachments/assets/b4ee61d1-e696-4c9d-9981-d3d652924b1d)
+
+Une fois l'installation terminé, nous pouvons constater qu'un paramètre "Ethernet" est apparu dans l'interface du Server Manager.
+
+![Capture d'écran 2024-11-07 091219](https://github.com/user-attachments/assets/2060648b-cc00-496e-903e-3271ffca1708)
+
+### 3.2. Attribution d'une adresse IP
+
+Afin d'attribuer une adresse IP à la machine, nous allons cliquer sur le texte bleu à droite du paramètre "Ethernet". Cela va ouvrir la l'onglet "Network Connections" où sont regroupés les différents réseau de la machine. Nous cliquons sur le réseau "Ethernet".
+
+![Capture d'écran 2024-11-07 091244](https://github.com/user-attachments/assets/311fed22-6e31-40db-a841-91d08c5c393f)
+
+Nous cliquons sur l'option "Properties".
+
+![Capture d'écran 2024-11-07 091303](https://github.com/user-attachments/assets/f309fb70-992d-42d5-ad95-d7f794003e2e)
+
+Nous choisissons le protocole IPv4 et cliquons à nouveau sur l'option "Properties".
+
+![Capture d'écran 2024-11-07 091324](https://github.com/user-attachments/assets/595c980c-61f5-40b4-b5e4-bac4485f8c44)
+
+Nous choisissons l'option "Use the following IP address" et nous pouvons maintenant attribuer une adresse IP statique à notre machine. Nous remplissons également le masque de sous-réseau, la passerelle par défaut, ainsi que le serveur DNS.
+
+![Capture d'écran 2024-11-07 091452](https://github.com/user-attachments/assets/6127ff14-50af-437d-988a-7687209daf03)
+
+### 3.3. Changement du Time zone de la machine
+
+Nous allons modifier le Time zone de la machine en cliquant sur le texte bleu à droite du paramètre "Time zone". Nous choisissons le Time zone "(UTC+01:00) Brussels". 
+
+![Capture d'écran 2024-11-07 091653](https://github.com/user-attachments/assets/397c8988-9d43-4f0c-9e96-14a315a0eb7d)
+
+### 3.4. Changement du nom de la machine virtuelle
+
+La machine virtuelle à reçu un nom automatiquement lors de sa création et de sa configuration. Pour que ce soit clair dans notre infrastructure, nous allons changer son nom à notre guise. Pour ce faire, nous cliquons sur le texte bleu à droite du paramètre "Computer name".
+
+![Capture d'écran 2024-11-07 091745](https://github.com/user-attachments/assets/15cc4b51-62ce-4293-8cbf-05711dcc31c1)
+
+Nous cliquons sur l'option "Change" et nous pouvons ensuite entrer notre nouveau nom de machine.
+
+![Capture d'écran 2024-11-07 091833](https://github.com/user-attachments/assets/1ce31a7c-3008-441f-b90b-afcb79605d64)
+
+Nous appliquons ensuite les changements effectués en cliquant sur l'option "Apply".
+
+![Capture d'écran 2024-11-07 091907](https://github.com/user-attachments/assets/b1fbfe9b-8def-4192-8e98-a750468d465a)
+
+Et nous redémarrons la machine pour que les changements puissent être correctement appliqués.
+
+![Capture d'écran 2024-11-07 091915](https://github.com/user-attachments/assets/425ca3d6-4840-4b1f-90b1-2e139f03151a)
+
+## 4. Configuration du Server Domain Controller
 
 Une fois l'installation de Windows accomplie sur la VM WINDOWS-SERVER, nous pouvons passer à la configuration du Server Domain Controller. Au lancement de la machine nous pouvons choisir le Server Manager. Il y'a plusieurs sections à notre disposition tels que Dashboard, Local Server, All Servers et File and Storage Services.
 
 La première chose à faire est de changer le nom et le fuseau horaire de notre serveur. En allant dans la section Local Server nous observons que le nom par défaut de l'ordinateur est WIN-4RIRT7A9GLV et son fuseau horaire est réglé sur le (UTC-8:00)Pacific Time (US & Canada). (Le processus pour changer de nom et de fuseau horaire est le même pour WIN-CLIENT et WIN-SERVER, nous allons utiliser les photos de la démarche de WIN-CLIENT pour illustrer nos propos.) 
-
-![server_manager](https://github.com/user-attachments/assets/3f1c71e6-c9eb-49f0-ba63-8ada271cf9db)
 
 ![name](https://github.com/user-attachments/assets/cd1af0b2-5cd0-4a3a-8115-0b972e58f2a9)
 
 ![nom](https://github.com/user-attachments/assets/955c2de0-ef32-484f-b9fd-3a0699863ae8)
 
 ![timeZone](https://github.com/user-attachments/assets/830d6618-d6de-4d4d-bfaf-0fec23cb2f3c)
-
-
-La deuxième étape à effectuer est de donner une adresse IP statique à notre serveur. Pour cela, nous devons d'abord installer une carte réseau (NIC) sur notre VM. Pour installer une NIC sur notre VM, nous devons retourner sur le driver VirtiO et utiliser le wizard "virtio-win-gt-x64".
-
-![wizardLocation](https://github.com/user-attachments/assets/b32e3f82-268b-452e-b575-bc493eae8795)
-
-![startWiz](https://github.com/user-attachments/assets/fdc7e3da-1869-4ca6-b3fb-9a35244ebcb7)
-
-![Terms](https://github.com/user-attachments/assets/3ef0cb66-ca9f-4800-8145-6d83a83ded36)
-
-Après avoir accepté les termes d'installation, nous avons une liste de fonctionnalités qui apparaît. Nous allons installer celui qui s'intitule Network. Nous pouvons ensuite appuyer sur le bouton installer.
-
-![network](https://github.com/user-attachments/assets/761f14d7-790c-46df-b216-7261f600f3f4)
-
-![installer](https://github.com/user-attachments/assets/12dd4bb3-3196-482f-af84-4772ee30c1fa)
-
-Une fois l'installation terminé, nous pouvons voir que dans le section Network and Internet qui se trouve dans les paramètres Windows qu'il y'a un périphérique "Ethernet" qui est apparu. En choisissant le bouton propriété nous pouvons accéder a une liste avec plusieurs fonctionnalités. Il faut choisir Internet Protocol Version 4 (TCP/IPv4) puis le bouton propriété afin de pouvoir éditer son adresse ipv4. À la fin de ce processus il faut redémarrer notre VM et nous pourrons nous connecter à un internet.
 
 ![ethernet](https://github.com/user-attachments/assets/40864256-3460-4caf-90da-0beb98eff26e)
 
@@ -170,15 +246,15 @@ Nous pouvons clôturer la configuration du contrôleur de domaine avec les secti
 ![prérequis](https://github.com/user-attachments/assets/36490e8d-5958-4028-8350-99bdbd6887a8)
 
 
-## 4. Gestion de l'Active Directory (AD)
+## 5. Gestion de l'Active Directory (AD)
 
 
 
 Pour gérer les différents rôles de notre active directory, 
 
-## 5. Gestion du Domaine
+## 6. Gestion du Domaine
 
-## 6. Questions
+## 7. Questions
 
 > 1. A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? Expliquez brièvement le concept associé.
 > 2. Qu’est-ce qu’une GPO? A quoi ça sert?
