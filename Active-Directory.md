@@ -1,0 +1,47 @@
+3. Gestion de l'Active Directory 
+
+Dans le Server Manager de la machine virtuelle WIN-SERVER, accédez au menu "Tools" et ouvrez la console "Active Directory Users and Computers". Cette console vous permettra de gérer l'Active Directory, ainsi que les utilisateurs, les groupes et les machines.
+
+![image](https://github.com/user-attachments/assets/98bfa62d-0224-4036-b6de-4b9787344f82)
+
+(a quoi sert la photo suivante ???)
+![image](https://github.com/user-attachments/assets/6945b388-8947-4b59-8904-e5d000f7186f)
+
+Commencez par créer des “Organizational Units” (OU), qui servent de répertoires organisés de manière hiérarchique. Dans ce contexte, créez les trois OUs suivants :
+
+* utilisateurs
+* groupes
+* ordinateurs
+
+![image](https://github.com/user-attachments/assets/e61f3e0c-2a50-451c-b576-07759dcc83b3)
+![image](https://github.com/user-attachments/assets/87e4f471-b4de-4c4d-873e-bf8f2bb1fe33)
+
+Pour créer un utilisateur, faites un clic droit sur l'OU utilisateurs, puis sélectionnez New > User. Cette action définit cette OU comme le répertoire dédié aux utilisateurs dans l'Active Directory.
+
+![image](https://github.com/user-attachments/assets/dcb0cd20-6973-4110-a656-8d7feefbf73e)
+
+Renseignez les informations nécessaires pour l'utilisateur, notamment :
+
+* Nom : le nom complet de l'utilisateur.
+* Prénom : le prénom de l'utilisateur.
+* Nom de login : généralement utilisé pour accéder au système.
+* Assurez-vous que le nom de login est bien associé au nom de domaine qui vous est attribué.
+* Enfin, définissez un mot de passe pour cet utilisateur.
+
+![image](https://github.com/user-attachments/assets/b6bd9051-5917-481e-9d5e-59d731ad51d3)
+![image](https://github.com/user-attachments/assets/59f3a37d-bf3f-4a6c-9e05-b7d463b471a6)
+
+Il vous suffit maintenant de cliquer sur Finish pour finaliser la création de l'utilisateur.
+
+![image](https://github.com/user-attachments/assets/ce88b57d-f452-4032-95b1-982839346d2e)
+
+Pour créer un groupe pour les utilisateurs, faites un clic droit sur l'OU groupes, puis sélectionnez New > Group. Cela permettra à l’Active Directory de définir ce groupe dans l'OU appropriée. Donnez un nom au groupe.
+
+![image](https://github.com/user-attachments/assets/25b596b9-5e21-4d54-b94c-4d0c199b4e0b)
+
+
+![image](https://github.com/user-attachments/assets/cbdb6579-b7da-418d-b0e5-fe1e14cc281a)
+
+Pour poursuivre, sélectionnez l’utilisateur créé dans l’OU utilisateurs, faites un clic droit, puis choisissez Add to Group. Sélectionnez le groupe que vous avez créé et cliquez sur OK.
+
+![image](https://github.com/user-attachments/assets/da413e64-3896-45f3-bf7f-8d7152dee302)
