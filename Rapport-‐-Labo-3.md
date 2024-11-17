@@ -187,31 +187,28 @@ Une fois l'installation terminé, nous pouvons voir que dans le section Network 
 
 ![network](https://github.com/user-attachments/assets/c4aea832-1b5c-4d5d-bee7-b6b58ef0fac4)
 
-Pour configurer les rôles de notre serveur nous pouvons aller dans la section Manage puis "Add Role and Features". Un wizard d'installation va se lancer afin d'installer cette fonctionnalité. On choisit l'option "Role-based or feature-based installation" puis le serveur sur lequel lancer l'installation. 
-
-Par la suite, nous pouvons choisir les rôles que l'on souhaite ajouté dans notre cas nous avons choisi "File and Storage Services","Active Directory Domain Services", "DHCP Server", et "DNS Server" . 
-
-Normalement si il y'a des dépendances, le wizard vous demandera si vous voulez les installer en même temps. 
-
-Dans la section Features nous avons ajouter "Group Policy Management".
-
-Passons directement les sections DHCP et DNS avant de clôturer l'installation.
-
-
-
-![addRoles](https://github.com/user-attachments/assets/77673673-5c89-4e4b-a663-b7be7357ad0f)
-
+Pour configurer les rôles de notre serveur nous pouvons aller dans la section Manage puis "Add Role and Features". Un wizard d'installation va se lancer afin d'installer cette fonctionnalité. On choisit l'option "Role-based or feature-based installation" puis le serveur sur lequel lancer l'installation.
+ 
 ![roleswizard](https://github.com/user-attachments/assets/e8a526c4-e3f5-45d1-b04f-937699b4e872)
 
 ![rbased](https://github.com/user-attachments/assets/fc83ee8b-58ac-464e-b4f0-4bfc4bce8542)
 
 ![location](https://github.com/user-attachments/assets/1011e7b0-9ad2-4b1d-8956-dea4480409f7)
 
+
+Par la suite, nous pouvons choisir les rôles que l'on souhaite ajouté dans notre cas nous avons choisi "File and Storage Services","Active Directory Domain Services", "DHCP Server", et "DNS Server" . 
+
 ![roles](https://github.com/user-attachments/assets/b0e6b44b-1309-484f-9de2-8284e0163fd8)
 
-![Features](https://github.com/user-attachments/assets/6570c1e6-d7ed-4ec4-8aed-38b9d81f9f7e)
+Normalement si il y'a des dépendances, le wizard vous demandera si vous voulez les installer en même temps. 
 
 ![depedn](https://github.com/user-attachments/assets/475b7900-fdb7-46ae-bf0e-9c9d9a8f228e)
+
+Dans la section Features nous avons ajouter "Group Policy Management".
+![Features](https://github.com/user-attachments/assets/6570c1e6-d7ed-4ec4-8aed-38b9d81f9f7e)
+
+Passons directement les sections DHCP et DNS avant de clôturer l'installation.
+
 
 ![DHCP](https://github.com/user-attachments/assets/455ef4bf-505a-4750-bb06-1951d3b0ee7c)
 
@@ -219,6 +216,28 @@ Passons directement les sections DHCP et DNS avant de clôturer l'installation.
 
 ![confirmation](https://github.com/user-attachments/assets/6a6b4a65-4b8f-447a-a452-8e7e80941598)
 
+Lors de la configuration du Domain Controller le nom de domaine que nous avons choisi pour notre serveur est "stu24.lab".
+![DomainController](https://github.com/user-attachments/assets/efad4b4c-bc51-474b-9505-ff00919f9a4d)
+
+Dans la section suivante nous avons cocher l'option serveur DNS et choisi le mot de passe du Recovery Mode (DSRM).
+
+![DomainController](https://github.com/user-attachments/assets/0fa80290-8d60-4135-8f23-8200e0f3865e)
+
+![delegation](https://github.com/user-attachments/assets/03f90e1d-b7b2-4b5f-9980-d2b9cf0d7682)
+
+Dans les options additionnels nous avons choisi comme nom de domaine NetBIOS "STU24".
+
+![netbios](https://github.com/user-attachments/assets/2939d373-a15d-4c27-99b0-cc353f3fdc6e)
+
+Dans l'étape suivante nous avons choisi l'emplacement de la base de données AD DS, les fichiers logs et SYSVOL.
+
+![paths](https://github.com/user-attachments/assets/aa277809-c312-4e31-bca5-565d11bfdf55)
+
+Nous pouvons clôturer la configuration du contrôleur de domaine avec les sections reviews et check de prérequis.
+
+![review](https://github.com/user-attachments/assets/6dcf30ef-2ff0-4f0e-8185-d41ab7ac4071)
+
+![prérequis](https://github.com/user-attachments/assets/36490e8d-5958-4028-8350-99bdbd6887a8)
 
 
 ## 3. Gestion de l'Active Directory (AD)
