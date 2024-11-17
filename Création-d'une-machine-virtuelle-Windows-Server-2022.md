@@ -17,12 +17,13 @@ Ensuite, nous choisissons le node dans lequel nous allons créer la machine virt
 
 ## OS
 
-Dans la partie "OS", nous sélectionnons l'image ISO SERVER située sur le stockage DIR-241 et ajoutons un driver Virtio en choisissant l'image ISO correspondante.
+Dans la partie "OS", nous sélectionnons l'espace de stockage DIR-241 pour le "Storage" et nous choisissons l'image ISO "SERVER" qui est l'image de Windows Server 2022 qui est stockée sur ce disque. Nous pouvons ensuite ajouter un driver Virtio en cochant la case "Add additional drive for VirtIO drivers" et en choisissant l'ISO correspondante qui est également stockée sur DIR-241.
+
 ![image](https://github.com/user-attachments/assets/fa9926b3-c65d-4676-b747-c7f16a4b03a2)
 
 ## System
 
-Dans la section System, nous sélectionnons Spice comme carte graphique et choisissons DIR-241 pour le stockage EFI et TPM
+Dans la partie "System", nous sélectionnons SPICE comme carte graphique et choisissons l'espace de stockage DIR-241 pour le stockage EFI et TPM.
 
 ![image](https://github.com/user-attachments/assets/116f51e5-9db3-44f0-acef-e671066a56d0)
 
@@ -30,7 +31,7 @@ Dans la section System, nous sélectionnons Spice comme carte graphique et chois
 
 Dans la partie "Disks", nous changeons la taille du disque à 50 GiB maximum. Pour les autres paramètres, nous gardons les valeurs par défaut.
 
-![image](https://github.com/user-attachments/assets/8c1e617c-1718-4669-8bad-163470c5aa94)
+![Capture d'écran 2024-11-17 195406](https://github.com/user-attachments/assets/f337128f-cd52-43a3-9a22-74e41f8a21de)
 
 ## CPU
 
@@ -40,9 +41,9 @@ Dans la partie "CPU", nous gardons les paramètres par défaut.
 
 ## Memory
 
-Dans la partie "Memory", nous lui donnons 4 GiB.
+Dans la partie "Memory", nous lui allouons 2 GiB de RAM.
 
-![image](https://github.com/user-attachments/assets/b20fa1fa-3893-43cc-8e3b-9c8b6fac8567)
+![Capture d'écran 2024-11-17 195826](https://github.com/user-attachments/assets/03c62b27-f417-42f4-bcce-69973bd999b9)
 
 ## Network
 
@@ -52,4 +53,4 @@ Dans la partie "Network", nous choisissons le Bridge Lan et le Vlan 243.
 
 Ensuite, nous pouvons vérifier les paramètres de la machine virtuelle via le tableau présenté. Si les informations sont correctes, nous appuyons sur le bouton "Finish" pour créer la machine virtuelle.
 
-![image](https://github.com/user-attachments/assets/e82dbc54-bd53-4602-b612-c06fa4f57a06)
+![Capture d'écran 2024-11-17 200104](https://github.com/user-attachments/assets/cc68bc0a-4f6c-4b9d-832d-1198f890519f)
