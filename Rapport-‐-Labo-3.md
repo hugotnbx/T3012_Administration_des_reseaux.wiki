@@ -231,29 +231,45 @@ Nous cliquons sur l'option "Installer" afin de clôturer l'ajout des rôles et d
 
 ### 4.2. Configuration du Domain Controller
 
-Lors de la configuration du Domain Controller le nom de domaine que nous avons choisi pour notre serveur est "stu24.lab".
+Après avoir ajouté les rôles au serveur, une option est maintenant disponible dans les notifications. Nous pouvons cliquer sur la notification "Promote this server to a domain controller" afin de faire de notre serveur la machine qui contrôle le domaine que nous allons créer.
+
+![Capture d'écran 2024-11-11 115826](https://github.com/user-attachments/assets/0345eaaf-57e1-4db9-912c-0d4a21b0aed3)
+
+Comme nous n'avons pas de domaine parent, nous choisissons l'option "Add a new forest" et entrons "stu24.lab" comme nouveau nom de domaine.
+
 ![DomainController](https://github.com/user-attachments/assets/efad4b4c-bc51-474b-9505-ff00919f9a4d)
 
-Dans la section suivante nous avons cocher l'option serveur DNS et choisi le mot de passe du Recovery Mode (DSRM).
+Nous avons cocher l'option serveur DNS et choisi le mot de passe du Recovery Mode (DSRM).
 
 ![DomainController](https://github.com/user-attachments/assets/0fa80290-8d60-4135-8f23-8200e0f3865e)
 
+Nous ne pouvons pas créé de délégation DNS donc nous cliquons simplement sur l'option "Next".
+
 ![delegation](https://github.com/user-attachments/assets/03f90e1d-b7b2-4b5f-9980-d2b9cf0d7682)
 
-Dans les options additionnels nous avons choisi comme nom de domaine NetBIOS "STU24".
+Nous laissons le nom de domaine NetBIOS de base qui est "STU24".
 
 ![netbios](https://github.com/user-attachments/assets/2939d373-a15d-4c27-99b0-cc353f3fdc6e)
 
-Dans l'étape suivante nous avons choisi l'emplacement de la base de données AD DS, les fichiers logs et SYSVOL.
+Nous laissons les emplacements qui sont proposés de base.
 
 ![paths](https://github.com/user-attachments/assets/aa277809-c312-4e31-bca5-565d11bfdf55)
 
-Nous pouvons clôturer la configuration du contrôleur de domaine avec les sections reviews et check de prérequis.
+Nous pouvons regarder les paramètres choisis et cliquer sur l'option "Next" si ceux-ci sont bons.
 
 ![review](https://github.com/user-attachments/assets/6dcf30ef-2ff0-4f0e-8185-d41ab7ac4071)
 
+Nous cliquons sur l'option "Install" afin de terminer la configuration du Domain Controller.
+
 ![prérequis](https://github.com/user-attachments/assets/36490e8d-5958-4028-8350-99bdbd6887a8)
 
+Une fois ces étapes finies, la machine va redémarrer car l'Active Directory a été installé dessus.
+
+![Capture d'écran 2024-11-11 121401](https://github.com/user-attachments/assets/331f608b-e19f-48c4-bcc4-deaafd10b8d6)
+
+Et l'administrateur se trouve maintenant dans le domaine STU24.
+
+![Capture d'écran 2024-11-11 121739](https://github.com/user-attachments/assets/b3019231-5546-4693-be57-46e80c04375d)
 
 ## 5. Gestion de l'Active Directory (AD)
 
