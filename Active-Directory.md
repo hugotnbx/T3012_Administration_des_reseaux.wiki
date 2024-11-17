@@ -47,7 +47,6 @@ Pour poursuivre, sélectionnez l’utilisateur créé dans l’OU utilisateurs, 
 ![image](https://github.com/user-attachments/assets/da413e64-3896-45f3-bf7f-8d7152dee302)
 
 
-
 Vous devez modifier la configuration réseau de votre poste client pour utiliser le WIN-SERVER comme serveur DNS. Pour ce faire, il suffit de mettre à jour les paramètres DNS dans les propriétés de votre connexion réseau, en entrant l'adresse IP du WIN-SERVER comme serveur DNS principal.
 
 ![image](https://github.com/user-attachments/assets/a91aa4b8-3a75-45fd-9709-3331f4736ce8)
@@ -57,13 +56,11 @@ Vous pouvez maintenant tenter de vous connecter avec votre nom d'utilisateur. Si
 ![image](https://github.com/user-attachments/assets/8966dd98-a232-4f97-8ac3-997c9b0eb92d)
 ![image](https://github.com/user-attachments/assets/5bb67739-5f19-4d00-92b6-33e0751e3088)
 
+Dans le Server Manager de la VM WIN-SERVER, déplacez l'ordinateur WIN-CLIENT de l'OU Computers vers l'OU ordinateurs que vous avez créée précédemment. Vous pourrez également consulter les informations détaillées concernant l'ordinateur.
 
-
-
-
-![Capture_decran_2024-11-11_172427](https://github.com/user-attachments/assets/c4d5493d-8557-4a32-9ec1-62e0d6cfb049)
-![Capture_decran_2024-11-11_171040](https://github.com/user-attachments/assets/41aa16d5-655c-4c27-b121-d1115e8ac8a7)
+![Capture_decran_2024-11-11_192203](https://github.com/user-attachments/assets/c456bd4b-6f4d-4a04-bcbc-64607e65fa4e)
 
 ![Capture_decran_2024-11-11_170940](https://github.com/user-attachments/assets/414574c7-a432-4ca4-807e-f025031cfbd6)
-![Capture_decran_2024-11-11_192203](https://github.com/user-attachments/assets/c456bd4b-6f4d-4a04-bcbc-64607e65fa4e)
+
+![Capture_decran_2024-11-11_172427](https://github.com/user-attachments/assets/c4d5493d-8557-4a32-9ec1-62e0d6cfb049)
 
