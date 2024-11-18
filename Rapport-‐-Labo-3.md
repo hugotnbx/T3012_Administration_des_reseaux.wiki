@@ -372,38 +372,73 @@ Si nous nous rendons dans la section "Tools", puis dans l'option "Active Directo
 
 ## 7. Gestion du domaine
 
-Nous allons maintenant créer un GPO appelé "Etudiants Policy" en faisant un clic droit puis New. Nous avons accès au GPO en allant dans tools "Group Policy Management"
+### 7.1. Création d'un GPO
 
-![tools](https://github.com/user-attachments/assets/98103140-39f6-4f56-af34-9bf34cccc395)
+Nous allons maintenant créer un GPO appelé "Etudiants Policy" afin de donner certains droits aux utilisateurs du groupe "etudiants" que nous avons créé. Pour ce faire, nous allons dans l'onglet "Tools" puis dans l'option "Group Policy Management".
+
+![tools](https://github.com/user-attachments/assets/98103140-39f6-4f56-af34-9bf34cccc395)µ
+
+Dans le domaine stu24.lab, nous retrouvons un dossier nommé "Group Policy Objects", nous faisons un clic droit sur celui-ci et choisissons l'option "New".
 
 ![newGPO](https://github.com/user-attachments/assets/2f7eb0d8-1782-4362-b3cf-338ef8228d93)
 
+Nous donnons le nom souhaité au GPO et nous cliquons sur l'option "OK".
+
 ![gpoEtudiant](https://github.com/user-attachments/assets/95a98ddf-8a17-4a20-92bc-31e9e7805f6e)
 
-Une fois que nous l'avons crée, nous pouvons l'éditer pour y ajouter un client NTP. 
+Une fois créé, nous pouvons éditer notre GPO pour changer les droits que les utilisateurs du groupe aurons. Pour ce faire, nous faisons un clic droit sur le GPO et nous appuyons sur l'option "Edit".
 
 ![edit](https://github.com/user-attachments/assets/f68f3228-dd94-4a31-b0d8-b835aafc6c71)
 
-Il y'a 3 fichiers NTP qui sont présent. Nous allons commencer par lancer le fichier "Configure Windows NTP client". 
+Nous allons ensuite dans l'onglet "Settings" et faisons à nouveau un clic droit puis choisir l'option "Edit".
+
+![Capture d'écran 2024-11-14 234816](https://github.com/user-attachments/assets/794e97b3-76f1-4028-a807-8f8c35e1f032)
+
+### 7.2. Modification des paramètres NTP
+
+Dans le dossier "Time Providers", nous retrouvons les paramètres NTP.
 
 ![ntp](https://github.com/user-attachments/assets/5c8209ad-b564-4ad8-abd5-413fe8846121)
 
+Nous allons activer les 2 paramètres liés au Windows NTP Client en faisant un double clic sur chaque paramètre, puis en cochant l'option "Enabled" sur le pop-up.
+
 ![gpo](https://github.com/user-attachments/assets/52c8efe3-6dad-4a2a-9f49-1e1bb928d615)
 
-Une fois NTP configuré, nous pouvons observer qu'il est marqué activé à côté du fichier de configuration.
+Une fois NTP configuré, nous pouvons observer que les deux fichiers de configuration de Windows NTP Client sont activés.
+
 ![configure](https://github.com/user-attachments/assets/b03637fa-e4da-4d40-8a87-a892ee6e98ed)
 
-Dans la section "Account Policies" et Password Policy, on peut retrouver le fichier pour configurer la politique de complexité de mots de passe. Il suffit d'ouvrir le document pour éditer les règles et de l'activer.
+### 7.3. Ajout d'une politique de complexité des mots de passe.
+
+Dans la section "Account Policies", puis dans "Password Policy", nous pouvons retrouver les différentes politiques de complexité de mots de passe. 
 
 ![fichierMDP](https://github.com/user-attachments/assets/e0753f6c-d81c-4fbd-891e-45dde1c2e649)
 
+Nous allons activer le paramètre "Password must meet complexity requirements" en faisant un double clic sur le paramètre puis en cochant l'option "Enabled".
+
 ![Capture_decran_2024-11-14_235557](https://github.com/user-attachments/assets/25bc9921-cc5e-44c2-9af0-51803a547274)
 
-Ensuite pour autoriser la connexion RDP pour tous les membres du groupe "etudiants" nous allons devoir éditer le fichier "Allow users to connect remotely by using Remote Desktop Services" qui se trouve dans Group Policy Management Editor dans le dossier Remote Desktop Sessions puis Connections. 
+Nous pouvons ensuite constaté que le paramètre a correctement été activé.
+
+![Capture d'écran 2024-11-14 235607](https://github.com/user-attachments/assets/268a21ca-2c6a-47da-96f4-b1bea5d8907d)
+
+### 7.4. Activation du RDP pour les utilisateurs
+
+Afin d'autoriser la connexion RDP pour tous les membres du groupe "etudiants", nous allons éditer le paramètre "Allow users to connect remotely by using Remote Desktop Services" qui se trouve dans le dossier "Connections" qui se trouve lui-même dans le dossier "Remote Desktop Sessions". 
 
 ![rdp](https://github.com/user-attachments/assets/5a3fa78d-8e2e-4fde-86a2-6eb1e26d3b4b)
 
+Nous cochons l'option "Enabled" afin de l'activer.
+
 ![menuconfRDP](https://github.com/user-attachments/assets/648b52ae-fc58-473d-b938-475f168e9389)
+
+Nous pouvons ensuite constaté que le paramètre a correctement été activé.
+
+![Capture d'écran 2024-11-15 000232](https://github.com/user-attachments/assets/e5a9b58f-3a55-4b5b-9f2f-8316cd6af1b6)
+
+### 7.5. Liaison d'un GPO avec un groupe
+
+Maintenant que nous avons modifier les différents paramètres de notre GPO, nous allons pouvoir le lié à notre groupe étudiants afin que les politiques que nous avons configurés dans le GPO puissent s'appliquer à tous les utilisateurs de ce groupe.
 
 ## 8. Questions
 
