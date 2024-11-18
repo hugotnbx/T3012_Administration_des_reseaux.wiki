@@ -380,7 +380,7 @@ Si nous nous rendons dans la section "Tools", puis dans l'option "Active Directo
 
 Nous allons maintenant créer un GPO appelé "Etudiants Policy" afin de donner certains droits aux utilisateurs du groupe "etudiants" que nous avons créé. Pour ce faire, nous allons dans l'onglet "Tools" puis dans l'option "Group Policy Management".
 
-<img src="https://github.com/user-attachments/assets/98103140-39f6-4f56-af34-9bf34cccc395" width="80%">
+<img src="https://github.com/user-attachments/assets/98103140-39f6-4f56-af34-9bf34cccc395" width="30%">
 
 Dans le domaine stu24.lab, nous retrouvons un dossier nommé "Group Policy Objects", nous faisons un clic droit sur celui-ci et choisissons l'option "New".
 
@@ -420,7 +420,7 @@ Dans la section "Account Policies", puis dans "Password Policy", nous pouvons re
 
 Nous allons activer le paramètre "Password must meet complexity requirements" en faisant un double clic sur le paramètre puis en cochant l'option "Enabled".
 
-<img src="https://github.com/user-attachments/assets/25bc9921-cc5e-44c2-9af0-51803a547274" width="80%">
+<img src="https://github.com/user-attachments/assets/25bc9921-cc5e-44c2-9af0-51803a547274" width="50%">
 
 Nous pouvons ensuite constaté que le paramètre a correctement été activé.
 
