@@ -440,8 +440,49 @@ Nous pouvons ensuite constaté que le paramètre a correctement été activé.
 
 Maintenant que nous avons modifier les différents paramètres de notre GPO, nous allons pouvoir le lié à notre groupe étudiants afin que les politiques que nous avons configurés dans le GPO puissent s'appliquer à tous les utilisateurs de ce groupe.
 
+Pour ce faire, nous faisons un clic droit sur l'Organizational Unit "groupes" et choisissons l'option "Link an Existing GPO".
+
+![Capture d'écran 2024-11-15 000402](https://github.com/user-attachments/assets/7a571d4e-3c7c-45ba-99ca-1a8d3bfa9274)
+
+Nous choisissons notre domaine "stu24.lab" et notre GPO "Etudiants Policy" 
+
+![Capture d'écran 2024-11-15 000415](https://github.com/user-attachments/assets/a8b7c269-6a53-4a3d-9a75-f88b361aea21)
+
+Nous retournons dans notre "Etudiants Policy" et dans la partie "Security Filtering", nous pouvons gérer les groupes d'utilisateurs qui peuvent utiliser ce GPO. Nous allons ajouter le groupe "etudiants" en appuyant sur l'option "Add".
+
+![Capture d'écran 2024-11-18 092936](https://github.com/user-attachments/assets/5209a956-7728-4160-ab88-0df0fe37913b)
+
+Nous allons également retirer les "Authenticated Users" pour que seuls les utilisateurs connectés qui font parties du group "etudiants" puissent utiliser ce GPO.
+
+![Capture d'écran 2024-11-18 093002](https://github.com/user-attachments/assets/711c3d71-4c4d-417c-b00d-42be1e74acfb)
+
+Nous pouvons maintenant observer que seul le groupe "etudiants" et donc ses utilisateurs ont accès au GPO "Etudiants Policy".
+
+![Capture d'écran 2024-11-18 093038](https://github.com/user-attachments/assets/7759d130-544d-426e-84b1-f32b0073c13a)
+
 ## 8. Questions
 
-> 1. A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? Expliquez brièvement le concept associé.
-> 2. Qu’est-ce qu’une GPO? A quoi ça sert?
-> 3. Dans les User Groups, quelle est la différence entre un Security Group et un Distribution Group? Quels sont les scopes possible d’un Security Group et à quoi correspond chaque scope?
+### 8.1. A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? 
+
+Le "Flexible Single Master Operation" est un modèle d'Active Directory qui permet de créer des rôles permettant de garantir que le domaine puisse assurer sa fonction première (l'authentification et les autorisations accordés aux utilisateurs) sans interruption. 
+
+Différents rôles peuvent être configurés : 
+- RID Master
+- PDC Emulator
+- Domain Naming Master
+- Infrastructure Master
+
+### 8.2. Qu’est-ce qu’une GPO ? A quoi ça sert ?
+
+Une "Group Policy Objects" regroupe un ensemble de paramètres qui sont communs pour un groupe d'utilisateurs auquel le GPO a été attribué.
+
+### 8.3. Dans les User Groups, quelle est la différence entre un Security Group et un Distribution Group ? Quels sont les scopes possible d’un Security Group et à quoi correspond chaque scope ?
+
+- Security Group : permet de donner des permissions d'accès aux ressources partagées pour les utilisateurs du groupe
+
+- Distribution Group : permet de créer une liste de distribution de mail
+
+Il existe 3 scopes pour un Security Group : 
+- Domain local : groupe utilisable seulement dans le domaine dans lequel il a été créé
+- Global : groupe utilisable seulement dans l'Active Directory dans lequel il a été créé
+- Universal : groupe utilisable dans tout le forest de l'Active Directory
