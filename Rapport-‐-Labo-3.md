@@ -277,15 +277,102 @@ Nous effectuons la commande "dcdiag" afin de vérifier que les connexions et le 
 
 ![Capture d'écran 2024-11-11 122024](https://github.com/user-attachments/assets/0c939bdf-d4e9-4a79-bc99-8f3d93169e56)
 
-## 5. Gestion de l'Active Directory (AD)
+## 5. Gestion des Organizational Units
 
+Nous allons créer de nouveaux "Organizational Units" afin de créer une structure propre pour notre Active Directory. Voici les "Organizational Units" que nous allons créer : 
+- utilisateurs
+- groupes
+- ordinateurs
 
+### 5.1. Création d'un Organizational Unit
 
-Pour gérer les différents rôles de notre active directory, 
+Pour créer un "Organizational Unit", nous allons dans la section "Tools", et nous choisissons l'option "Active Directory Users and Computers". 
 
-## 6. Gestion du Domaine
+![Capture d'écran 2024-11-11 164842](https://github.com/user-attachments/assets/5fd31f53-378d-4518-bd32-3e7705f570d2)
 
-## 7. Questions
+Nous faisons ensuite un click droit sur le nom de domain stu24.lab. Nous choisissons l'option "New", puis l'option "Organizational Unit".
+
+![Capture d'écran 2024-11-11 165312](https://github.com/user-attachments/assets/1ee62d47-c0da-416e-b255-a5347e528245)
+
+Nous entrons son nom et appuyons sur OK pour le créer.
+
+![Capture d'écran 2024-11-11 165422](https://github.com/user-attachments/assets/ea08515e-2d3e-44a7-99bf-1fbbdfcde568)
+
+### 5.2. Création d'un utilisateur
+
+Pour créer un nouvel utilisateur, nous faisons un click droit sur l'Organizational Unit "utilisateurs". Nous choisissons l'option "New", puis l'option "User".
+
+![Capture d'écran 2024-11-11 165649](https://github.com/user-attachments/assets/a219bc96-9864-40ea-98c8-b4e9ec1a43a8)
+
+Nous pouvons ensuite compléter les informations du nouvel utilisateur tel que son prénom, nom et nom d'utilisateur dans le domaine.
+
+![Capture d'écran 2024-11-11 165933](https://github.com/user-attachments/assets/7bc07545-0a95-404a-b553-88ff2afe783e)
+
+Nous choisissons ensuite un mot de passe que l'utilisateur pourra changer plus tard.
+
+![Capture d'écran 2024-11-11 170116](https://github.com/user-attachments/assets/e0f5cb8e-ebbd-4581-ba53-e5e3a71c7242)
+
+Nous appuyons ensuite sur l'option "Finish" afin de compléter la création du nouvel utilisateur.
+
+![Capture d'écran 2024-11-11 170134](https://github.com/user-attachments/assets/c49c6bd6-605f-4a8d-aab4-5f4c6a99757d)
+
+### 5.3. Création d'un groupe
+
+Pour créer un nouveau groupe, nous faisons un click droit sur l'Organizational Unit "groupes". Nous choisissons l'option "New", puis l'option "Group".
+
+![Capture d'écran 2024-11-11 170436](https://github.com/user-attachments/assets/05bbe0cf-198c-496b-aa37-166567d17040)
+
+Nous pouvons ensuite choisir le nom du groupe, son type, et sa portée. Nous gardons les options par défaut pour le type et la portée du groupe.
+
+![Capture d'écran 2024-11-11 170623](https://github.com/user-attachments/assets/f7b3bc9e-0a3b-47f0-9c61-d474192815f7)
+
+### 5.4. Ajout d'un utilisateur dans un groupe
+
+Pour ajouter un utilisateur dans un groupe, nous nous rendons dans l'Organizational Unit "utilisateurs" et nous faisons un click droit sur notre utilisateur. Nous cliquons sur l'option "Add to a group".
+
+![Capture d'écran 2024-11-11 170652](https://github.com/user-attachments/assets/24fbdd2e-3456-48b1-b3e9-a3e3de721281)
+
+Nous entrons le nom du groupe et appuyons sur l'option "Check Names" pour que le système trouve le groupe.
+
+![Capture d'écran 2024-11-11 170940](https://github.com/user-attachments/assets/7e857a6d-7064-4c51-b66d-d7b3efbc4161)
+
+Nous pouvons ensuite vérifier que l'utilisateur a bien été ajouté en regardant dans l'onglet "Member Of" des propriétés de l'utilisateur.
+
+![Capture d'écran 2024-11-11 171040](https://github.com/user-attachments/assets/35357606-4962-459d-8822-b7e729bb80e8)
+
+## 6. Ajout d'un ordinateur dans le domaine
+
+Nous allons maintenant ajouter notre deuxième machine virtuelle qui joue le rôle de client dans notre domaine stu24.lab.
+
+### 6.1. Changement du serveur DNS utilisé par la machine client
+
+Nous devons d'abord modifier la configuration réseau de notre machine client afin qu'elle utilise la machine WIN-SERVER (qui est le Domain Controller) comme serveur DNS principal. Pour ce faire, il suffit de mettre à jour les paramètres DNS dans les propriétés de notre réseau, en entrant l'adresse IP du WIN-SERVER comme serveur DNS principal.
+
+![Capture d'écran 2024-11-11 172259](https://github.com/user-attachments/assets/a6cd8594-1fc2-40be-81d6-247e85e13af9)
+
+### 6.2. Ajout de l'ordinateur dans le domaine
+
+Pour ajouter l'ordinateur dans le domaine stu24.lab, nous cliquons sur le texte bleu à droite du paramètre "Computer Name" dans l'interface Server Manager de la machine client. Dans la section "Member Of", nous cochons l'option "Domain" et entrons le domaine stu24.lab.
+
+![Capture d'écran 2024-11-11 172427](https://github.com/user-attachments/assets/1356e160-62f5-41d3-91f6-244ab5ddc112)
+
+Nous devons ensuite nous connecter au compte d'un utilisateur qui a les permissions pour rejoindre le domaine. Nous utilisons donc l'utilisateur que nous avons préalablement créer. 
+
+![Capture d'écran 2024-11-11 191948](https://github.com/user-attachments/assets/e5a6f268-ebec-4398-ac98-64b8fa64e02c)
+
+Nous pouvons ensuite constater que l'ordinateur a bien été ajouté au domaine stu24.lab.
+
+![Capture d'écran 2024-11-11 192002](https://github.com/user-attachments/assets/c3d63824-3801-4331-9b58-b83f8d56f50a)
+
+### 6.3. Déplacement de l'ordinateur dans l'Organizational Unit
+
+Si nous nous rendons dans la section "Tools", puis dans l'option "Active Directory Users and Computers" sur le Domain Controller (WIN-SERVER), nous pouvons constater que l'ordinateur qui fait office de machine client a correctement été ajouté dans le domaine. Nous pouvons ensuite le déplacer dans l'Organizational Unit "ordinateurs" que nous avions précédemment créé.
+
+![Capture d'écran 2024-11-11 192203](https://github.com/user-attachments/assets/9f359d4b-f28e-4f1f-b9ae-d4788d403082)
+
+## 7. Gestion du domaine
+
+## 8. Questions
 
 > 1. A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? Expliquez brièvement le concept associé.
 > 2. Qu’est-ce qu’une GPO? A quoi ça sert?
