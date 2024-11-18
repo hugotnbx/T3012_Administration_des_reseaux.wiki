@@ -474,7 +474,9 @@ Différents rôles peuvent être configurés :
 
 ### 8.2. Qu’est-ce qu’une GPO ? A quoi ça sert ?
 
-Une "Group Policy Objects" regroupe un ensemble de paramètres qui sont communs pour un groupe d'utilisateurs auquel le GPO a été attribué.
+Une "Group Policy Objects" correspond à un ensemble de paramètres qui sont communs pour un groupe d'utilisateurs auquel le GPO a été attribué. 
+
+Une GPO permet d'attribuer certains rôles (NTP, connexion RDP) ou de configurer certaines règles obligatoires comme une obligation de matcher une certaine complexité pour le mot de passe de l'utilisateur. 
 
 ### 8.3. Dans les User Groups, quelle est la différence entre un Security Group et un Distribution Group ? Quels sont les scopes possible d’un Security Group et à quoi correspond chaque scope ?
 
