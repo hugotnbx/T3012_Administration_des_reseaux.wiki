@@ -290,7 +290,7 @@ Pour créer un "Organizational Unit", nous allons dans la section "Tools", et no
 
 ![Capture d'écran 2024-11-11 164842](https://github.com/user-attachments/assets/5fd31f53-378d-4518-bd32-3e7705f570d2)
 
-Nous faisons ensuite un click droit sur le nom de domain stu24.lab. Nous choisissons l'option "New", puis l'option "Organizational Unit".
+Nous faisons ensuite un clic droit sur le nom de domain stu24.lab. Nous choisissons l'option "New", puis l'option "Organizational Unit".
 
 ![Capture d'écran 2024-11-11 165312](https://github.com/user-attachments/assets/1ee62d47-c0da-416e-b255-a5347e528245)
 
@@ -300,7 +300,7 @@ Nous entrons son nom et appuyons sur OK pour le créer.
 
 ### 5.2. Création d'un utilisateur
 
-Pour créer un nouvel utilisateur, nous faisons un click droit sur l'Organizational Unit "utilisateurs". Nous choisissons l'option "New", puis l'option "User".
+Pour créer un nouvel utilisateur, nous faisons un clic droit sur l'Organizational Unit "utilisateurs". Nous choisissons l'option "New", puis l'option "User".
 
 ![Capture d'écran 2024-11-11 165649](https://github.com/user-attachments/assets/a219bc96-9864-40ea-98c8-b4e9ec1a43a8)
 
@@ -318,7 +318,7 @@ Nous appuyons ensuite sur l'option "Finish" afin de compléter la création du n
 
 ### 5.3. Création d'un groupe
 
-Pour créer un nouveau groupe, nous faisons un click droit sur l'Organizational Unit "groupes". Nous choisissons l'option "New", puis l'option "Group".
+Pour créer un nouveau groupe, nous faisons un clic droit sur l'Organizational Unit "groupes". Nous choisissons l'option "New", puis l'option "Group".
 
 ![Capture d'écran 2024-11-11 170436](https://github.com/user-attachments/assets/05bbe0cf-198c-496b-aa37-166567d17040)
 
@@ -328,7 +328,7 @@ Nous pouvons ensuite choisir le nom du groupe, son type, et sa portée. Nous gar
 
 ### 5.4. Ajout d'un utilisateur dans un groupe
 
-Pour ajouter un utilisateur dans un groupe, nous nous rendons dans l'Organizational Unit "utilisateurs" et nous faisons un click droit sur notre utilisateur. Nous cliquons sur l'option "Add to a group".
+Pour ajouter un utilisateur dans un groupe, nous nous rendons dans l'Organizational Unit "utilisateurs" et nous faisons un clic droit sur notre utilisateur. Nous cliquons sur l'option "Add to a group".
 
 ![Capture d'écran 2024-11-11 170652](https://github.com/user-attachments/assets/24fbdd2e-3456-48b1-b3e9-a3e3de721281)
 
@@ -371,6 +371,39 @@ Si nous nous rendons dans la section "Tools", puis dans l'option "Active Directo
 ![Capture d'écran 2024-11-11 192203](https://github.com/user-attachments/assets/9f359d4b-f28e-4f1f-b9ae-d4788d403082)
 
 ## 7. Gestion du domaine
+
+Nous allons maintenant créer un GPO appelé "Etudiants Policy" en faisant un clic droit puis New. Nous avons accès au GPO en allant dans tools "Group Policy Management"
+
+![tools](https://github.com/user-attachments/assets/98103140-39f6-4f56-af34-9bf34cccc395)
+
+![newGPO](https://github.com/user-attachments/assets/2f7eb0d8-1782-4362-b3cf-338ef8228d93)
+
+![gpoEtudiant](https://github.com/user-attachments/assets/95a98ddf-8a17-4a20-92bc-31e9e7805f6e)
+
+Une fois que nous l'avons crée, nous pouvons l'éditer pour y ajouter un client NTP. 
+
+![edit](https://github.com/user-attachments/assets/f68f3228-dd94-4a31-b0d8-b835aafc6c71)
+
+Il y'a 3 fichiers NTP qui sont présent. Nous allons commencer par lancer le fichier "Configure Windows NTP client". 
+
+![ntp](https://github.com/user-attachments/assets/5c8209ad-b564-4ad8-abd5-413fe8846121)
+
+![gpo](https://github.com/user-attachments/assets/52c8efe3-6dad-4a2a-9f49-1e1bb928d615)
+
+Une fois NTP configuré, nous pouvons observer qu'il est marqué activé à côté du fichier de configuration.
+![configure](https://github.com/user-attachments/assets/b03637fa-e4da-4d40-8a87-a892ee6e98ed)
+
+Dans la section "Account Policies" et Password Policy, on peut retrouver le fichier pour configurer la politique de complexité de mots de passe. Il suffit d'ouvrir le document pour éditer les règles et de l'activer.
+
+![fichierMDP](https://github.com/user-attachments/assets/e0753f6c-d81c-4fbd-891e-45dde1c2e649)
+
+![Capture_decran_2024-11-14_235557](https://github.com/user-attachments/assets/25bc9921-cc5e-44c2-9af0-51803a547274)
+
+Ensuite pour autoriser la connexion RDP pour tous les membres du groupe "etudiants" nous allons devoir éditer le fichier "Allow users to connect remotely by using Remote Desktop Services" qui se trouve dans Group Policy Management Editor dans le dossier Remote Desktop Sessions puis Connections. 
+
+![rdp](https://github.com/user-attachments/assets/5a3fa78d-8e2e-4fde-86a2-6eb1e26d3b4b)
+
+![menuconfRDP](https://github.com/user-attachments/assets/648b52ae-fc58-473d-b938-475f168e9389)
 
 ## 8. Questions
 
