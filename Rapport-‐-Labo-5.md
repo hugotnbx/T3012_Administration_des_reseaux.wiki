@@ -35,4 +35,61 @@ Une fois les sources configurées, exécutez la commande suivante pour installer
 apt install apt-transport-https lsb-release ca-certificates wget acl curl fping git graphviz imagemagick mariadb-client mariadb-server mtr-tiny nginx-full nmap php-cli php-curl php-fpm php-gd php-gmp php-mbstring php-mysql php-snmp php-xml php-zip python3-dotenv python3-pymysql python3-redis python3-setuptools python3-systemd python3-pip rrdtool snmp snmpd unzip whois
 ```
 
+### 0.5. Ajout du User librenms
+
+ajouter un utilisateur librenms avec la commande ci-dessous
+
+```useradd librenms -d /opt/librenms -M -r -s "$(which bash)"```
+
+![Capture d'écran 2024-12-04 194948](https://github.com/user-attachments/assets/6de65696-d221-4441-af94-59d9b6e26eca)
+
+### 0.6. Instalations de LibreNMS 
+
+Ajouter LibreNMS avec les commande ci-dessous 
+```
+cd /opt
+git clone https://github.com/librenms/librenms.git
+```
+<img width="719" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/75a1a314-6a5e-4189-864d-93cb23078516">
+
+### 0.7. Ajout des permissions
+
+Les persmisions a ajouter sont les suivantes
+```
+chown -R librenms:librenms /opt/librenms
+chmod 771 /opt/librenms
+setfacl -d -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
+setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
+```
+<img width="1286" alt="Capture_decran_2024-12-04_a_19 21 18" src="https://github.com/user-attachments/assets/73a72516-9d09-4c3b-8d01-dbc7c2fac530">
+
+### 0.8. Installations des dépendance PHP
+
+Utilisé les commande suivantes pour installer les dépendance PHP de LibreNMS
+
+```
+su - librenms
+./scripts/composer_wrapper.php install --no-dev
+```
+
+<img width="342" alt="Capture_decran_2024-12-04_a_19 24 23" src="https://github.com/user-attachments/assets/94c37f0c-0103-4047-82b9-fc9e3294705c">
+
+<img width="691" alt="Capture_decran_2024-12-04_a_19 23 33" src="https://github.com/user-attachments/assets/e7262911-5291-41d3-9791-b79b1f0b0235">
+
+
+### 0.9. Mettre le UTC a Brussels 
+
+Édité les deux fichiers suivant pour ajoute le TimeZone en ajoutant cette ligne 
+```
+nano /etc/php/8.2/fpm/php.ini
+nano /etc/php/8.2/cli/php.ini
+```
+
+<img width="503" alt="Capture_decran_2024-12-04_a_19 33 43" src="https://github.com/user-attachments/assets/f843f5cc-20bc-48af-ad87-8f19e59a4f64">
+
+<img width="502" alt="Capture_decran_2024-12-04_a_19 34 54" src="https://github.com/user-attachments/assets/79c61b93-2854-4a00-b5c0-a171e1877b50">
+
+<img width="612" alt="Capture_decran_2024-12-04_a_19 37 08" src="https://github.com/user-attachments/assets/602fe312-6f75-415d-a3c3-4e06ca6a9623">
+
+
 ## 1. Ajout des serveur Windows dans le monitoring
