@@ -14,6 +14,7 @@ Ce rapport explique en détails la procédure à suivre pour réaliser le Labo 5
 Cette procédure décrit comment installer et configurer une machine virtuelle Debian 12 dédiée au monitoring. Vous trouverez ci-dessous les étapes à suivre et comment résoudre un problème courant lors de l'installation des packages.
 
 ### 0.1 Installation de la VM Debian 12
+
 Pour installer une VM Debian 12, suivez les instructions de la page suivante : [Instalations de Debian 12](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-du-syst%C3%A8me-d'exploitation-d'une-machine-virtuelle)
 
 ### 0.2. Résolution du problème avec apt
@@ -21,9 +22,10 @@ Lors de l'installation des packages, vous pourriez rencontrer l'erreur suivante 
 
 ![Capture_decran_2024-12-04_180356](https://github.com/user-attachments/assets/16e223dd-4113-4c47-acf5-c6f1e42538af)
 
-### 0.3. Solution : Pour résoudre ce problème, vous devez modifier le fichier de sources APT afin d'ajouter les dépôts nécessaires.
+### 0.3. Solution  
 
-Étapes :
+Pour résoudre ce problème, vous devez modifier le fichier de sources APT afin d'ajouter les dépôts nécessaires.
+
 Ouvrez le fichier /etc/apt/sources.list avec la commande : ```sudo nano /etc/apt/sources.list```
 Ajoutez les lignes suivante :
 
@@ -81,33 +83,105 @@ su - librenms
 
 ### 00.9. Configuration du fuseau horaire
 
-Configurez le fuseau horaire sur Europe/Brussels pour la machine et mettez-le à jour dans les fichiers de configuration PHP.
+Pour garantir que toutes les opérations liées à la date et à l'heure utilisent le fuseau horaire correct, configurez le système et mettez à jour les fichiers de configuration PHP.
 
-Configurer le fuseau horaire de la machine
-
-timedatectl set-timezone Europe/Brussels
-
-Ajoutez ou modifiez la ligne suivante dans les fichiers php.ini :
-
-ini
-Copier le code
-date.timezone = Europe/Brussels
-Pour cela, éditez les fichiers suivants :
-
-bash
-Copier le code
-nano /etc/php/8.2/fpm/php.ini
-nano /etc/php/8.2/cli/php.ini
+Étape 1 : Modifier les fichiers de configuration PHP
+Éditez les fichiers suivants avec les commandes ci-dessous :
 ```
 nano /etc/php/8.2/fpm/php.ini
 nano /etc/php/8.2/cli/php.ini
 ```
+Ajoutez ou modifiez la ligne suivante dans chaque fichier :
+`date.timezone = Europe/Brussels`
+
+Étape 2 : Configurer le fuseau horaire de la machine
+Exécutez la commande suivante pour définir le fuseau horaire système sur Europe/Brussels :
+
+```timedatectl set-timezone Europe/Brussels```
+
 
 <img width="503" alt="Capture_decran_2024-12-04_a_19 33 43" src="https://github.com/user-attachments/assets/f843f5cc-20bc-48af-ad87-8f19e59a4f64">
 
 <img width="502" alt="Capture_decran_2024-12-04_a_19 34 54" src="https://github.com/user-attachments/assets/79c61b93-2854-4a00-b5c0-a171e1877b50">
 
 <img width="612" alt="Capture_decran_2024-12-04_a_19 37 08" src="https://github.com/user-attachments/assets/602fe312-6f75-415d-a3c3-4e06ca6a9623">
+
+<img width="581" alt="Capture_decran_2024-12-04_a_19 32 16" src="https://github.com/user-attachments/assets/7c079014-0579-4878-b63c-d73d0663460a">
+
+
+### 0.10. Configuration de MariaDB
+
+Cette section explique comment configurer MariaDB pour qu'elle fonctionne correctement avec LibreNMS.
+
+Étape 1 : Modifier le fichier de configuration MariaDB
+Ouvrez le fichier de configuration MariaDB avec la commande suivante :
+```nano /etc/mysql/mariadb.conf.d/50-server.cnf```
+
+![Capture d'écran 2024-12-04 215059](https://github.com/user-attachments/assets/65485658-86db-4174-bcf8-c974864a071a)
+
+
+Ajoutez les lignes suivantes dans le fichier pour activer les options nécessaires :
+
+```
+innodb_file_per_table=1
+lower_case_table_names=0
+```
+<img width="465" alt="Capture_decran_2024-12-04_a_19 40 50" src="https://github.com/user-attachments/assets/0bdf3cf5-6fa7-4d3f-a6e5-33a8a8e258b4">
+
+
+Étape 2 : Redémarrer MariaDB
+Appliquez les modifications en redémarrant MariaDB avec les commandes suivantes :
+```
+systemctl enable mariadb
+systemctl restart mariadb
+```
+<img width="1154" alt="Capture_decran_2024-12-04_a_19 41 17" src="https://github.com/user-attachments/assets/83557c3d-3704-4394-a8a2-53015641a2ec">
+
+Étape 3 : Créer une base de données LibreNMS
+Connectez-vous à MariaDB en tant que root :
+```mysql -u root```
+
+
+Exécutez les commandes SQL suivantes pour créer la base de données et l'utilisateur associé :
+
+```
+CREATE DATABASE librenms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'librenms'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';
+FLUSH PRIVILEGES;
+```
+<img width="905" alt="Capture_decran_2024-12-04_a_19 44 43" src="https://github.com/user-attachments/assets/43f64583-5b44-4d6f-b0a6-cfddf4c5450c">
+<img width="916" alt="Capture_decran_2024-12-04_a_19 44 52" src="https://github.com/user-attachments/assets/3ab9a059-a7aa-4bee-9c63-ce730a5d1839">
+<img width="826" alt="Capture_decran_2024-12-04_a_19 53 13" src="https://github.com/user-attachments/assets/a03361a3-1cca-4bab-8a07-50cdeefa0247">
+
+### 0.11. Configuration de PHP-FPM
+
+Cette section explique comment configurer PHP-FPM pour l'utilisateur et le groupe LibreNMS.
+
+Étape 1 : Copier et modifier le fichier de configuration
+Exécutez les commandes suivantes :
+ 
+```
+cp /etc/php/8.2/fpm/pool.d/www.conf /etc/php/8.2/fpm/pool.d/librenms.conf
+nano /etc/php/8.2/fpm/pool.d/librenms.conf
+```
+<img width="1095" alt="Capture_decran_2024-12-04_a_19 55 19" src="https://github.com/user-attachments/assets/79058dd0-39b7-49e5-99c3-ed928b3cc652">
+
+Étape 2 : Modifier le fichier de configuration
+Dans le fichier ouvert, apportez les modifications suivantes :
+
+* Remplacez [www] par [librenms].
+* Configurez les paramètres suivants :
+> ``user = librenms``
+
+> ``group = librenms``
+
+> ``listen = /run/php-fpm-librenms.sock``
+
+
+<img width="1512" alt="Capture_decran_2024-12-04_a_19 56 33" src="https://github.com/user-attachments/assets/37ec5be2-3f97-4585-87d1-9e73a1bb8a6c">
+
+<img width="1512" alt="Capture_decran_2024-12-04_a_19 57 52" src="https://github.com/user-attachments/assets/d324f82b-c6ba-43fb-9b4a-dbe156c537bb">
 
 
 ## 1. Ajout des serveur Windows dans le monitoring
