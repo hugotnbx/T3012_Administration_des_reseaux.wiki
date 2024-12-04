@@ -37,15 +37,16 @@ apt install apt-transport-https lsb-release ca-certificates wget acl curl fping 
 
 ### 0.5. Ajout du User librenms
 
-ajouter un utilisateur librenms avec la commande ci-dessous
+Ajoutez un utilisateur dédié à LibreNMS en utilisant la commande suivante :
 
 ```useradd librenms -d /opt/librenms -M -r -s "$(which bash)"```
 
 ![Capture d'écran 2024-12-04 194948](https://github.com/user-attachments/assets/6de65696-d221-4441-af94-59d9b6e26eca)
 
-### 0.6. Instalations de LibreNMS 
+### 0.6. Installation de LibreNMS 
 
-Ajouter LibreNMS avec les commande ci-dessous 
+Clonez le dépôt Git de LibreNMS dans le répertoire /opt à l'aide des commandes suivantes :
+
 ```
 cd /opt
 git clone https://github.com/librenms/librenms.git
@@ -54,7 +55,8 @@ git clone https://github.com/librenms/librenms.git
 
 ### 0.7. Ajout des permissions
 
-Les persmisions a ajouter sont les suivantes
+Configurez les permissions nécessaires pour garantir que LibreNMS peut accéder et gérer ses fichiers correctement :
+
 ```
 chown -R librenms:librenms /opt/librenms
 chmod 771 /opt/librenms
@@ -65,7 +67,7 @@ setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstra
 
 ### 0.8. Installations des dépendance PHP
 
-Utilisé les commande suivantes pour installer les dépendance PHP de LibreNMS
+Installez les dépendances PHP requises pour LibreNMS en exécutant les commandes suivantes sous l'utilisateur librenms :
 
 ```
 su - librenms
@@ -77,9 +79,25 @@ su - librenms
 <img width="691" alt="Capture_decran_2024-12-04_a_19 23 33" src="https://github.com/user-attachments/assets/e7262911-5291-41d3-9791-b79b1f0b0235">
 
 
-### 0.9. Mettre le UTC a Brussels 
+### 00.9. Configuration du fuseau horaire
 
-Édité les deux fichiers suivant pour ajoute le TimeZone en ajoutant cette ligne 
+Configurez le fuseau horaire sur Europe/Brussels pour la machine et mettez-le à jour dans les fichiers de configuration PHP.
+
+Configurer le fuseau horaire de la machine
+
+timedatectl set-timezone Europe/Brussels
+
+Ajoutez ou modifiez la ligne suivante dans les fichiers php.ini :
+
+ini
+Copier le code
+date.timezone = Europe/Brussels
+Pour cela, éditez les fichiers suivants :
+
+bash
+Copier le code
+nano /etc/php/8.2/fpm/php.ini
+nano /etc/php/8.2/cli/php.ini
 ```
 nano /etc/php/8.2/fpm/php.ini
 nano /etc/php/8.2/cli/php.ini
