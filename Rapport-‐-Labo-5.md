@@ -185,3 +185,7 @@ Dans le fichier ouvert, apportez les modifications suivantes :
 
 
 ## 1. Ajout des serveur Windows dans le monitoring
+
+# Bibliographie
+
+- https://docs.librenms.org/Installation/Install-LibreNMS/#enable-lnms-command-completion
