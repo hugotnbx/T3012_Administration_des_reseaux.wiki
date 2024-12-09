@@ -189,3 +189,4 @@ Dans le fichier ouvert, apportez les modifications suivantes :
 # Bibliographie
 
 - https://docs.librenms.org/Installation/Install-LibreNMS/#enable-lnms-command-completion
+- https://wiki.esia-sa.com/snmp/snmp_proxmox
