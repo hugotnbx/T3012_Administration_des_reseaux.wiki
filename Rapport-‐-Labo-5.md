@@ -269,7 +269,7 @@ Cela permet de créer un lien symbolique vers l'exécutable lnms et de configure
 
 ### 1.14. Configurer snmpd 
 
-La configuration de SNMPD consiste à modifier le fichier snmpd.conf afin de personnaliser la communauté SNMP avec une chaîne de caractères de votre choix (dans cet exemple : monitoring).
+La configuration de SNMPD consiste à modifier le fichier snmpd.conf afin de personnaliser la communauté SNMP avec une chaîne de caractères de votre choix.
 
 Commencez par copier et éditer le fichier de configuration :
 
@@ -319,6 +319,8 @@ Cette commande configure une tâche planifiée (cron job) pour exécuter automat
 
 ### 1.16. Activer le planificateur (Scheduler)
 
+Le planificateur (scheduler) est utilisé pour exécuter automatiquement les tâches régulières de LibreNMS, comme les mises à jour ou les vérifications de données.
+
 Copiez les fichiers du service et du timer pour le planificateur :
 
 ```
@@ -353,7 +355,45 @@ LibreNMS génère des journaux dans /opt/librenms/logs. Ces fichiers peuvent dev
 Le fichier de configuration logrotate configure une rotation automatique des journaux, limitant leur taille et supprimant les fichiers obsolètes.
 Une fois copié, logrotate gérera automatiquement les journaux selon les règles définies. Aucune autre action n'est nécessaire.
 
-## 2. Ajout des serveur Windows dans le monitoring
+
+## 2. Installations de LibreNMS sur le Web
+
+### 2.1. Accéder à l'interface d'installation
+
+Depuis un navigateur web sur la machine de monitoring, accédez à l'URL suivante :
+```http://monitoring.stu24.lab/install/check```
+Vous serez redirigé vers l'interface d'installation de LibreNMS.
+
+### 2.2. Vérification des prérequis
+
+La première étape consiste en une vérification des prérequis pour l'installation. Assurez-vous que toutes les conditions sont remplies avant de continuer.
+
+<img width="1510" alt="preinstal_librenms" src="https://github.com/user-attachments/assets/e1053b3d-9c11-457c-a43a-a95da6986666" />
+
+### 2.3. Configuration de la base de données
+Dans cette étape, liez LibreNMS à la base de données créée précédemment. Renseignez les informations d'accès (hôte, nom de la base, utilisateur, mot de passe).
+
+<img width="847" alt="databasecreéationLibreNMS" src="https://github.com/user-attachments/assets/b59495a5-dd88-43e7-8892-4d0f358b46d9" />
+
+### 2.4. Création de l'utilisateur administrateur
+
+Configurez l'utilisateur administrateur pour gérer LibreNMS. Renseignez un nom d'utilisateur, une adresse e-mail et un mot de passe.
+
+![admin_installation](https://github.com/user-attachments/assets/be701d43-e455-4aa4-b12c-b0f04cbc56a9)
+
+### 2.5. Finalisation de l'installation
+
+Une fois toutes les étapes complétées, terminez l'installation pour commencer à utiliser LibreNMS.
+
+![Finish_install_librenms](https://github.com/user-attachments/assets/66fa462d-18c0-4601-8478-21671dff8019)
+
+
+## 3. Ajout des serveur Windows dans le monitoring
+
+
+
+
+
 
 # Bibliographie
 
