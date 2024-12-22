@@ -41,7 +41,7 @@ apt update
 
 Il est possible de rencontrer l'erreur visible sur l'image ci-dessous lors de la mise à jour des packages.
 
-![Capture_decran_2024-12-04_180356](https://github.com/user-attachments/assets/16e223dd-4113-4c47-acf5-c6f1e42538af)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/16e223dd-4113-4c47-acf5-c6f1e42538af">
 
 Si c'est le cas, nous allons modifier le fichier de sources d'APT afin d'ajouter les dépôts nécessaires. Pour ce faire, nous ouvrons le fichier "/etc/apt/sources.list" avec la commande : 
 
@@ -57,7 +57,7 @@ deb http://security.debian.org/debian-security bookworm-security main contrib no
 deb http://deb.debian.org/debian bookworm-updates main contrib non-free
 ```
 
-![Capture d'écran 2024-12-04 181532](https://github.com/user-attachments/assets/3518b866-4c94-4d53-9d28-f6138749d739)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/3518b866-4c94-4d53-9d28-f6138749d739">
 
 Nous pouvons ensuite mettre à jour les packages actuels avec la commande `apt update`.
 
