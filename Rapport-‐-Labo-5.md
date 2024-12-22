@@ -34,7 +34,7 @@ Nous allons commencer par mettre les packages actuels à jour. Pour ce faire, no
 apt update
 ```
 
-Il est possible de rencontrer l'erreur visible sur l'image ci-dessous lors de la mise à jour des paquets.
+Il est possible de rencontrer l'erreur visible sur l'image ci-dessous lors de la mise à jour des packages.
 
 ![Capture_decran_2024-12-04_180356](https://github.com/user-attachments/assets/16e223dd-4113-4c47-acf5-c6f1e42538af)
 
@@ -52,46 +52,31 @@ deb http://security.debian.org/debian-security bookworm-security main contrib no
 deb http://deb.debian.org/debian bookworm-updates main contrib non-free
 ```
 
-### 1.2. Résolution du problème avec apt
-Lors de l'installation des packages, vous pourriez rencontrer l'erreur suivante :
-
-![Capture_decran_2024-12-04_180356](https://github.com/user-attachments/assets/16e223dd-4113-4c47-acf5-c6f1e42538af)
-
-### 1.3. Solution  
-
-Pour résoudre ce problème, vous devez modifier le fichier de sources APT afin d'ajouter les dépôts nécessaires.
-
-Ouvrez le fichier /etc/apt/sources.list avec la commande : 
-
-```nano /etc/apt/sources.list```
-
-Ajoutez les lignes suivante : 
-
-```
-deb http://deb.debian.org/debian bookworm main contrib non-free
-deb http://security.debian.org/debian-security bookworm-security main contrib non-free
-deb http://deb.debian.org/debian bookworm-updates main contrib non-free
-```
-
 ![Capture d'écran 2024-12-04 181532](https://github.com/user-attachments/assets/3518b866-4c94-4d53-9d28-f6138749d739)
 
-### 1.4. Installation des packages requis
-Une fois les sources configurées, exécutez la commande suivante pour installer les packages nécessaires au monitoring.
+Nous pouvons ensuite mettre à jour les packages actuels avec la commande `apt update`.
+
+### 2.2. Installation des packages requis
+
+Après avoir mis les packages actuels à jour, nous pouvons installer les packages nécessaires pour créer et configurer un serveur de monitoring LibreNMS en exécutant la commande suivante : 
+
 ``` 
 apt install apt-transport-https lsb-release ca-certificates wget acl curl fping git graphviz imagemagick mariadb-client mariadb-server mtr-tiny nginx-full nmap php-cli php-curl php-fpm php-gd php-gmp php-mbstring php-mysql php-snmp php-xml php-zip python3-dotenv python3-pymysql python3-redis python3-setuptools python3-systemd python3-pip rrdtool snmp snmpd unzip whois
 ```
 
-### 1.5. Ajout du User librenms
+### 2.3. Création d'un nouvel utilisateur pour LibreNMS
 
-Ajoutez un utilisateur dédié à LibreNMS en utilisant la commande suivante :
+Nous allons maintenant créer un nouvel utilisateur qui sera dédié à LibreNMS. Nous utilisons la commande suivante :
 
-```useradd librenms -d /opt/librenms -M -r -s "$(which bash)"```
+```
+useradd librenms -d /opt/librenms -M -r -s "$(which bash)"
+```
 
 ![Capture d'écran 2024-12-04 194948](https://github.com/user-attachments/assets/6de65696-d221-4441-af94-59d9b6e26eca)
 
-### 1.6. Installation de LibreNMS 
+### 2.4. Téléchargement de LibreNMS 
 
-Clonez le dépôt Git de LibreNMS dans le répertoire /opt à l'aide des commandes suivantes :
+Nous allons ensuite cloner le dépôt Git de LibreNMS dans le répertoire "/opt" en exécutant les commandes suivantes :
 
 ```
 cd /opt
@@ -99,9 +84,9 @@ git clone https://github.com/librenms/librenms.git
 ```
 <img width="719" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/75a1a314-6a5e-4189-864d-93cb23078516">
 
-### 1.7. Ajout des permissions
+### 2.5. Configuration des permissions
 
-Configurez les permissions nécessaires pour garantir que LibreNMS peut accéder et gérer ses fichiers correctement :
+Nous configurons les permissions nécessaires afin de garantir que LibreNMS puisse accéder et gérer les fichiers correctement :
 
 ```
 chown -R librenms:librenms /opt/librenms
@@ -111,9 +96,9 @@ setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstra
 ```
 <img width="1286" alt="Capture_decran_2024-12-04_a_19 21 18" src="https://github.com/user-attachments/assets/73a72516-9d09-4c3b-8d01-dbc7c2fac530">
 
-### 1.8. Installations des dépendance PHP
+### 2.6. Installation des dépendances PHP
 
-Installez les dépendances PHP requises pour LibreNMS en exécutant les commandes suivantes sous l'utilisateur librenms :
+Nous installons les dépendances PHP requises pour LibreNMS en exécutant les commandes suivantes sous l'utilisateur "librenms" :
 
 ```
 su - librenms
@@ -125,74 +110,74 @@ su - librenms
 <img width="691" alt="Capture_decran_2024-12-04_a_19 23 33" src="https://github.com/user-attachments/assets/e7262911-5291-41d3-9791-b79b1f0b0235">
 
 
-### 1.9. Configuration du fuseau horaire
+### 2.7. Configuration du fuseau horaire
 
-Pour garantir que toutes les opérations liées à la date et à l'heure utilisent le fuseau horaire correct, configurez le système et mettez à jour les fichiers de configuration PHP.
+Afin de garantir que toutes les opérations liées à la date et à l'heure utilisent le même fuseau horaire, nous allons reconfigurer le fuseau horaire dans le système, ainsi que dans les fichiers PHP. Nous allons ici utiliser le fuseau horaire de Bruxelles.
 
-Étape 1 : Modifier les fichiers de configuration PHP
-Éditez les fichiers suivants avec les commandes ci-dessous :
+Pour configurer le fuseau horaire du système, nous exécutons la commande suivante : 
+
+```
+timedatectl set-timezone Europe/Brussels
+```
+
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 37 08" src="https://github.com/user-attachments/assets/602fe312-6f75-415d-a3c3-4e06ca6a9623">
+
+Pour configurer le fuseau horaire dans les fichiers d'initialisation de PHP, nous allons éditer les fichiers "/etc/php/8.2/fpm/php.ini" et "/etc/php/8.2/cli/php.ini" en exécutant les commandes suivantes :
+
 ```
 nano /etc/php/8.2/fpm/php.ini
 nano /etc/php/8.2/cli/php.ini
 ```
-Ajoutez ou modifiez la ligne suivante dans chaque fichier :
-`date.timezone = Europe/Brussels`
 
-Étape 2 : Configurer le fuseau horaire de la machine
-Exécutez la commande suivante pour définir le fuseau horaire système sur Europe/Brussels :
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 33 43" src="https://github.com/user-attachments/assets/f843f5cc-20bc-48af-ad87-8f19e59a4f64">
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 34 54" src="https://github.com/user-attachments/assets/79c61b93-2854-4a00-b5c0-a171e1877b50">
 
-```timedatectl set-timezone Europe/Brussels```
+Et nous remplaçons dans chaque fichier le fuseau horaire en remplaçant la ligne "date.timezone" dans la section "[Date]" par celle-ci :
 
+```
+date.timezone = "Europe/Brussels"
+```
+_Il ne faut pas oublier d'enlever le ";" qui se trouve devant afin de décommenter la ligne._
 
-<img width="503" alt="Capture_decran_2024-12-04_a_19 33 43" src="https://github.com/user-attachments/assets/f843f5cc-20bc-48af-ad87-8f19e59a4f64">
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 32 16" src="https://github.com/user-attachments/assets/7c079014-0579-4878-b63c-d73d0663460a">
 
+### 2.8. Configuration de MariaDB
 
-<img width="502" alt="Capture_decran_2024-12-04_a_19 34 54" src="https://github.com/user-attachments/assets/79c61b93-2854-4a00-b5c0-a171e1877b50">
+Nous allons maintenant configurer MariaDB afin d'avoir une base de données qui fonctionne correctement avec LibreNMS.
 
+Nous allons modifier le fichier de configuration de MariaDB avec la commande suivante :
 
-<img width="612" alt="Capture_decran_2024-12-04_a_19 37 08" src="https://github.com/user-attachments/assets/602fe312-6f75-415d-a3c3-4e06ca6a9623">
-
-
-<img width="581" alt="Capture_decran_2024-12-04_a_19 32 16" src="https://github.com/user-attachments/assets/7c079014-0579-4878-b63c-d73d0663460a">
-
-
-### 1.10. Configuration de MariaDB
-
-Cette section explique comment configurer MariaDB pour qu'elle fonctionne correctement avec LibreNMS.
-
-Étape 1 : Modifier le fichier de configuration MariaDB
-Ouvrez le fichier de configuration MariaDB avec la commande suivante :
-
-```nano /etc/mysql/mariadb.conf.d/50-server.cnf```
+```
+nano /etc/mysql/mariadb.conf.d/50-server.cnf
+```
 
 ![Capture d'écran 2024-12-04 215059](https://github.com/user-attachments/assets/65485658-86db-4174-bcf8-c974864a071a)
 
-
-Ajoutez les lignes suivantes dans le fichier pour activer les options nécessaires :
+Nous ajoutons les lignes suivantes dans la section "[mysqld]" afin de régler certaines options de MariaDB :
 
 ```
 innodb_file_per_table=1
 lower_case_table_names=0
 ```
 
-<img width="465" alt="Capture_decran_2024-12-04_a_19 40 50" src="https://github.com/user-attachments/assets/0bdf3cf5-6fa7-4d3f-a6e5-33a8a8e258b4">
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 40 50" src="https://github.com/user-attachments/assets/0bdf3cf5-6fa7-4d3f-a6e5-33a8a8e258b4">
 
+Nous redémarrons ensuite MariaDB afin d'appliquer les changements en exécutant les commandes suivantes :
 
-Étape 2 : Redémarrer MariaDB
-Appliquez les modifications en redémarrant MariaDB avec les commandes suivantes :
 ```
 systemctl enable mariadb
 systemctl restart mariadb
 ```
-<img width="1154" alt="Capture_decran_2024-12-04_a_19 41 17" src="https://github.com/user-attachments/assets/83557c3d-3704-4394-a8a2-53015641a2ec">
 
-Étape 3 : Créer une base de données LibreNMS
-Connectez-vous à MariaDB en tant que root :
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 41 17" src="https://github.com/user-attachments/assets/83557c3d-3704-4394-a8a2-53015641a2ec">
 
-```mysql -u root```
+Nous allons maintenant créer une base de données pour LibreNMS. Pour ce faire, nous nous connectons à MariaDB avec l'utilisateur root : 
 
+```
+mysql -u root
+```
 
-Exécutez les commandes SQL suivantes pour créer la base de données et l'utilisateur associé :
+Et nous exécutons les lignes SQL suivantes afin de créer la base de données et l'utilisateur associé :
 
 ```
 CREATE DATABASE librenms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -200,48 +185,48 @@ CREATE USER 'librenms'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';
 FLUSH PRIVILEGES;
 ```
+
 <img width="905" alt="Capture_decran_2024-12-04_a_19 44 43" src="https://github.com/user-attachments/assets/43f64583-5b44-4d6f-b0a6-cfddf4c5450c">
 <img width="916" alt="Capture_decran_2024-12-04_a_19 44 52" src="https://github.com/user-attachments/assets/3ab9a059-a7aa-4bee-9c63-ce730a5d1839">
 <img width="826" alt="Capture_decran_2024-12-04_a_19 53 13" src="https://github.com/user-attachments/assets/a03361a3-1cca-4bab-8a07-50cdeefa0247">
 
-### 1.11. Configuration de PHP-FPM
+### 2.9. Configuration de PHP-FPM
 
-Cette section explique comment configurer PHP-FPM pour l'utilisateur et le groupe LibreNMS.
+Nous allons maintenant configurer PHP-FPM pour l'utilisateur et le groupe LibreNMS.
 
-Étape 1 : Copier et modifier le fichier de configuration
-Exécutez les commandes suivantes :
+Nous allons faire une copie du fichier de base dans un nouveau fichier appelé "librenms.conf" et nous allons ouvrir ce fichier : 
  
 ```
 cp /etc/php/8.2/fpm/pool.d/www.conf /etc/php/8.2/fpm/pool.d/librenms.conf
 nano /etc/php/8.2/fpm/pool.d/librenms.conf
 ```
-<img width="1095" alt="Capture_decran_2024-12-04_a_19 55 19" src="https://github.com/user-attachments/assets/79058dd0-39b7-49e5-99c3-ed928b3cc652">
 
-Étape 2 : Modifier le fichier de configuration
-Dans le fichier ouvert, apportez les modifications suivantes :
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 55 19" src="https://github.com/user-attachments/assets/79058dd0-39b7-49e5-99c3-ed928b3cc652">
 
-* Remplacez [www] par [librenms].
-* Configurez les paramètres suivants :
-> ``user = librenms``
+Nous allons modifié le fichier "librenms.conf" en apportant les modifications suivantes :
 
-> ``group = librenms``
+1) Remplacer la section "[www]" par "[librenms]".
+2) Configurer les paramètres suivants :
 
-> ``listen = /run/php-fpm-librenms.sock``
+```
+user = librenms
+group = librenms
+listen = /run/php-fpm-librenms.sock
+```
 
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 57 52" src="https://github.com/user-attachments/assets/d324f82b-c6ba-43fb-9b4a-dbe156c537bb">
 
-<img width="1512" alt="Capture_decran_2024-12-04_a_19 56 33" src="https://github.com/user-attachments/assets/37ec5be2-3f97-4585-87d1-9e73a1bb8a6c">
+### 2.10. Configuration de nginx
 
-<img width="1512" alt="Capture_decran_2024-12-04_a_19 57 52" src="https://github.com/user-attachments/assets/d324f82b-c6ba-43fb-9b4a-dbe156c537bb">
+Nous allons configurer un serveur web nginx pour pouvoir ensuite facilement utiliser l'interface graphique de LibreNMS :
 
-### 1.12. Configuration du service Nginx pour LibreNMS
+Nous allons créer un Virtual Host pour LibreNMS dans un nouveau fichier en exécutant la commande suivante :
 
-Cette section décrit comment configurer une interface graphique pour faciliter l'utilisation de l'outil LibreNMS :
+```
+nano /etc/nginx/sites-enabled/librenms.vhost
+```
 
-Tout d'abord, il est nécessaire de créer un vhost pour LibreNMS dans le fichier suivant :
-
-```nano /etc/nginx/sites-enabled/librenms.vhost```
-
-Ajoutez-y les configurations suivantes : 
+Nous y ajoutons la configuration suivante : 
 
 ```
 server {
@@ -268,95 +253,89 @@ server {
 
 ``` 
 
-<img width="1511" alt="conf_nginx" src="https://github.com/user-attachments/assets/5b3e409a-b5bb-410f-87d7-c28d928bbf88" />
+<img width="80%" alt="conf_nginx" src="https://github.com/user-attachments/assets/5b3e409a-b5bb-410f-87d7-c28d928bbf88" />
 
-
-
-Ensuite, supprimez la configuration par défaut de Nginx pour ne conserver que celle de LibreNMS : 
+Ensuite, nous supprimons la configuration par défaut de nginx pour ne conserver que celle de LibreNMS : 
 
 ```
 rm /etc/nginx/sites-enabled/default
 ```
 
-<img width="1025" alt="rm_default_ls" src="https://github.com/user-attachments/assets/c1bfee1a-8517-4664-99c4-4f62a4e49024" />
+<img width="80%" alt="rm_default_ls" src="https://github.com/user-attachments/assets/c1bfee1a-8517-4664-99c4-4f62a4e49024" />
 
-Enfin, démarrez les services Nginx et PHP-FPM :
+Et nous terminons en redémarrant nginx afin d'appliquer les changements réalisés : 
 
 ```
 systemctl reload nginx
 systemctl restart php8.2-fpm
 ```
-<img width="1025" alt="start_nginx" src="https://github.com/user-attachments/assets/239a8b9b-7fc1-445d-8167-a359f77c88b8" />
+<img width="80%" alt="start_nginx" src="https://github.com/user-attachments/assets/239a8b9b-7fc1-445d-8167-a359f77c88b8" />
 
-### 1.13. Enable lnms
+### 2.11. Activation de la tabulation pour les commandes lnms
 
-Pour activer la commande lnms, exécutez les commandes suivantes :
+Nous allons activer la tabulation permettant de compléter les commandes lnms. Cela permet de faciliter son utilisation.
+
+Pour ce faire, nous exécutons les commandes suivantes :
 
 ```
 ln -s /opt/librenms/lnms /usr/bin/lnms
 cp /opt/librenms/misc/lnms-completion.bash /etc/bash_completion.d/
 ```
 
-<img width="1044" alt="Enable_lnms" src="https://github.com/user-attachments/assets/e8df18ad-8c30-41dc-8eed-08dd5be3744a" />
+<img width="80%" alt="Enable_lnms" src="https://github.com/user-attachments/assets/e8df18ad-8c30-41dc-8eed-08dd5be3744a"/>
 
-Cela permet de créer un lien symbolique vers l'exécutable lnms et de configurer la complétion automatique pour le terminal, facilitant ainsi son utilisation.
+### 2.12. Configuration de snmpd 
 
+Nous allons maintenant configurer snmpd. Le protocole SNMP est le protocole qui va permettre plus tard au serveur LibreNMS de récupérer les données auprès des nodes, ce qui nous permettra ensuite de faire du monitoring.
 
-### 1.14. Configurer snmpd 
-
-La configuration de SNMPD consiste à modifier le fichier snmpd.conf afin de personnaliser la communauté SNMP avec une chaîne de caractères de votre choix.
-
-Commencez par copier et éditer le fichier de configuration :
+Nous allons créer un nouveau fichier de configuration de snmpd appelé "snmpd.conf" à partir du fichier d'exemple déjà existant, et nous allons ouvrir ce nouveau fichier : 
 
 ```
 cp /opt/librenms/snmpd.conf.example /etc/snmp/snmpd.conf
 nano /etc/snmp/snmpd.conf
 ```
 
+<img width="80%" alt="config_snmpd" src="https://github.com/user-attachments/assets/cdd31927-be9d-4446-b5c3-59631ffd163b"/>
 
-<img width="987" alt="config_snmpd" src="https://github.com/user-attachments/assets/cdd31927-be9d-4446-b5c3-59631ffd163b" />
+Dans ce fichier, nous allons modifier le "RANDOMSTRINGGOESHERE" et allons l'appeler "monitoring".
 
-
-Ajoutez ensuite le script nécessaire pour détecter la distribution du système d'exploitation :
+Nous ajoutons ensuite le script nécessaire pour détecter la distribution du système d'exploitation en exécutant les commandes suivantes :
 
 ```
 curl -o /usr/bin/distro https://raw.githubusercontent.com/librenms/librenms-agent/master/snmp/distro
 chmod +x /usr/bin/distro
 ```
 
-<img width="911" alt="curl_snmpd" src="https://github.com/user-attachments/assets/6bfc9654-5b48-4003-a718-03d120d8ccee" />
+<img width="80%" alt="curl_snmpd" src="https://github.com/user-attachments/assets/6bfc9654-5b48-4003-a718-03d120d8ccee" />
 
-<img width="422" alt="chmod_snmpd" src="https://github.com/user-attachments/assets/cb1bf914-e0ed-4a81-826b-9a019bcf3956" />
+<img width="80%" alt="chmod_snmpd" src="https://github.com/user-attachments/assets/cb1bf914-e0ed-4a81-826b-9a019bcf3956" />
 
-Enfin, activez et redémarrez le service SNMPD pour appliquer les modifications :
+Et nous terminons en redémarrant snmpd afin d'appliquer les changements réalisés : 
 
 ```
 systemctl enable snmpd
 systemctl restart snmpd
 ```
 
-<img width="1512" alt="restart_snmpd" src="https://github.com/user-attachments/assets/c358170f-228f-4cfe-b8f3-49b8aaeb281c" />
+<img width="80%" alt="restart_snmpd" src="https://github.com/user-attachments/assets/c358170f-228f-4cfe-b8f3-49b8aaeb281c" />
 
+### 2.13. Configuration d'un Cron job
 
+Nous allons configurer une tâche planifiée (Cron job) afin d'exécuter automatiquement les scripts de maintenance de LibreNMS, comme les vérifications régulières et la suppression de données obsolètes.
 
-### 1.15.  Configurer la tâche planifiée (Cron job)
-
-Copiez le fichier de configuration pour le cron :
+Pour ce faire, nous allons copier le fichier de configuration pour le cron dans le fichier dédié au librenms :
 
 ```
 cp /opt/librenms/dist/librenms.cron /etc/cron.d/librenms
 ```
 
-<img width="975" alt="cron" src="https://github.com/user-attachments/assets/7d4bef8c-303f-4e8a-ba29-ab373206fb8f" />
+<img width="80%" alt="cron" src="https://github.com/user-attachments/assets/7d4bef8c-303f-4e8a-ba29-ab373206fb8f" />
 
+### 2.14. Activation du Scheduler
 
-Cette commande configure une tâche planifiée (cron job) pour exécuter automatiquement les scripts de maintenance de LibreNMS, comme les vérifications régulières, la suppression de données obsolètes, etc.
+Nous allons activer le planificateur (Scheduler) qui est utilisé pour exécuter automatiquement les tâches régulières de LibreNMS, comme les mises à jour ou les vérifications de données.
 
-### 1.16. Activer le planificateur (Scheduler)
-
-Le planificateur (scheduler) est utilisé pour exécuter automatiquement les tâches régulières de LibreNMS, comme les mises à jour ou les vérifications de données.
-
-Copiez les fichiers du service et du timer pour le planificateur :
+Pour ce faire, nous allons copier les fichiers du service et du timer pour le Scheduler dans le système de la machine virtuelle en exécutant la commande suivante :
 
 ```
 cp /opt/librenms/dist/librenms-scheduler.service /opt/librenms/dist/librenms-scheduler.timer /etc/systemd/system/
@@ -364,16 +343,14 @@ cp /opt/librenms/dist/librenms-scheduler.service /opt/librenms/dist/librenms-sch
 
 ![Capture d'écran 2024-12-22 164331](https://github.com/user-attachments/assets/6f27a5b8-5e59-4b2e-9d13-ff17cc6c9498)
 
-
-Activez et démarrez le timer du planificateur :
+Nous activons et démarrons ensuite le Scheduler : 
 
 ```
 systemctl enable librenms-scheduler.timer
 systemctl start librenms-scheduler.timer
 ```
 
-<img width="1512" alt="enable_restart_scheduler" src="https://github.com/user-attachments/assets/fbd64d43-4332-43a7-a4f7-c5443240f34e" />
-
+<img width="80%" alt="enable_restart_scheduler" src="https://github.com/user-attachments/assets/fbd64d43-4332-43a7-a4f7-c5443240f34e" />
 
 ### 1.17. Configurer la rotation des journaux (Logrotate)
 
