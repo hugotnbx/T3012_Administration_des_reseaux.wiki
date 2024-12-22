@@ -633,10 +633,9 @@ L'hyperviseur répond ensuite au serveur LibreNMS en lui renvoyant les données 
 
 Voici les différentes sources que nous avons utilisé pour nous documenter et pour réaliser ce Labo : 
 
-- https://docs.librenms.org/Installation/Install-LibreNMS/#enable-lnms-command-completion
-- https://wiki.esia-sa.com/snmp/snmp_proxmox
-- [Fortinet](https://www.fortinet.com/fr/resources/cyberglossary/simple-network-management-protocol#:~:text=SNMP%20permet%20aux%20administrateurs%20de,plus%20efficacement%20dans%20le%20r%C3%A9seau.)
-- [Wikipedia](https://fr.wikipedia.org/wiki/Simple_Network_Management_Protocol)
-- [IBM](https://www.ibm.com/docs/fr/aix/7.3?topic=management-snmpv3)
-- [solarwinds](https://www.solarwinds.com/assets/solarwinds/swresources/tech-tip/a_guide_to_understanding_snmp.pdf)
-- [PAESSLER](https://www.paessler.com/it-explained/what-is-an-snmp-community-string)
+- LibreNMS. (s. d.). Installing LibreNMS - LibreNMS Docs. https://docs.librenms.org/Installation/Install-LibreNMS/#enable-lnms-command-completion
+- SNMP Proxmox - Esia Wiki. (s. d.). https://wiki.esia-sa.com/snmp/snmp_proxmox
+- Qu’est-ce que le protocole SNMP (Simple Network Management Protocol) ? Est-elle sécurisée ? | Fortinet. (s. d.). Fortinet. https://www.fortinet.com/fr/resources/cyberglossary/simple-network-management-protocol#:~:text=SNMP%20permet%20aux%20administrateurs%20de,plus%20efficacement%20dans%20le%20r%C3%A9seau.
+- Contributeurs aux projets Wikimedia. (2024, 11 juillet). Simple network Management protocol. https://fr.wikipedia.org/wiki/Simple_Network_Management_Protocol
+- AIX 7.3. (s. d.). https://www.ibm.com/docs/fr/aix/7.3?topic=management-snmpv3
+- What is an “SNMP Community String” ? | PRTG. (s. d.). https://www.paessler.com/it-explained/what-is-an-snmp-community-string
