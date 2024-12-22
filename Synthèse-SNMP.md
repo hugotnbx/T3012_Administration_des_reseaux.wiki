@@ -24,6 +24,11 @@ L'OID SNMP veut dire Object ID, son rôle est de fournir une adresse à des comp
 
 ### Community strings
 
+Les community strings en SNMP agissent comme une forme d'authentification pour les appareils utilisant SNMPv1 et SNMPv2 entre les agents et le manager. 
+
+On peut le voir comme une paire d'utilisateur/mot de passe qui nous permet de nous connecter à un agent SNMP.
+
+Cependant cette méthode a été abandonnée depuis l'arrivée d'SNMPv3
 
 
 ## SNMPv3
@@ -35,7 +40,9 @@ La version 3 d'SNMP est fournie avec une méthode d'authentification par user et
 
 ### Le concept d'authentification 
 
-Depuis l'arrivée d'SNMP 3 on n'utilise plus les commmunity strings
+Depuis l'arrivée d'SNMP 3 on n'utilise plus les commmunity strings mais une méthode d'authentification par utilisateur. Dorénavant on vérifie l'agent/manager SNMP qui envoie une requête. Les managers et agents se partagent les utilisateurs et pour chaque utilisateur on a une clé définie.
+
+Lorsque un appareil utilisant SNMP3 envoie une message, cette clé créer un hash à partir du message envoyé et cet hash sera ajouté à la fin du message pour vérifier si le destinataire est bien l'appareil attendue. Si le destinataire arrive a recrée le même hash, alors le message est qualifié de valide venant d'une source(utilisateur) authentifiée.
 
 
 
@@ -46,3 +53,4 @@ Depuis l'arrivée d'SNMP 3 on n'utilise plus les commmunity strings
 [Wikipedia](https://fr.wikipedia.org/wiki/Simple_Network_Management_Protocol)
 [IBM](https://www.ibm.com/docs/fr/aix/7.3?topic=management-snmpv3)
 [solarwinds](https://www.solarwinds.com/assets/solarwinds/swresources/tech-tip/a_guide_to_understanding_snmp.pdf)
+[PAESSLER](https://www.paessler.com/it-explained/what-is-an-snmp-community-string)
