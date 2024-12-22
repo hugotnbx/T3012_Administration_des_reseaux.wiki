@@ -77,7 +77,7 @@ Nous allons maintenant créer un nouvel utilisateur qui sera dédié à LibreNMS
 useradd librenms -d /opt/librenms -M -r -s "$(which bash)"
 ```
 
-![Capture d'écran 2024-12-04 194948](https://github.com/user-attachments/assets/6de65696-d221-4441-af94-59d9b6e26eca)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/6de65696-d221-4441-af94-59d9b6e26eca">
 
 ### 2.4. Téléchargement de LibreNMS 
 
@@ -156,7 +156,7 @@ Nous allons modifier le fichier de configuration de MariaDB avec la commande sui
 nano /etc/mysql/mariadb.conf.d/50-server.cnf
 ```
 
-![Capture d'écran 2024-12-04 215059](https://github.com/user-attachments/assets/65485658-86db-4174-bcf8-c974864a071a)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/65485658-86db-4174-bcf8-c974864a071a">
 
 Nous ajoutons les lignes suivantes dans la section "[mysqld]" afin de régler certaines options de MariaDB :
 
@@ -346,7 +346,7 @@ Pour ce faire, nous allons copier les fichiers du service et du timer pour le Sc
 cp /opt/librenms/dist/librenms-scheduler.service /opt/librenms/dist/librenms-scheduler.timer /etc/systemd/system/
 ```
 
-![Capture d'écran 2024-12-22 164331](https://github.com/user-attachments/assets/6f27a5b8-5e59-4b2e-9d13-ff17cc6c9498)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/6f27a5b8-5e59-4b2e-9d13-ff17cc6c9498">
 
 Nous activons et démarrons ensuite le Scheduler : 
 
@@ -404,11 +404,11 @@ Nous pouvons ensuite build la base de données.
 
 Nous allons configurer l'utilisateur administrateur qui permettra de gérer LibreNMS. Nous devons entrer le nom de l'utilisateur admin, lui attribuer un mot de passe, et indiquer une adresse e-mail.
 
-![admin_installation](https://github.com/user-attachments/assets/be701d43-e455-4aa4-b12c-b0f04cbc56a9)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/be701d43-e455-4aa4-b12c-b0f04cbc56a9">
 
 Nous pouvons voir que notre utilisateur admin a correctement été créé.
 
-![admin_created](https://github.com/user-attachments/assets/2e0dac87-b747-4d97-9340-d97afa5cd259)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/2e0dac87-b747-4d97-9340-d97afa5cd259">
 
 ### 3.5. Finalisation de l'installation
 
@@ -416,15 +416,15 @@ Une fois l'utilisateur admin créé, nous cliquons sur l'icône de validation.
 
 Nous gardons les paramètres de base et cliquons sur le bouton "Finish install".
 
-![Finish_install_librenms](https://github.com/user-attachments/assets/66fa462d-18c0-4601-8478-21671dff8019)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/66fa462d-18c0-4601-8478-21671dff8019">
 
 Nous cliquons sur le bouton "Validate install" afin de terminer l'installation de LibreNMS.
 
-![validate_install](https://github.com/user-attachments/assets/345d4f96-13b2-4694-a7e6-ae0cbfa1fe52)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/345d4f96-13b2-4694-a7e6-ae0cbfa1fe52">
 
 Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter nos nodes à monitorer.
 
-![Capture_decran_2024-12-09_161328](https://github.com/user-attachments/assets/5593a850-a26b-4e3b-bd5b-4e2a8cf1b334)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/5593a850-a26b-4e3b-bd5b-4e2a8cf1b334">
 
 </details>
 
@@ -435,13 +435,13 @@ Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter
 
 Nous nous connectons à LibreNMS avec les identifiants de l'utilisateur administrateur que nous avons précédemment créé.
 
-![login_libreNMS](https://github.com/user-attachments/assets/95987f40-ca4f-43ec-838a-bae9c75f81f0)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/95987f40-ca4f-43ec-838a-bae9c75f81f0">
 
 ### 4.2. Ajout d'un node à monitorer
 
 Nous allons maintenant ajouter nos hyperviseurs "hyp-stu-241" et "hyp-stu-242" qui sont les nodes que nous voulons monitorer. Pour ce faire, nous cliquons sur "Devices", puis sur "Add Device".
 
-![add_devices](https://github.com/user-attachments/assets/219c3589-7e7f-4fb7-a353-9dc723f0e73d)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/219c3589-7e7f-4fb7-a353-9dc723f0e73d">
 
 Nous encodons les informations demandées concernant l'hyperviseur "hyp-stu-241" : 
 - **Hostname or IP** : 172.16.0.24
@@ -452,27 +452,27 @@ Les autres informations sont réglées comme cela par défaut.
 
 Nous appuyons ensuite sur le bouton "Add device" afin d'ajouter le node.
 
-![add_devices](https://github.com/user-attachments/assets/72bb4ebe-5f2c-4c3e-8257-48decb31ff97)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/72bb4ebe-5f2c-4c3e-8257-48decb31ff97">
 
 Il est possible qu'un message d'erreur s'affiche indiquant que le serveur LibreNMS n'a pas pu réaliser un ping vers l'hyperviseur. Si c'est le cas, il faut vérifier que l'hyperviseur soit bien actif, et si il n'y a pas des règles de firewall qui pourrait bloquer les requêtes. 
 
-![Capture_decran_2024-12-09_161834](https://github.com/user-attachments/assets/0872d7de-31f2-4e70-a0ce-2f5ff6f80423)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/0872d7de-31f2-4e70-a0ce-2f5ff6f80423">
 
 Dans notre cas, c'est le firewall qui bloquait les requêtes. Nous avons donc été modifier les règles sur notre firewall pfSense.
 
 Nous avons ajouter des règles de NAT afin de rediriger le trafic ICMP et UDP pour le SNMP sur une adresse accessible à l'hyperviseur.
 
-![firewall_management](https://github.com/user-attachments/assets/8c01ca3f-2055-4c6c-89b6-059af006090f)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/8c01ca3f-2055-4c6c-89b6-059af006090f">
 
 Nous avons ajouter une règle de firewall afin de laisser passer le trafic IPv4 de notre serveur LibreNMS vers les hyperviseurs PROXMOX.
 
-![firewall_monitoring](https://github.com/user-attachments/assets/83b845f8-d6ed-4afb-8063-493ec212d010)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/83b845f8-d6ed-4afb-8063-493ec212d010">
 
 Une fois ces règles ajouter, nous réessayons d'ajouter l'hyperviseur.
 
 Nous pouvons constater que nous rencontrons une nouvelle erreur qui est cette fois-ci liée à SNMP. Cette erreur signifie que SNMP n'est pas activé sur l'hyperviseur. 
 
-![Capture_decran_2024-12-09_164259](https://github.com/user-attachments/assets/300fc4bd-be92-494b-8a94-bec0e1402824)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/300fc4bd-be92-494b-8a94-bec0e1402824">
 
 ### 4.3. Installation et configuration de SNMP sur l'hyperviseur
 
@@ -482,7 +482,7 @@ Nous nous connectons à notre hyperviseur et nous installons SNMP en exécutant 
 apt install snmpd
 ```
 
-![install_snmpd](https://github.com/user-attachments/assets/12a157a2-f2fb-4112-8ec9-92ff970648e9)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/12a157a2-f2fb-4112-8ec9-92ff970648e9">
 
 Nous allons ensuite configurer le fichier "/etc/snmp/snmpd.conf" afin d'ajouter les paramètres nécessaires, notamment l'accès SNMP depuis la machine de monitoring.
 
@@ -493,7 +493,7 @@ agentAddress udp:161
 rocommunity public default -V systemonly
 ```
 
-![configurations_snmpd](https://github.com/user-attachments/assets/188af689-3fe9-4309-89ef-fbcda39764be)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/188af689-3fe9-4309-89ef-fbcda39764be">
 
 Nous redémarrons ensuite le service SNMPD afin d'appliquer les changements :
 
@@ -501,19 +501,19 @@ Nous redémarrons ensuite le service SNMPD afin d'appliquer les changements :
 systemctl restart snmpd
 ```
 
-![restart_snmpd](https://github.com/user-attachments/assets/e0bc3778-846f-4be5-8bd0-56a78ffd2c35)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/e0bc3778-846f-4be5-8bd0-56a78ffd2c35">
 
 Une fois SNMP installé sur l'hyperviseur, nous retournons sur la page d'ajout d'un node, rentrons les informations nécessaires et l'ajoutons en appuyant sur le bouton "Add device". 
 
 Nous pouvons cette fois constater que l'hyperviseur a correctement été ajouté.
 
-![Capture_decran_2024-12-09_170003](https://github.com/user-attachments/assets/96aededb-9129-4f9f-89a8-5165c5e56e0b)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/96aededb-9129-4f9f-89a8-5165c5e56e0b">
 
 Nous répétons ensuite les mêmes étapes pour ajouter notre deuxième hyperviseur "hyp-stu-242".
 
 Nous pouvons finalement voir tous les nodes ajoutés. Nous pouvons maintenant monitorer nos hyperviseurs.
 
-![resultat_dashboard](https://github.com/user-attachments/assets/07ade32a-cb8f-400f-a05b-a5c9e9654219)
+<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/07ade32a-cb8f-400f-a05b-a5c9e9654219">
 
 </details>
 
