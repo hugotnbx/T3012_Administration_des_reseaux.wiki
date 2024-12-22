@@ -7,7 +7,8 @@
 # Contexte
 Ce rapport explique en détails la procédure à suivre pour réaliser le Labo 5 du cours T3012 - Administration des réseaux (Pratique).
 
-# Procédure
+<details>
+<summary><h1>Procédure</h1></summary>
 
 ## 0. Prérequis 
 _Les configurations suivantes sont réalisées dans la continuité du [Labo 3](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Rapport-%E2%80%90-Labo-3)._
@@ -516,7 +517,10 @@ Nous pouvons finalement voir tous les nodes ajoutés. Nous pouvons maintenant mo
 
 </details>
 
-# Synthèse SNMP
+</details>
+
+<details>
+<summary><h1>Synthèse SNMP</h1></summary>
 
 ## Qu'est-ce que le SNMP et à quoi sert-il ?
 
@@ -622,6 +626,8 @@ Voici les sous-OIDs de l'OID de numéro "1.3.6.1.4.1.2021.11" :
 L'hyperviseur répond ensuite au serveur LibreNMS en lui renvoyant les données correspondantes à l'OID demandé. 
 
 <img src="https://github.com/user-attachments/assets/20e3f2fc-92c5-4d3f-9c24-c6cd3a6ea249" width="80%">
+
+</details>
 
 # Bibliographie
 
