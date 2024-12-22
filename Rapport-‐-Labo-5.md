@@ -528,7 +528,7 @@ SNMP (Simple Network Management Protocol) est un protocole de la famille TCP/IP 
 
 Pour le reformuler plus simplement on utilise principalement ce protocole lorsqu'on doit faire du monitoring de plusieurs dispositifs au sein de notre réseau.
 
-Le principe de base d'SNMP dit que les systèmes de gestion de réseau sont basés sur ces éléments principaux:
+Le principe de base d'SNMP dit que les systèmes de gestion de réseau sont basés sur ces éléments principaux :
 * Un superviseur (manager)
 * Des noeuds (nodes)
 * Des agents SNMP
@@ -554,15 +554,15 @@ Cependant cette méthode a été abandonnée depuis l'arrivée d'SNMPv3.
 ## SNMPv3
 
 La version 3 d'SNMP est fournie avec une méthode d'authentification par user et des protocoles de chiffrage. On dit qu'elle est plus sécurisée, selon IBM la version 3 d'SNMP permet aussi de : 
-* Vérifier l'intégrité des données (pour vérifier qu'elles ne soient modifiées pendant un MIM par exemple)
-* Vérifier l'origine des données pour s'assurer que la demande ou la réponse provient bien de la source attendue (Authentification)
+* Vérifier l'intégrité des données (pour vérifier qu'elles ne soient modifiées pendant un MIM par exemple).
+* Vérifier l'origine des données pour s'assurer que la demande ou la réponse provient bien de la source attendue (Authentification).
 * Vérifier l'actualité des messages/la confidentialité des données pour protéger contre les MIM.
 
 ### User-Based Security Model (USM)
 
 Depuis l'arrivée d'SNMP 3 on n'utilise plus les commmunity strings mais une méthode d'authentification par utilisateur. Dorénavant on vérifie l'agent/manager SNMP qui envoie une requête. Les managers et agents se partagent les utilisateurs et pour chaque utilisateur on a une clé définie.
 
-Lorsque un appareil utilisant SNMP3 envoie une message, cette clé créer un hash à partir du message envoyé et cet hash sera ajouté à la fin du message pour vérifier si le destinataire est bien l'appareil attendue. Si le destinataire arrive a recrée le même hash, alors le message est qualifié de valide venant d'une source(utilisateur) authentifiée.
+Lorsque un appareil utilisant SNMP3 envoie une message, cette clé créer un hash à partir du message envoyé et cet hash sera ajouté à la fin du message pour vérifier si le destinataire est bien l'appareil attendue. Si le destinataire arrive a recrée le même hash, alors le message est qualifié de valide venant d'une source (utilisateur) authentifiée.
 
 ## SNMP Trap
 
@@ -574,7 +574,7 @@ De manière générale les traps sont caractérisée par :
 * Requêtes asynchrone
 
 Il existe 2 types de SNMP Traps:
-* **Standard/generic trap** : Elles sont définies ppar le RFC 1215, il y en a 6 : coldStart, warmStart, linkDown, linkUp, authenticationFailure, and egpNeighborLoss
+* **Standard/generic trap** : Elles sont définies ppar le RFC 1215, il y en a 6 : coldStart, warmStart, linkDown, linkUp, authenticationFailure et egpNeighborLoss.
 * **Enterprise-specific trap** : Ce sont des traps personnalisables pour différents tâches.
 
 ## Trace Wireshark
