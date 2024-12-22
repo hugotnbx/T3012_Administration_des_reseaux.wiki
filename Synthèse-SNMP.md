@@ -54,6 +54,8 @@ Lorsque un appareil utilisant SNMP3 envoie une message, cette clé créer un has
 
 ### Qu'est-ce que le SNMP Trap ?
 
+C'est une protocole data unit (PDU) qui permet à un agent de faire une requête pour notifier le manager d'un événement important
+
 ## Bibliographie
 
 [Fortinet](https://www.fortinet.com/fr/resources/cyberglossary/simple-network-management-protocol#:~:text=SNMP%20permet%20aux%20administrateurs%20de,plus%20efficacement%20dans%20le%20r%C3%A9seau.)
