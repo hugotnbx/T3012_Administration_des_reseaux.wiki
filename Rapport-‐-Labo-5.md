@@ -374,25 +374,111 @@ La première étape consiste en une vérification des prérequis pour l'installa
 Dans cette étape, liez LibreNMS à la base de données créée précédemment. Renseignez les informations d'accès (hôte, nom de la base, utilisateur, mot de passe).
 
 <img width="847" alt="databasecreéationLibreNMS" src="https://github.com/user-attachments/assets/b59495a5-dd88-43e7-8892-4d0f358b46d9" />
+<img width="1085" alt="build_database" src="https://github.com/user-attachments/assets/45087b83-7a1c-4c46-a0d5-d6bceda3d53c" />
+
 
 ### 2.4. Création de l'utilisateur administrateur
 
 Configurez l'utilisateur administrateur pour gérer LibreNMS. Renseignez un nom d'utilisateur, une adresse e-mail et un mot de passe.
 
 ![admin_installation](https://github.com/user-attachments/assets/be701d43-e455-4aa4-b12c-b0f04cbc56a9)
+![admin_created](https://github.com/user-attachments/assets/2e0dac87-b747-4d97-9340-d97afa5cd259)
+
 
 ### 2.5. Finalisation de l'installation
 
 Une fois toutes les étapes complétées, terminez l'installation pour commencer à utiliser LibreNMS.
 
+![validate_install](https://github.com/user-attachments/assets/345d4f96-13b2-4694-a7e6-ae0cbfa1fe52)
 ![Finish_install_librenms](https://github.com/user-attachments/assets/66fa462d-18c0-4601-8478-21671dff8019)
 
 
-## 3. Ajout des serveur Windows dans le monitoring
+
+### Je sais pas 
+
+![database_configuration](https://github.com/user-attachments/assets/90ecb0ea-2242-43bf-8380-d7f32b77c3d2)
+
+## 3. Ajout des serveurs Windows au monitoring
+
+### 3.1. Connexion à LibreNMS
+
+Connectez-vous à LibreNMS avec les identifiants de l'utilisateur administrateur.
+
+![login_libreNMS](https://github.com/user-attachments/assets/95987f40-ca4f-43ec-838a-bae9c75f81f0)
+
+### 3.2. Ajout des dispositifs
+
+Rendez-vous dans le menu Devices > Add Device pour ajouter les serveurs à surveiller.
+
+![add_devices](https://github.com/user-attachments/assets/219c3589-7e7f-4fb7-a353-9dc723f0e73d)
+
+### 3.3. Configuration des hyperviseurs
+
+Une fois sur la page d'ajout, fournissez les informations nécessaires concernant les hyperviseurs à monitorer (adresse IP, communauté SNMP, etc.).
+
+![add_devices](https://github.com/user-attachments/assets/72bb4ebe-5f2c-4c3e-8257-48decb31ff97)
+
+### 3.4. Erreur de ping
+
+Si un message d'erreur s'affiche indiquant que l’hyperviseur est inaccessible via le ping :
+
+![no_ping](https://github.com/user-attachments/assets/1b77ad05-73c3-4a1e-b5c6-a722ed76b280)
+
+Cela est dû au fait que le pare-feu bloque encore la communication entre la machine de monitoring et l’hyperviseur.
+
+### 3.5. Modification des règles du pare-feu
+
+* Côté pare-feu de l’hyperviseur :
+
+Modifiez les listes de contrôle d'accès (ACL) pour autoriser le trafic ICMP (ping) et UDP/161 (port SNMP) depuis la machine de monitoring.
+
+![firewall_management](https://github.com/user-attachments/assets/8c01ca3f-2055-4c6c-89b6-059af006090f)
 
 
+* Côté machine de monitoring :
+
+Configurez également le pare-feu pour permettre l'interaction avec l’hyperviseur.
+
+![firewall_monitoring](https://github.com/user-attachments/assets/83b845f8-d6ed-4afb-8063-493ec212d010)
 
 
+### 3.6. Erreur liée à SNMP
+Après avoir corrigé les règles du pare-feu, si vous obtenez une erreur liée à SNMP :
+
+![SNMPD_error](https://github.com/user-attachments/assets/6294b35b-4bb6-44d7-9a4d-bc905b9bc02b)
+
+Cela signifie que le service SNMP n’est pas activé sur l’hyperviseur.
+
+### 3.7. Installation et configuration de SNMP
+
+* Connectez-vous à l’hyperviseur et installez SNMPD avec la commande :
+
+![install_snmpd](https://github.com/user-attachments/assets/12a157a2-f2fb-4112-8ec9-92ff970648e9)
+
+* Configurez le fichier /etc/snmp/snmpd.conf pour ajouter les paramètres nécessaires, notamment l'accès SNMP depuis la machine de monitoring.
+
+Ajoutez ou modifiez les deux lignes suivantes :
+
+> agentAddress udp:161
+> rocommunity public default -V systemonly
+
+![configurations_snmpd](https://github.com/user-attachments/assets/188af689-3fe9-4309-89ef-fbcda39764be)
+
+
+* Redémarrez le service SNMPD pour appliquer les changements :
+
+![restart_snmpd](https://github.com/user-attachments/assets/e0bc3778-846f-4be5-8bd0-56a78ffd2c35)
+
+### 3.8. Finalisation
+Retournez sur la machine de monitoring, fournissez les informations nécessaires dans LibreNMS pour connecter l’hyperviseur, et ajoutez-le.
+
+![add_device](https://github.com/user-attachments/assets/d162602d-c32b-4abe-9c91-edfb8b9fa465)
+
+
+### 3.9. Vérification et répétition
+Une fois l’hyperviseur correctement ajouté, répétez les mêmes étapes pour le second hyperviseur.
+
+![resultat_dashboard](https://github.com/user-attachments/assets/07ade32a-cb8f-400f-a05b-a5c9e9654219)
 
 
 # Bibliographie
