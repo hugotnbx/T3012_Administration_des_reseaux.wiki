@@ -7,37 +7,46 @@
 # Contexte
 Ce rapport explique en détails la procédure à suivre pour réaliser le Labo 5 du cours T3012 - Administration des réseaux (Pratique).
 
-# 0. Procédure
+# 1. Procédure
 
 ## Procédure d'installation d'une VM Debian 12 pour le monitoring
 
 Cette procédure décrit comment installer et configurer une machine virtuelle Debian 12 dédiée au monitoring. Vous trouverez ci-dessous les étapes à suivre et comment résoudre un problème courant lors de l'installation des packages.
 
-### 0.1 Installation de la VM Debian 12
+### 1.1 Installation de la VM Debian 12
 
 Pour installer une VM Debian 12, suivez les instructions de la page suivante : [Instalations de Debian 12](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-du-syst%C3%A8me-d'exploitation-d'une-machine-virtuelle)
 
-### 0.2. Résolution du problème avec apt
+### 1.2. Résolution du problème avec apt
 Lors de l'installation des packages, vous pourriez rencontrer l'erreur suivante :
 
 ![Capture_decran_2024-12-04_180356](https://github.com/user-attachments/assets/16e223dd-4113-4c47-acf5-c6f1e42538af)
 
-### 0.3. Solution  
+### 1.3. Solution  
 
 Pour résoudre ce problème, vous devez modifier le fichier de sources APT afin d'ajouter les dépôts nécessaires.
 
-Ouvrez le fichier /etc/apt/sources.list avec la commande : ```sudo nano /etc/apt/sources.list```
-Ajoutez les lignes suivante :
+Ouvrez le fichier /etc/apt/sources.list avec la commande : 
+
+```sudo nano /etc/apt/sources.list```
+
+Ajoutez les lignes suivante : 
+
+```
+deb http://deb.debian.org/debian bookworm main contrib non-free
+deb http://security.debian.org/debian-security bookworm-security main contrib non-free
+deb http://deb.debian.org/debian bookworm-updates main contrib non-free
+```
 
 ![Capture d'écran 2024-12-04 181532](https://github.com/user-attachments/assets/3518b866-4c94-4d53-9d28-f6138749d739)
 
-### 0.4. Installation des packages requis
+### 1.4. Installation des packages requis
 Une fois les sources configurées, exécutez la commande suivante pour installer les packages nécessaires au monitoring.
 ``` 
 apt install apt-transport-https lsb-release ca-certificates wget acl curl fping git graphviz imagemagick mariadb-client mariadb-server mtr-tiny nginx-full nmap php-cli php-curl php-fpm php-gd php-gmp php-mbstring php-mysql php-snmp php-xml php-zip python3-dotenv python3-pymysql python3-redis python3-setuptools python3-systemd python3-pip rrdtool snmp snmpd unzip whois
 ```
 
-### 0.5. Ajout du User librenms
+### 1.5. Ajout du User librenms
 
 Ajoutez un utilisateur dédié à LibreNMS en utilisant la commande suivante :
 
@@ -45,7 +54,7 @@ Ajoutez un utilisateur dédié à LibreNMS en utilisant la commande suivante :
 
 ![Capture d'écran 2024-12-04 194948](https://github.com/user-attachments/assets/6de65696-d221-4441-af94-59d9b6e26eca)
 
-### 0.6. Installation de LibreNMS 
+### 1.6. Installation de LibreNMS 
 
 Clonez le dépôt Git de LibreNMS dans le répertoire /opt à l'aide des commandes suivantes :
 
@@ -55,7 +64,7 @@ git clone https://github.com/librenms/librenms.git
 ```
 <img width="719" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/75a1a314-6a5e-4189-864d-93cb23078516">
 
-### 0.7. Ajout des permissions
+### 1.7. Ajout des permissions
 
 Configurez les permissions nécessaires pour garantir que LibreNMS peut accéder et gérer ses fichiers correctement :
 
@@ -67,7 +76,7 @@ setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstra
 ```
 <img width="1286" alt="Capture_decran_2024-12-04_a_19 21 18" src="https://github.com/user-attachments/assets/73a72516-9d09-4c3b-8d01-dbc7c2fac530">
 
-### 0.8. Installations des dépendance PHP
+### 1.8. Installations des dépendance PHP
 
 Installez les dépendances PHP requises pour LibreNMS en exécutant les commandes suivantes sous l'utilisateur librenms :
 
@@ -81,7 +90,7 @@ su - librenms
 <img width="691" alt="Capture_decran_2024-12-04_a_19 23 33" src="https://github.com/user-attachments/assets/e7262911-5291-41d3-9791-b79b1f0b0235">
 
 
-### 00.9. Configuration du fuseau horaire
+### 1.9. Configuration du fuseau horaire
 
 Pour garantir que toutes les opérations liées à la date et à l'heure utilisent le fuseau horaire correct, configurez le système et mettez à jour les fichiers de configuration PHP.
 
@@ -102,19 +111,23 @@ Exécutez la commande suivante pour définir le fuseau horaire système sur Euro
 
 <img width="503" alt="Capture_decran_2024-12-04_a_19 33 43" src="https://github.com/user-attachments/assets/f843f5cc-20bc-48af-ad87-8f19e59a4f64">
 
+
 <img width="502" alt="Capture_decran_2024-12-04_a_19 34 54" src="https://github.com/user-attachments/assets/79c61b93-2854-4a00-b5c0-a171e1877b50">
 
+
 <img width="612" alt="Capture_decran_2024-12-04_a_19 37 08" src="https://github.com/user-attachments/assets/602fe312-6f75-415d-a3c3-4e06ca6a9623">
+
 
 <img width="581" alt="Capture_decran_2024-12-04_a_19 32 16" src="https://github.com/user-attachments/assets/7c079014-0579-4878-b63c-d73d0663460a">
 
 
-### 0.10. Configuration de MariaDB
+### 1.10. Configuration de MariaDB
 
 Cette section explique comment configurer MariaDB pour qu'elle fonctionne correctement avec LibreNMS.
 
 Étape 1 : Modifier le fichier de configuration MariaDB
 Ouvrez le fichier de configuration MariaDB avec la commande suivante :
+
 ```nano /etc/mysql/mariadb.conf.d/50-server.cnf```
 
 ![Capture d'écran 2024-12-04 215059](https://github.com/user-attachments/assets/65485658-86db-4174-bcf8-c974864a071a)
@@ -126,6 +139,7 @@ Ajoutez les lignes suivantes dans le fichier pour activer les options nécessair
 innodb_file_per_table=1
 lower_case_table_names=0
 ```
+
 <img width="465" alt="Capture_decran_2024-12-04_a_19 40 50" src="https://github.com/user-attachments/assets/0bdf3cf5-6fa7-4d3f-a6e5-33a8a8e258b4">
 
 
@@ -139,6 +153,7 @@ systemctl restart mariadb
 
 Étape 3 : Créer une base de données LibreNMS
 Connectez-vous à MariaDB en tant que root :
+
 ```mysql -u root```
 
 
@@ -154,7 +169,7 @@ FLUSH PRIVILEGES;
 <img width="916" alt="Capture_decran_2024-12-04_a_19 44 52" src="https://github.com/user-attachments/assets/3ab9a059-a7aa-4bee-9c63-ce730a5d1839">
 <img width="826" alt="Capture_decran_2024-12-04_a_19 53 13" src="https://github.com/user-attachments/assets/a03361a3-1cca-4bab-8a07-50cdeefa0247">
 
-### 0.11. Configuration de PHP-FPM
+### 1.11. Configuration de PHP-FPM
 
 Cette section explique comment configurer PHP-FPM pour l'utilisateur et le groupe LibreNMS.
 
@@ -183,7 +198,7 @@ Dans le fichier ouvert, apportez les modifications suivantes :
 
 <img width="1512" alt="Capture_decran_2024-12-04_a_19 57 52" src="https://github.com/user-attachments/assets/d324f82b-c6ba-43fb-9b4a-dbe156c537bb">
 
-### 0.12 Configuration du service Nginx pour LibreNMS
+### 1.12. Configuration du service Nginx pour LibreNMS
 
 Cette section décrit comment configurer une interface graphique pour faciliter l'utilisation de l'outil LibreNMS :
 
@@ -218,7 +233,15 @@ server {
 
 ``` 
 
+<img width="1511" alt="conf_nginx" src="https://github.com/user-attachments/assets/5b3e409a-b5bb-410f-87d7-c28d928bbf88" />
+
+
+
 Ensuite, supprimez la configuration par défaut de Nginx pour ne conserver que celle de LibreNMS : 
+
+```
+rm /etc/nginx/sites-enabled/default
+```
 
 <img width="1025" alt="rm_default_ls" src="https://github.com/user-attachments/assets/c1bfee1a-8517-4664-99c4-4f62a4e49024" />
 
@@ -230,13 +253,47 @@ systemctl restart php8.2-fpm
 ```
 <img width="1025" alt="start_nginx" src="https://github.com/user-attachments/assets/239a8b9b-7fc1-445d-8167-a359f77c88b8" />
 
+### 1.13. Enable lnms
 
-## 1. Configurations de LibreNMS
+Pour activer la commande lnms, exécutez les commandes suivantes :
+
+```
+ln -s /opt/librenms/lnms /usr/bin/lnms
+cp /opt/librenms/misc/lnms-completion.bash /etc/bash_completion.d/
+```
+
+<img width="1044" alt="Enable_lnms" src="https://github.com/user-attachments/assets/e8df18ad-8c30-41dc-8eed-08dd5be3744a" />
+
+### 1.14. Configurer snmpd 
+
+la configuration de snmpd consiste a changer dans la fichier snmpd.conf la community avec le string que nous voulons (ici monitoring).
+
+´´´
+cp /opt/librenms/snmpd.conf.example /etc/snmp/snmpd.conf
+nano /etc/snmp/snmpd.conf
+´´´
+
+<img width="987" alt="config_snmpd" src="https://github.com/user-attachments/assets/cdd31927-be9d-4446-b5c3-59631ffd163b" />
+
+
+```
+curl -o /usr/bin/distro https://raw.githubusercontent.com/librenms/librenms-agent/master/snmp/distro
+chmod +x /usr/bin/distro
+systemctl enable snmpd
+systemctl restart snmpd
+```
+
+<img width="911" alt="curl_snmpd" src="https://github.com/user-attachments/assets/6bfc9654-5b48-4003-a718-03d120d8ccee" />
+
+<img width="422" alt="chmod_snmpd" src="https://github.com/user-attachments/assets/cb1bf914-e0ed-4a81-826b-9a019bcf3956" />
+
+<img width="1512" alt="restart_snmpd" src="https://github.com/user-attachments/assets/c358170f-228f-4cfe-b8f3-49b8aaeb281c" />
 
 
 
+### 1.15. 
 
-## 1. Ajout des serveur Windows dans le monitoring
+## 2. Ajout des serveur Windows dans le monitoring
 
 # Bibliographie
 
