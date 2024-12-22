@@ -264,34 +264,94 @@ cp /opt/librenms/misc/lnms-completion.bash /etc/bash_completion.d/
 
 <img width="1044" alt="Enable_lnms" src="https://github.com/user-attachments/assets/e8df18ad-8c30-41dc-8eed-08dd5be3744a" />
 
+Cela permet de créer un lien symbolique vers l'exécutable lnms et de configurer la complétion automatique pour le terminal, facilitant ainsi son utilisation.
+
+
 ### 1.14. Configurer snmpd 
 
-la configuration de snmpd consiste a changer dans la fichier snmpd.conf la community avec le string que nous voulons (ici monitoring).
+La configuration de SNMPD consiste à modifier le fichier snmpd.conf afin de personnaliser la communauté SNMP avec une chaîne de caractères de votre choix (dans cet exemple : monitoring).
 
-´´´
+Commencez par copier et éditer le fichier de configuration :
+
+```
 cp /opt/librenms/snmpd.conf.example /etc/snmp/snmpd.conf
 nano /etc/snmp/snmpd.conf
-´´´
+```
+
 
 <img width="987" alt="config_snmpd" src="https://github.com/user-attachments/assets/cdd31927-be9d-4446-b5c3-59631ffd163b" />
 
 
+Ajoutez ensuite le script nécessaire pour détecter la distribution du système d'exploitation :
+
 ```
 curl -o /usr/bin/distro https://raw.githubusercontent.com/librenms/librenms-agent/master/snmp/distro
 chmod +x /usr/bin/distro
-systemctl enable snmpd
-systemctl restart snmpd
 ```
 
 <img width="911" alt="curl_snmpd" src="https://github.com/user-attachments/assets/6bfc9654-5b48-4003-a718-03d120d8ccee" />
 
 <img width="422" alt="chmod_snmpd" src="https://github.com/user-attachments/assets/cb1bf914-e0ed-4a81-826b-9a019bcf3956" />
 
+Enfin, activez et redémarrez le service SNMPD pour appliquer les modifications :
+
+```
+systemctl enable snmpd
+systemctl restart snmpd
+```
+
 <img width="1512" alt="restart_snmpd" src="https://github.com/user-attachments/assets/c358170f-228f-4cfe-b8f3-49b8aaeb281c" />
 
 
 
-### 1.15. 
+### 1.15.  Configurer la tâche planifiée (Cron job)
+
+Copiez le fichier de configuration pour le cron :
+
+```
+cp /opt/librenms/dist/librenms.cron /etc/cron.d/librenms
+```
+
+<img width="975" alt="cron" src="https://github.com/user-attachments/assets/7d4bef8c-303f-4e8a-ba29-ab373206fb8f" />
+
+
+Cette commande configure une tâche planifiée (cron job) pour exécuter automatiquement les scripts de maintenance de LibreNMS, comme les vérifications régulières, la suppression de données obsolètes, etc.
+
+### 1.16. Activer le planificateur (Scheduler)
+
+Copiez les fichiers du service et du timer pour le planificateur :
+
+```
+cp /opt/librenms/dist/librenms-scheduler.service /opt/librenms/dist/librenms-scheduler.timer /etc/systemd/system/
+```
+
+![Capture d'écran 2024-12-22 164331](https://github.com/user-attachments/assets/6f27a5b8-5e59-4b2e-9d13-ff17cc6c9498)
+
+
+Activez et démarrez le timer du planificateur :
+
+```
+systemctl enable librenms-scheduler.timer
+systemctl start librenms-scheduler.timer
+```
+
+<img width="1512" alt="enable_restart_scheduler" src="https://github.com/user-attachments/assets/fbd64d43-4332-43a7-a4f7-c5443240f34e" />
+
+
+### 1.17. Configurer la rotation des journaux (Logrotate)
+
+Copiez le fichier de configuration pour logrotate :
+
+```
+cp /opt/librenms/misc/librenms.logrotate /etc/logrotate.d/librenms
+```
+
+<img width="1246" alt="lograte" src="https://github.com/user-attachments/assets/e38c9f60-3972-42cc-a31c-f83bc319f661" />
+
+
+LibreNMS génère des journaux dans /opt/librenms/logs. Ces fichiers peuvent devenir volumineux avec le temps.
+Le fichier de configuration logrotate configure une rotation automatique des journaux, limitant leur taille et supprimant les fichiers obsolètes.
+Une fois copié, logrotate gérera automatiquement les journaux selon les règles définies. Aucune autre action n'est nécessaire.
 
 ## 2. Ajout des serveur Windows dans le monitoring
 
