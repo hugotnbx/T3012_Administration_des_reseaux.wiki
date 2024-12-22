@@ -41,7 +41,7 @@ La version 3 d'SNMP est fournie avec une méthode d'authentification par user et
 * Vérifier l'actualité des messages/la confidentialité des données pour protéger contre les MIM.
 
 
-### Le concept d'authentification 
+### User-Based Security Model (USM)
 
 Depuis l'arrivée d'SNMP 3 on n'utilise plus les commmunity strings mais une méthode d'authentification par utilisateur. Dorénavant on vérifie l'agent/manager SNMP qui envoie une requête. Les managers et agents se partagent les utilisateurs et pour chaque utilisateur on a une clé définie.
 
@@ -50,8 +50,9 @@ Lorsque un appareil utilisant SNMP3 envoie une message, cette clé créer un has
 
 ***
 
+## SNMP Trap
 
-
+### Qu'est-ce que le SNMP Trap ?
 
 ## Bibliographie
 
