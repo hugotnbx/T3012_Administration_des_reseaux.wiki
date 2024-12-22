@@ -1,0 +1,48 @@
+#  Synthèse sur SNMP
+
+## Qu'est-ce que le SNMP et à quoi sert-il ?
+
+SNMP (Simple Network Management Protocol) est un protocole de la famille TCP/IP (et plus précisément de la couche application) qui permet la transmission et la récupération de données de gestion entre les dispositifs réseau. 
+
+Pour le reformuler plus simplement on utilise principalement ce protocole lorsqu'on doit faire du monitoring de plusieurs dispositifs au sein de notre réseau.
+
+Le principe de base d'SNMP dit que les systèmes de gestion de réseau sont basés sur ces éléments principaux:
+* Un superviseur (manager)
+* Des noeuds (nodes)
+* Des agents SNMP
+* MIB 
+* OID SNMP
+
+### Base de données d'informatique de gestion
+
+Une MIB décrit la manière dont les informations sont échangés dans le système SNMP. Chaque agent SNMP possède sa propre base de données qui contient les informations concernant l'appareil qui est monitoré. Elle sert de base de données partagées entre l'agent et le gestionnaire SNMP (manager).
+
+
+### OID SNMP
+
+L'OID SNMP veut dire Object ID, son rôle est de fournir une adresse à des composants afin qu'ils soient identifiable par le système. On dit que les objets définis par une et une seule instance sont qualifiés de scalaires contrairement à ceux qui sont définis par plusieurs instances qui sont regroupés dans des tables MIB. On les appelle les tableaux.
+
+### Community strings
+
+
+
+## SNMPv3
+
+La version 3 d'SNMP est fournie avec une méthode d'authentification par user et des protocoles de chiffrage. On dit qu'elle est plus sécurisée, selon IBM la version 3 d'SNMP permet aussi de : 
+* Vérifier l'intégrité des données (pour vérifier qu'elles ne soient modifiées pendant un MIM par exemple)
+* Vérifier l'origine des données pour s'assurer que la demande ou la réponse provient bien de la source attendue (Authentification)
+* Vérifier l'actualité des messages/la confidentialité des données pour protéger contre les MIM.
+
+### Le concept d'authentification 
+
+Depuis l'arrivée d'SNMP 3 on n'utilise plus les commmunity strings
+
+
+
+
+## Bibliographie
+
+[Fortinet](https://www.fortinet.com/fr/resources/cyberglossary/simple-network-management-protocol#:~:text=SNMP%20permet%20aux%20administrateurs%20de,plus%20efficacement%20dans%20le%20r%C3%A9seau.)
+[Wikipedia](https://fr.wikipedia.org/wiki/Simple_Network_Management_Protocol)
+[IBM](https://www.ibm.com/docs/fr/aix/7.3?topic=management-snmpv3)
+[solarwinds](https://www.solarwinds.com/assets/solarwinds/swresources/tech-tip/a_guide_to_understanding_snmp.pdf)
