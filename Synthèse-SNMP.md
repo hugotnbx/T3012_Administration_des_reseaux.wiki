@@ -54,7 +54,26 @@ Lorsque un appareil utilisant SNMP3 envoie une message, cette clé créer un has
 
 ### Qu'est-ce que le SNMP Trap ?
 
-C'est une protocole data unit (PDU) qui permet à un agent de faire une requête pour notifier le manager d'un événement important
+C'est une protocole data unit (PDU) qui permet à un agent de faire une requête pour notifier le manager d'un événement important.
+
+De manière générale les traps sont caractérisée par : 
+* Un élément déclencheur
+* Une configuration côté périphérique
+* Requêtes asynchrone
+
+
+
+Il existe 2 types de SNMP Traps:
+* Standard/generic trap : 
+Elles sont définies ppar le RFC 1215, il y en a 6 : coldStart, warmStart, linkDown, linkUp, authenticationFailure, and egpNeighborLoss
+
+
+* Enterprise-specific trap : 
+
+Ce sont des traps personnalisables pour différents tâches.
+
+
+
 
 ## Bibliographie
 
