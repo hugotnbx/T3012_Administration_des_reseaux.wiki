@@ -7,15 +7,50 @@
 # Contexte
 Ce rapport explique en détails la procédure à suivre pour réaliser le Labo 5 du cours T3012 - Administration des réseaux (Pratique).
 
-# 1. Procédure
+# Procédure
 
-## Procédure d'installation d'une VM Debian 12 pour le monitoring
+## 0. Prérequis 
+_Les configurations suivantes sont réalisées dans la continuité du [Labo 3](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Rapport-%E2%80%90-Labo-3)._
 
-Cette procédure décrit comment installer et configurer une machine virtuelle Debian 12 dédiée au monitoring. Vous trouverez ci-dessous les étapes à suivre et comment résoudre un problème courant lors de l'installation des packages.
+Pour réaliser le Labo 5, il est nécessaire d'avoir nos 2 hyperviseurs "hyp-stu-241" et "hyp-stu-242" actifs et joignables.
 
-### 1.1 Installation de la VM Debian 12
+## 1. Création et configuration d'une nouvelle machine virtuelle 
 
-Pour installer une VM Debian 12, suivez les instructions de la page suivante : [Instalations de Debian 12](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-du-syst%C3%A8me-d'exploitation-d'une-machine-virtuelle)
+### 1.1. Création de la machine virtuelle
+
+Nous avons créé la machine virtuelle qui servira de serveur de monitoring LibreNMS en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Cr%C3%A9ation-d'une-machine-virtuelle-dans-Proxmox).
+
+### 1.2. Configuration de la machine virtuelle
+
+Nous avons installé le système d'exploitation de la machine virtuelle en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-du-syst%C3%A8me-d'exploitation-d'une-machine-virtuelle).
+
+## 2. Configuration d'un serveur de monitoring LibreNMS
+
+### 2.1. Mise à jour des packages actuels
+
+Nous allons commencer par mettre les packages actuels à jour. Pour ce faire, nous allons utiliser la commande suivante : 
+
+```
+apt update
+```
+
+Il est possible de rencontrer l'erreur visible sur l'image ci-dessous lors de la mise à jour des paquets.
+
+![Capture_decran_2024-12-04_180356](https://github.com/user-attachments/assets/16e223dd-4113-4c47-acf5-c6f1e42538af)
+
+Si c'est le cas, nous allons modifier le fichier de sources d'APT afin d'ajouter les dépôts nécessaires. Pour ce faire, nous ouvrons le fichier "/etc/apt/sources.list" avec la commande : 
+
+```
+nano /etc/apt/sources.list
+```
+
+Et nous remplaçons les lignes existantes par les lignes suivantes : 
+
+```
+deb http://deb.debian.org/debian bookworm main contrib non-free
+deb http://security.debian.org/debian-security bookworm-security main contrib non-free
+deb http://deb.debian.org/debian bookworm-updates main contrib non-free
+```
 
 ### 1.2. Résolution du problème avec apt
 Lors de l'installation des packages, vous pourriez rencontrer l'erreur suivante :
@@ -28,7 +63,7 @@ Pour résoudre ce problème, vous devez modifier le fichier de sources APT afin 
 
 Ouvrez le fichier /etc/apt/sources.list avec la commande : 
 
-```sudo nano /etc/apt/sources.list```
+```nano /etc/apt/sources.list```
 
 Ajoutez les lignes suivante : 
 
