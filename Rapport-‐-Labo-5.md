@@ -14,7 +14,8 @@ _Les configurations suivantes sont réalisées dans la continuité du [Labo 3](h
 
 Pour réaliser le Labo 5, il est nécessaire d'avoir nos 2 hyperviseurs "hyp-stu-241" et "hyp-stu-242" actifs et joignables.
 
-## 1. Création et configuration d'une nouvelle machine virtuelle 
+<details>
+<summary><h2>1. Création et configuration d'une nouvelle machine virtuelle</h2></summary>
 
 ### 1.1. Création de la machine virtuelle
 
@@ -24,7 +25,10 @@ Nous avons créé la machine virtuelle qui servira de serveur de monitoring Libr
 
 Nous avons installé le système d'exploitation de la machine virtuelle en appliquant la procédure se trouvant à [ce lien](https://github.com/hugotnbx/T3012_Administration_des_reseaux/wiki/Installation-du-syst%C3%A8me-d'exploitation-d'une-machine-virtuelle).
 
-## 2. Configuration d'un serveur de monitoring LibreNMS
+</details>
+
+<details>
+<summary><h2>2. Configuration d'un serveur de monitoring LibreNMS</h2></summary>
 
 ### 2.1. Mise à jour des packages actuels
 
@@ -352,118 +356,129 @@ systemctl start librenms-scheduler.timer
 
 <img width="80%" alt="enable_restart_scheduler" src="https://github.com/user-attachments/assets/fbd64d43-4332-43a7-a4f7-c5443240f34e" />
 
-### 1.17. Configurer la rotation des journaux (Logrotate)
+### 2.15. Configuration du Logrotate
 
-Copiez le fichier de configuration pour logrotate :
+LibreNMS génère des journaux dans le fichier "/opt/librenms/logs". Ce fichier peut devenir volumineux avec le temps.
+Le fichier de configuration logrotate configure une rotation automatique des journaux, limitant leur taille et supprimant les fichiers obsolètes.
+
+Nous allons copier le fichier de configuration pour logrotate :
 
 ```
 cp /opt/librenms/misc/librenms.logrotate /etc/logrotate.d/librenms
 ```
 
-<img width="1246" alt="lograte" src="https://github.com/user-attachments/assets/e38c9f60-3972-42cc-a31c-f83bc319f661" />
+<img width="80%" alt="lograte" src="https://github.com/user-attachments/assets/e38c9f60-3972-42cc-a31c-f83bc319f661" />
 
+</details>
 
-LibreNMS génère des journaux dans /opt/librenms/logs. Ces fichiers peuvent devenir volumineux avec le temps.
-Le fichier de configuration logrotate configure une rotation automatique des journaux, limitant leur taille et supprimant les fichiers obsolètes.
-Une fois copié, logrotate gérera automatiquement les journaux selon les règles définies. Aucune autre action n'est nécessaire.
+<details>
+<summary><h2>3. Installation de LibreNMS via son interface graphique</h2></summary>
 
+### 3.1. Accéder à l'interface d'installation
 
-## 2. Installations de LibreNMS sur le Web
+Depuis un navigateur web sur notre machine virtuelle de monitoring, nous allons accéder à l'interface web de LibreNMS en allant à l'URL suivant : http://monitoring.stu24.lab/install.
 
-### 2.1. Accéder à l'interface d'installation
+### 3.2. Vérification des prérequis
 
-Depuis un navigateur web sur la machine de monitoring, accédez à l'URL suivante :
-```http://monitoring.stu24.lab/install/check```
-Vous serez redirigé vers l'interface d'installation de LibreNMS.
+Nous vérifions que nous avons tous les prérequis et cliquons sur le l'icône de base de données pour continuer.
 
-### 2.2. Vérification des prérequis
+<img width="80%" alt="preinstal_librenms" src="https://github.com/user-attachments/assets/e1053b3d-9c11-457c-a43a-a95da6986666" />
 
-La première étape consiste en une vérification des prérequis pour l'installation. Assurez-vous que toutes les conditions sont remplies avant de continuer.
+### 3.3. Connexion à la base de données
 
-<img width="1510" alt="preinstal_librenms" src="https://github.com/user-attachments/assets/e1053b3d-9c11-457c-a43a-a95da6986666" />
+Nous allons maintenant connecter LibreNMS à la base de données que nous avons précédemment créée. Pour ce faire, nous entrons les informations de connexion suivantes : 
+- **Host** : localhost
+- **Port** : 3306
+- **User** : librenms
+- **Password** : Notre mot de passe
+- **Database Name** : librenms
 
-### 2.3. Configuration de la base de données
-Dans cette étape, liez LibreNMS à la base de données créée précédemment. Renseignez les informations d'accès (hôte, nom de la base, utilisateur, mot de passe).
+<img width="80%" alt="databasecreéationLibreNMS" src="https://github.com/user-attachments/assets/b59495a5-dd88-43e7-8892-4d0f358b46d9" />
 
-<img width="847" alt="databasecreéationLibreNMS" src="https://github.com/user-attachments/assets/b59495a5-dd88-43e7-8892-4d0f358b46d9" />
-<img width="1085" alt="build_database" src="https://github.com/user-attachments/assets/45087b83-7a1c-4c46-a0d5-d6bceda3d53c" />
+Nous pouvons ensuite build la base de données.
 
+<img width="80%" alt="build_database" src="https://github.com/user-attachments/assets/45087b83-7a1c-4c46-a0d5-d6bceda3d53c" />
 
-### 2.4. Création de l'utilisateur administrateur
+### 3.4. Création de l'utilisateur administrateur
 
-Configurez l'utilisateur administrateur pour gérer LibreNMS. Renseignez un nom d'utilisateur, une adresse e-mail et un mot de passe.
+Nous allons configurer l'utilisateur administrateur qui permettra de gérer LibreNMS. Nous devons entrer le nom de l'utilisateur admin, lui attribuer un mot de passe, et indiquer une adresse e-mail.
 
 ![admin_installation](https://github.com/user-attachments/assets/be701d43-e455-4aa4-b12c-b0f04cbc56a9)
+
+Nous pouvons voir que notre utilisateur admin a correctement été créé.
+
 ![admin_created](https://github.com/user-attachments/assets/2e0dac87-b747-4d97-9340-d97afa5cd259)
 
+### 3.5. Finalisation de l'installation
 
-### 2.5. Finalisation de l'installation
+Une fois l'utilisateur admin créé, nous cliquons sur l'icône de validation.
 
-Une fois toutes les étapes complétées, terminez l'installation pour commencer à utiliser LibreNMS.
+Nous gardons les paramètres de base et cliquons sur le bouton "Finish install".
 
-![validate_install](https://github.com/user-attachments/assets/345d4f96-13b2-4694-a7e6-ae0cbfa1fe52)
 ![Finish_install_librenms](https://github.com/user-attachments/assets/66fa462d-18c0-4601-8478-21671dff8019)
 
+Nous cliquons sur le bouton "Validate install" afin de terminer l'installation de LibreNMS.
 
+![validate_install](https://github.com/user-attachments/assets/345d4f96-13b2-4694-a7e6-ae0cbfa1fe52)
 
-### Je sais pas 
+Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter nos nodes à monitorer.
 
-![database_configuration](https://github.com/user-attachments/assets/90ecb0ea-2242-43bf-8380-d7f32b77c3d2)
+![Capture_decran_2024-12-09_161328](https://github.com/user-attachments/assets/5593a850-a26b-4e3b-bd5b-4e2a8cf1b334)
 
-## 3. Ajout des serveurs Windows au monitoring
+</details>
 
-### 3.1. Connexion à LibreNMS
+## 4. Ajout des nodes à monitorer
 
-Connectez-vous à LibreNMS avec les identifiants de l'utilisateur administrateur.
+### 4.1. Connexion à LibreNMS
+
+Nous nous connectons à LibreNMS avec les identifiants de l'utilisateur administrateur que nous avons précédemment créé.
 
 ![login_libreNMS](https://github.com/user-attachments/assets/95987f40-ca4f-43ec-838a-bae9c75f81f0)
 
-### 3.2. Ajout des dispositifs
+### 4.2. Ajout d'un node à monitorer
 
-Rendez-vous dans le menu Devices > Add Device pour ajouter les serveurs à surveiller.
+Nous allons maintenant ajouter nos hyperviseurs "hyp-stu-241" et "hyp-stu-242" qui sont les nodes que nous voulons monitorer. Pour ce faire, nous cliquons sur "Devices", puis sur "Add Device".
 
 ![add_devices](https://github.com/user-attachments/assets/219c3589-7e7f-4fb7-a353-9dc723f0e73d)
 
-### 3.3. Configuration des hyperviseurs
+Nous encodons les informations demandées concernant l'hyperviseur "hyp-stu-241" : 
+- **Hostname or IP** : 172.16.0.24
+- **SNMP Port** : 161/udp
+- **Community** : public
 
-Une fois sur la page d'ajout, fournissez les informations nécessaires concernant les hyperviseurs à monitorer (adresse IP, communauté SNMP, etc.).
+Les autres informations sont réglées comme cela par défaut.
+
+Nous appuyons ensuite sur le bouton "Add device" afin d'ajouter le node.
 
 ![add_devices](https://github.com/user-attachments/assets/72bb4ebe-5f2c-4c3e-8257-48decb31ff97)
 
-### 3.4. Erreur de ping
-
-Si un message d'erreur s'affiche indiquant que l’hyperviseur est inaccessible via le ping :
+Il est possible qu'un message d'erreur s'affiche indiquant que le serveur LibreNMS n'a pas pu réaliser un ping vers l'hyperviseur. Si c'est le cas, il faut vérifier que l'hyperviseur soit bien actif, et si il n'y a pas des règles de firewall qui pourrait bloquer les requêtes. 
 
 ![no_ping](https://github.com/user-attachments/assets/1b77ad05-73c3-4a1e-b5c6-a722ed76b280)
 
-Cela est dû au fait que le pare-feu bloque encore la communication entre la machine de monitoring et l’hyperviseur.
+Dans notre cas, c'est le firewall qui bloquait les requêtes. Nous avons donc été modifier les règles sur notre firewall pfSense.
 
-### 3.5. Modification des règles du pare-feu
-
-* Côté pare-feu de l’hyperviseur :
-
-Modifiez les listes de contrôle d'accès (ACL) pour autoriser le trafic ICMP (ping) et UDP/161 (port SNMP) depuis la machine de monitoring.
+Nous avons ajouter des règles de NAT afin de rediriger le trafic ICMP et UDP pour le SNMP sur une adresse accessible à l'hyperviseur.
 
 ![firewall_management](https://github.com/user-attachments/assets/8c01ca3f-2055-4c6c-89b6-059af006090f)
 
-
-* Côté machine de monitoring :
-
-Configurez également le pare-feu pour permettre l'interaction avec l’hyperviseur.
+Nous avons ajouter une règle de firewall afin de laisser passer le trafic IPv4 de notre serveur LibreNMS vers les hyperviseurs PROXMOX.
 
 ![firewall_monitoring](https://github.com/user-attachments/assets/83b845f8-d6ed-4afb-8063-493ec212d010)
 
+Une fois ces règles ajouter, nous réessayons d'ajouter l'hyperviseur.
 
-### 3.6. Erreur liée à SNMP
-Après avoir corrigé les règles du pare-feu, si vous obtenez une erreur liée à SNMP :
+Nous pouvons constater que nous rencontrons une nouvelle erreur qui est cette fois-ci liée à SNMP. Cette erreur signifie que SNMP n'est pas activé sur l'hyperviseur. 
 
 ![SNMPD_error](https://github.com/user-attachments/assets/6294b35b-4bb6-44d7-9a4d-bc905b9bc02b)
 
-Cela signifie que le service SNMP n’est pas activé sur l’hyperviseur.
+### 4.3. Installation et configuration de SNMP sur l'hyperviseur
 
-### 3.7. Installation et configuration de SNMP
+Nous nous connectons à notre hyperviseur et nous installons SNMP en exécutant la commande suivante : 
 
-* Connectez-vous à l’hyperviseur et installez SNMPD avec la commande :
+```
+apt install snmpd
+```
 
 ![install_snmpd](https://github.com/user-attachments/assets/12a157a2-f2fb-4112-8ec9-92ff970648e9)
 
@@ -481,19 +496,20 @@ Ajoutez ou modifiez les deux lignes suivantes :
 
 ![restart_snmpd](https://github.com/user-attachments/assets/e0bc3778-846f-4be5-8bd0-56a78ffd2c35)
 
-### 3.8. Finalisation
+### 4.8. Finalisation
 Retournez sur la machine de monitoring, fournissez les informations nécessaires dans LibreNMS pour connecter l’hyperviseur, et ajoutez-le.
 
 ![add_device](https://github.com/user-attachments/assets/d162602d-c32b-4abe-9c91-edfb8b9fa465)
 
 
-### 3.9. Vérification et répétition
+### 4.9. Vérification et répétition
 Une fois l’hyperviseur correctement ajouté, répétez les mêmes étapes pour le second hyperviseur.
 
 ![resultat_dashboard](https://github.com/user-attachments/assets/07ade32a-cb8f-400f-a05b-a5c9e9654219)
 
-
 # Bibliographie
+
+Voici les différentes sources que nous avons utilisé pour nous documenter et pour réaliser ce Labo : 
 
 - https://docs.librenms.org/Installation/Install-LibreNMS/#enable-lnms-command-completion
 - https://wiki.esia-sa.com/snmp/snmp_proxmox
