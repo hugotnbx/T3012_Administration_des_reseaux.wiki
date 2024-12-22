@@ -13,16 +13,9 @@ Le principe de base d'SNMP dit que les systèmes de gestion de réseau sont bas�
 * MIB 
 * OID SNMP
 
-***
-
-
 ### Base de données d'informatique de gestion
 
 Une MIB décrit la manière dont les informations sont échangés dans le système SNMP. Chaque agent SNMP possède sa propre base de données qui contient les informations concernant l'appareil qui est monitoré. Elle sert de base de données partagées entre l'agent et le gestionnaire SNMP (manager).
-
-
-***
-
 
 
 ### OID SNMP
@@ -47,9 +40,6 @@ La version 3 d'SNMP est fournie avec une méthode d'authentification par user et
 * Vérifier l'origine des données pour s'assurer que la demande ou la réponse provient bien de la source attendue (Authentification)
 * Vérifier l'actualité des messages/la confidentialité des données pour protéger contre les MIM.
 
-
-
-***
 
 ### Le concept d'authentification 
 
