@@ -13,9 +13,16 @@ Le principe de base d'SNMP dit que les systèmes de gestion de réseau sont bas�
 * MIB 
 * OID SNMP
 
+***
+
+
 ### Base de données d'informatique de gestion
 
 Une MIB décrit la manière dont les informations sont échangés dans le système SNMP. Chaque agent SNMP possède sa propre base de données qui contient les informations concernant l'appareil qui est monitoré. Elle sert de base de données partagées entre l'agent et le gestionnaire SNMP (manager).
+
+
+***
+
 
 
 ### OID SNMP
@@ -31,6 +38,8 @@ On peut le voir comme une paire d'utilisateur/mot de passe qui nous permet de no
 Cependant cette méthode a été abandonnée depuis l'arrivée d'SNMPv3
 
 
+***
+
 ## SNMPv3
 
 La version 3 d'SNMP est fournie avec une méthode d'authentification par user et des protocoles de chiffrage. On dit qu'elle est plus sécurisée, selon IBM la version 3 d'SNMP permet aussi de : 
@@ -38,11 +47,18 @@ La version 3 d'SNMP est fournie avec une méthode d'authentification par user et
 * Vérifier l'origine des données pour s'assurer que la demande ou la réponse provient bien de la source attendue (Authentification)
 * Vérifier l'actualité des messages/la confidentialité des données pour protéger contre les MIM.
 
+
+
+***
+
 ### Le concept d'authentification 
 
 Depuis l'arrivée d'SNMP 3 on n'utilise plus les commmunity strings mais une méthode d'authentification par utilisateur. Dorénavant on vérifie l'agent/manager SNMP qui envoie une requête. Les managers et agents se partagent les utilisateurs et pour chaque utilisateur on a une clé définie.
 
 Lorsque un appareil utilisant SNMP3 envoie une message, cette clé créer un hash à partir du message envoyé et cet hash sera ajouté à la fin du message pour vérifier si le destinataire est bien l'appareil attendue. Si le destinataire arrive a recrée le même hash, alors le message est qualifié de valide venant d'une source(utilisateur) authentifiée.
+
+
+***
 
 
 
@@ -54,3 +70,6 @@ Lorsque un appareil utilisant SNMP3 envoie une message, cette clé créer un has
 [IBM](https://www.ibm.com/docs/fr/aix/7.3?topic=management-snmpv3)
 [solarwinds](https://www.solarwinds.com/assets/solarwinds/swresources/tech-tip/a_guide_to_understanding_snmp.pdf)
 [PAESSLER](https://www.paessler.com/it-explained/what-is-an-snmp-community-string)
+
+
+***
