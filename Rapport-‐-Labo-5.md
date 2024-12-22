@@ -142,9 +142,10 @@ Et nous remplaçons dans chaque fichier le fuseau horaire en remplaçant la lign
 ```
 date.timezone = "Europe/Brussels"
 ```
-_Il ne faut pas oublier d'enlever le ";" qui se trouve devant afin de décommenter la ligne._
 
 <img width="80%" alt="Capture_decran_2024-12-04_a_19 32 16" src="https://github.com/user-attachments/assets/7c079014-0579-4878-b63c-d73d0663460a">
+
+_Il ne faut pas oublier d'enlever le ";" qui se trouve devant afin de décommenter la ligne._
 
 ### 2.8. Configuration de MariaDB
 
