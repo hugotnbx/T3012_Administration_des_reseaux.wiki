@@ -110,7 +110,7 @@ su - librenms
 ./scripts/composer_wrapper.php install --no-dev
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 24 23" src="https://github.com/user-attachments/assets/94c37f0c-0103-4047-82b9-fc9e3294705c">
+<img width="40%" alt="Capture_decran_2024-12-04_a_19 24 23" src="https://github.com/user-attachments/assets/94c37f0c-0103-4047-82b9-fc9e3294705c">
 
 <img width="80%" alt="Capture_decran_2024-12-04_a_19 23 33" src="https://github.com/user-attachments/assets/e7262911-5291-41d3-9791-b79b1f0b0235">
 
@@ -300,9 +300,9 @@ cp /opt/librenms/snmpd.conf.example /etc/snmp/snmpd.conf
 nano /etc/snmp/snmpd.conf
 ```
 
-<img width="80%" alt="config_snmpd" src="https://github.com/user-attachments/assets/cdd31927-be9d-4446-b5c3-59631ffd163b"/>
-
 Dans ce fichier, nous allons modifier le "RANDOMSTRINGGOESHERE" et allons l'appeler "monitoring".
+
+<img width="80%" alt="config_snmpd" src="https://github.com/user-attachments/assets/cdd31927-be9d-4446-b5c3-59631ffd163b"/>
 
 Nous ajoutons ensuite le script nécessaire pour détecter la distribution du système d'exploitation en exécutant les commandes suivantes :
 
@@ -468,7 +468,7 @@ Nous avons ajouter une règle de firewall afin de laisser passer le trafic IPv4 
 
 <img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/83b845f8-d6ed-4afb-8063-493ec212d010">
 
-Une fois ces règles ajouter, nous réessayons d'ajouter l'hyperviseur.
+Une fois ces règles ajoutées, nous réessayons d'ajouter l'hyperviseur.
 
 Nous pouvons constater que nous rencontrons une nouvelle erreur qui est cette fois-ci liée à SNMP. Cette erreur signifie que SNMP n'est pas activé sur l'hyperviseur. 
 
