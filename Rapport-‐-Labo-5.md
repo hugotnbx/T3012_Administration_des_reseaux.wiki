@@ -183,6 +183,58 @@ Dans le fichier ouvert, apportez les modifications suivantes :
 
 <img width="1512" alt="Capture_decran_2024-12-04_a_19 57 52" src="https://github.com/user-attachments/assets/d324f82b-c6ba-43fb-9b4a-dbe156c537bb">
 
+### 0.12 Configuration du service Nginx pour LibreNMS
+
+Cette section décrit comment configurer une interface graphique pour faciliter l'utilisation de l'outil LibreNMS :
+
+Tout d'abord, il est nécessaire de créer un vhost pour LibreNMS dans le fichier suivant :
+
+```nano /etc/nginx/sites-enabled/librenms.vhost```
+
+Ajoutez-y les configurations suivantes : 
+
+```
+server {
+ listen      80;
+ server_name librenms.example.com;
+ root        /opt/librenms/html;
+ index       index.php;
+
+ charset utf-8;
+ gzip on;
+ gzip_types text/css application/javascript text/javascript application/x-javascript image/svg+xml text/plain text/xsd text/xsl text/xml image/x-icon;
+ location / {
+  try_files $uri $uri/ /index.php?$query_string;
+ }
+ location ~ [^/]\.php(/|$) {
+  fastcgi_pass unix:/run/php-fpm-librenms.sock;
+  fastcgi_split_path_info ^(.+\.php)(/.+)$;
+  include fastcgi.conf;
+ }
+ location ~ /\.(?!well-known).* {
+  deny all;
+ }
+}
+
+``` 
+
+Ensuite, supprimez la configuration par défaut de Nginx pour ne conserver que celle de LibreNMS : 
+
+<img width="1025" alt="rm_default_ls" src="https://github.com/user-attachments/assets/c1bfee1a-8517-4664-99c4-4f62a4e49024" />
+
+Enfin, démarrez les services Nginx et PHP-FPM :
+
+```
+systemctl reload nginx
+systemctl restart php8.2-fpm
+```
+<img width="1025" alt="start_nginx" src="https://github.com/user-attachments/assets/239a8b9b-7fc1-445d-8167-a359f77c88b8" />
+
+
+## 1. Configurations de LibreNMS
+
+
+
 
 ## 1. Ajout des serveur Windows dans le monitoring
 
