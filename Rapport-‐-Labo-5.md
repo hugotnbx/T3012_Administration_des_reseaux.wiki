@@ -41,7 +41,7 @@ apt update
 
 Il est possible de rencontrer l'erreur visible sur l'image ci-dessous lors de la mise à jour des packages.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/16e223dd-4113-4c47-acf5-c6f1e42538af">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/16e223dd-4113-4c47-acf5-c6f1e42538af">
 
 Si c'est le cas, nous allons modifier le fichier de sources d'APT afin d'ajouter les dépôts nécessaires. Pour ce faire, nous ouvrons le fichier "/etc/apt/sources.list" avec la commande : 
 
@@ -57,7 +57,7 @@ deb http://security.debian.org/debian-security bookworm-security main contrib no
 deb http://deb.debian.org/debian bookworm-updates main contrib non-free
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/3518b866-4c94-4d53-9d28-f6138749d739">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/3518b866-4c94-4d53-9d28-f6138749d739">
 
 Nous pouvons ensuite mettre à jour les packages actuels avec la commande `apt update`.
 
@@ -85,7 +85,7 @@ Nous allons ensuite cloner le dépôt Git de LibreNMS dans le répertoire "/opt"
 cd /opt
 git clone https://github.com/librenms/librenms.git
 ```
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/75a1a314-6a5e-4189-864d-93cb23078516">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/75a1a314-6a5e-4189-864d-93cb23078516">
 
 ### 2.5. Configuration des permissions
 
@@ -130,7 +130,7 @@ Et nous remplaçons dans chaque fichier le fuseau horaire en remplaçant la lign
 date.timezone = "Europe/Brussels"
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 32 16" src="https://github.com/user-attachments/assets/7c079014-0579-4878-b63c-d73d0663460a">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 32 16" src="https://github.com/user-attachments/assets/7c079014-0579-4878-b63c-d73d0663460a">
 
 _Il ne faut pas oublier d'enlever le ";" qui se trouve devant afin de décommenter la ligne._
 
@@ -151,7 +151,7 @@ innodb_file_per_table=1
 lower_case_table_names=0
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 40 50" src="https://github.com/user-attachments/assets/0bdf3cf5-6fa7-4d3f-a6e5-33a8a8e258b4">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 40 50" src="https://github.com/user-attachments/assets/0bdf3cf5-6fa7-4d3f-a6e5-33a8a8e258b4">
 
 Nous redémarrons ensuite MariaDB afin d'appliquer les changements en exécutant les commandes suivantes :
 
@@ -197,7 +197,7 @@ group = librenms
 listen = /run/php-fpm-librenms.sock
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 57 52" src="https://github.com/user-attachments/assets/d324f82b-c6ba-43fb-9b4a-dbe156c537bb">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 57 52" src="https://github.com/user-attachments/assets/d324f82b-c6ba-43fb-9b4a-dbe156c537bb">
 
 ### 2.10. Configuration de nginx
 
@@ -236,7 +236,7 @@ server {
 
 ``` 
 
-<img width="80%" alt="conf_nginx" src="https://github.com/user-attachments/assets/5b3e409a-b5bb-410f-87d7-c28d928bbf88" />
+<img width="100%" alt="conf_nginx" src="https://github.com/user-attachments/assets/5b3e409a-b5bb-410f-87d7-c28d928bbf88" />
 
 Ensuite, nous supprimons la configuration par défaut de nginx pour ne conserver que celle de LibreNMS : 
 
@@ -275,7 +275,7 @@ nano /etc/snmp/snmpd.conf
 
 Dans ce fichier, nous allons modifier le "RANDOMSTRINGGOESHERE" et allons l'appeler "monitoring".
 
-<img width="80%" alt="config_snmpd" src="https://github.com/user-attachments/assets/cdd31927-be9d-4446-b5c3-59631ffd163b"/>
+<img width="100%" alt="config_snmpd" src="https://github.com/user-attachments/assets/cdd31927-be9d-4446-b5c3-59631ffd163b"/>
 
 Nous ajoutons ensuite le script nécessaire pour détecter la distribution du système d'exploitation en exécutant les commandes suivantes :
 
@@ -342,7 +342,7 @@ Depuis un navigateur web sur notre machine virtuelle de monitoring, nous allons 
 
 Nous vérifions que nous avons tous les prérequis et cliquons sur le l'icône de base de données pour continuer.
 
-<img width="80%" alt="preinstal_librenms" src="https://github.com/user-attachments/assets/e1053b3d-9c11-457c-a43a-a95da6986666" />
+<img width="100%" alt="preinstal_librenms" src="https://github.com/user-attachments/assets/e1053b3d-9c11-457c-a43a-a95da6986666" />
 
 ### 3.3. Connexion à la base de données
 
@@ -353,21 +353,21 @@ Nous allons maintenant connecter LibreNMS à la base de données que nous avons 
 - **Password** : Notre mot de passe
 - **Database Name** : librenms
 
-<img width="80%" alt="databasecreéationLibreNMS" src="https://github.com/user-attachments/assets/b59495a5-dd88-43e7-8892-4d0f358b46d9" />
+<img width="100%" alt="databasecreéationLibreNMS" src="https://github.com/user-attachments/assets/b59495a5-dd88-43e7-8892-4d0f358b46d9" />
 
 Nous pouvons ensuite build la base de données.
 
-<img width="80%" alt="build_database" src="https://github.com/user-attachments/assets/45087b83-7a1c-4c46-a0d5-d6bceda3d53c" />
+<img width="100%" alt="build_database" src="https://github.com/user-attachments/assets/45087b83-7a1c-4c46-a0d5-d6bceda3d53c" />
 
 ### 3.4. Création de l'utilisateur administrateur
 
 Nous allons configurer l'utilisateur administrateur qui permettra de gérer LibreNMS. Nous devons entrer le nom de l'utilisateur admin, lui attribuer un mot de passe, et indiquer une adresse e-mail.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/be701d43-e455-4aa4-b12c-b0f04cbc56a9">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/be701d43-e455-4aa4-b12c-b0f04cbc56a9">
 
 Nous pouvons voir que notre utilisateur admin a correctement été créé.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/2e0dac87-b747-4d97-9340-d97afa5cd259">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/2e0dac87-b747-4d97-9340-d97afa5cd259">
 
 ### 3.5. Finalisation de l'installation
 
@@ -375,15 +375,15 @@ Une fois l'utilisateur admin créé, nous cliquons sur l'icône de validation.
 
 Nous gardons les paramètres de base et cliquons sur le bouton "Finish install".
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/66fa462d-18c0-4601-8478-21671dff8019">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/66fa462d-18c0-4601-8478-21671dff8019">
 
 Nous cliquons sur le bouton "Validate install" afin de terminer l'installation de LibreNMS.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/345d4f96-13b2-4694-a7e6-ae0cbfa1fe52">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/345d4f96-13b2-4694-a7e6-ae0cbfa1fe52">
 
 Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter nos nodes à monitorer.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/5593a850-a26b-4e3b-bd5b-4e2a8cf1b334">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/5593a850-a26b-4e3b-bd5b-4e2a8cf1b334">
 
 </details>
 
@@ -394,13 +394,13 @@ Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter
 
 Nous nous connectons à LibreNMS avec les identifiants de l'utilisateur administrateur que nous avons précédemment créé.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/95987f40-ca4f-43ec-838a-bae9c75f81f0">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/95987f40-ca4f-43ec-838a-bae9c75f81f0">
 
 ### 4.2. Ajout d'un node à monitorer
 
 Nous allons maintenant ajouter nos hyperviseurs "hyp-stu-241" et "hyp-stu-242" qui sont les nodes que nous voulons monitorer. Pour ce faire, nous cliquons sur "Devices", puis sur "Add Device".
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/219c3589-7e7f-4fb7-a353-9dc723f0e73d">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/219c3589-7e7f-4fb7-a353-9dc723f0e73d">
 
 Nous encodons les informations demandées concernant l'hyperviseur "hyp-stu-241" : 
 - **Hostname or IP** : 172.16.0.24
@@ -411,27 +411,27 @@ Les autres informations sont réglées comme cela par défaut.
 
 Nous appuyons ensuite sur le bouton "Add device" afin d'ajouter le node.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/72bb4ebe-5f2c-4c3e-8257-48decb31ff97">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/72bb4ebe-5f2c-4c3e-8257-48decb31ff97">
 
 Il est possible qu'un message d'erreur s'affiche indiquant que le serveur LibreNMS n'a pas pu réaliser un ping vers l'hyperviseur. Si c'est le cas, il faut vérifier que l'hyperviseur soit bien actif, et si il n'y a pas des règles de firewall qui pourrait bloquer les requêtes. 
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/0872d7de-31f2-4e70-a0ce-2f5ff6f80423">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/0872d7de-31f2-4e70-a0ce-2f5ff6f80423">
 
 Dans notre cas, c'est le firewall qui bloquait les requêtes. Nous avons donc été modifier les règles sur notre firewall pfSense.
 
 Nous avons ajouter des règles de NAT afin de rediriger le trafic ICMP et UDP pour le SNMP sur une adresse accessible à l'hyperviseur.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/8c01ca3f-2055-4c6c-89b6-059af006090f">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/8c01ca3f-2055-4c6c-89b6-059af006090f">
 
 Nous avons ajouter une règle de firewall afin de laisser passer le trafic IPv4 de notre serveur LibreNMS vers les hyperviseurs PROXMOX.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/83b845f8-d6ed-4afb-8063-493ec212d010">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/83b845f8-d6ed-4afb-8063-493ec212d010">
 
 Une fois ces règles ajoutées, nous réessayons d'ajouter l'hyperviseur.
 
 Nous pouvons constater que nous rencontrons une nouvelle erreur qui est cette fois-ci liée à SNMP. Cette erreur signifie que SNMP n'est pas activé sur l'hyperviseur. 
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/300fc4bd-be92-494b-8a94-bec0e1402824">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/300fc4bd-be92-494b-8a94-bec0e1402824">
 
 ### 4.3. Installation et configuration de SNMP sur l'hyperviseur
 
@@ -450,7 +450,7 @@ agentAddress udp:161
 rocommunity public default -V systemonly
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/188af689-3fe9-4309-89ef-fbcda39764be">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/188af689-3fe9-4309-89ef-fbcda39764be">
 
 Nous redémarrons ensuite le service SNMPD afin d'appliquer les changements :
 
@@ -462,13 +462,13 @@ Une fois SNMP installé sur l'hyperviseur, nous retournons sur la page d'ajout d
 
 Nous pouvons cette fois constater que l'hyperviseur a correctement été ajouté.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/96aededb-9129-4f9f-89a8-5165c5e56e0b">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/96aededb-9129-4f9f-89a8-5165c5e56e0b">
 
 Nous répétons ensuite les mêmes étapes pour ajouter notre deuxième hyperviseur "hyp-stu-242".
 
 Nous pouvons finalement voir tous les nodes ajoutés. Nous pouvons maintenant monitorer nos hyperviseurs.
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/07ade32a-cb8f-400f-a05b-a5c9e9654219">
+<img width="100%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/07ade32a-cb8f-400f-a05b-a5c9e9654219">
 
 </details>
 
@@ -540,7 +540,7 @@ L'objectif de cette trace est d'analyser et de comprendre les communications ent
 
 Afin de visualiser le trafic entre notre serveur de monitoring LibreNMS et nos 2 hyperviseurs "hyp-stu-241" et "hyp-stu-242", nous allons lancé la capture du trafic sur l'interface "ens18" de notre serveur LibreNMS qui est l'interface connectée à notre firewall pfSense.
 
-<img src="https://github.com/user-attachments/assets/e8e7139b-c88d-45d7-8af3-4a7b3d615af0" width="80%">
+<img src="https://github.com/user-attachments/assets/e8e7139b-c88d-45d7-8af3-4a7b3d615af0" width="100%">
 
 ### Contexte
 
@@ -553,7 +553,7 @@ Sur la trace Wireshark, nous allons avoir 3 adresses IPs qui vont principalement
 
 Le serveur LibreNMS va d'abord utiliser le protocole ICMP pour envoyer des pings aux hyperviseurs. L'utilisation d'ICMP permet de s'assurer que les hyperviseurs sont joignables avant de tenter toute communication SNMP. Une absence de réponse ICMP pourrait indiquer un problème réseau ou un hyperviseur hors ligne.
 
-<img src="https://github.com/user-attachments/assets/794c2a09-e030-4de0-97de-8839c2c6d9f3" width="80%">
+<img src="https://github.com/user-attachments/assets/794c2a09-e030-4de0-97de-8839c2c6d9f3" width="100%">
 
 ### Récupération des données de monitoring
 
@@ -566,8 +566,8 @@ Nous pouvons ici observer qu'il y a 3 types de requêtes/réponses :
 
 Le ou les numéros visibles tout à droite de chaque ligne correspondent chacun à un numéro d'OID.
 
-<img src="https://github.com/user-attachments/assets/987c8029-5b14-4ddd-ba59-a2f0b252df21" width="80%">
-<img src="https://github.com/user-attachments/assets/ffc88349-2112-41c2-add9-f7564dce09f5" width="80%">
+<img src="https://github.com/user-attachments/assets/987c8029-5b14-4ddd-ba59-a2f0b252df21" width="100%">
+<img src="https://github.com/user-attachments/assets/ffc88349-2112-41c2-add9-f7564dce09f5" width="100%">
 
 ### Exemple
 
@@ -580,7 +580,7 @@ Voici les sous-OIDs de l'OID de numéro "1.3.6.1.4.1.2021.11" :
 
 L'hyperviseur répond ensuite au serveur LibreNMS en lui renvoyant les données correspondantes à l'OID demandé. 
 
-<img src="https://github.com/user-attachments/assets/20e3f2fc-92c5-4d3f-9c24-c6cd3a6ea249" width="80%">
+<img src="https://github.com/user-attachments/assets/20e3f2fc-92c5-4d3f-9c24-c6cd3a6ea249" width="100%">
 
 </details>
 
