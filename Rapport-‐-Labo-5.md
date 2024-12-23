@@ -77,8 +77,6 @@ Nous allons maintenant créer un nouvel utilisateur qui sera dédié à LibreNMS
 useradd librenms -d /opt/librenms -M -r -s "$(which bash)"
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/6de65696-d221-4441-af94-59d9b6e26eca">
-
 ### 2.4. Téléchargement de LibreNMS 
 
 Nous allons ensuite cloner le dépôt Git de LibreNMS dans le répertoire "/opt" en exécutant les commandes suivantes :
@@ -99,7 +97,6 @@ chmod 771 /opt/librenms
 setfacl -d -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
 setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
 ```
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 21 18" src="https://github.com/user-attachments/assets/73a72516-9d09-4c3b-8d01-dbc7c2fac530">
 
 ### 2.6. Installation des dépendances PHP
 
@@ -109,11 +106,6 @@ Nous installons les dépendances PHP requises pour LibreNMS en exécutant les co
 su - librenms
 ./scripts/composer_wrapper.php install --no-dev
 ```
-
-<img width="40%" alt="Capture_decran_2024-12-04_a_19 24 23" src="https://github.com/user-attachments/assets/94c37f0c-0103-4047-82b9-fc9e3294705c">
-
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 23 33" src="https://github.com/user-attachments/assets/e7262911-5291-41d3-9791-b79b1f0b0235">
-
 
 ### 2.7. Configuration du fuseau horaire
 
@@ -125,17 +117,12 @@ Pour configurer le fuseau horaire du système, nous exécutons la commande suiva
 timedatectl set-timezone Europe/Brussels
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 37 08" src="https://github.com/user-attachments/assets/602fe312-6f75-415d-a3c3-4e06ca6a9623">
-
 Pour configurer le fuseau horaire dans les fichiers d'initialisation de PHP, nous allons éditer les fichiers "/etc/php/8.2/fpm/php.ini" et "/etc/php/8.2/cli/php.ini" en exécutant les commandes suivantes :
 
 ```
 nano /etc/php/8.2/fpm/php.ini
 nano /etc/php/8.2/cli/php.ini
 ```
-
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 33 43" src="https://github.com/user-attachments/assets/f843f5cc-20bc-48af-ad87-8f19e59a4f64">
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 34 54" src="https://github.com/user-attachments/assets/79c61b93-2854-4a00-b5c0-a171e1877b50">
 
 Et nous remplaçons dans chaque fichier le fuseau horaire en remplaçant la ligne "date.timezone" dans la section "[Date]" par celle-ci :
 
@@ -157,8 +144,6 @@ Nous allons modifier le fichier de configuration de MariaDB avec la commande sui
 nano /etc/mysql/mariadb.conf.d/50-server.cnf
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/65485658-86db-4174-bcf8-c974864a071a">
-
 Nous ajoutons les lignes suivantes dans la section "[mysqld]" afin de régler certaines options de MariaDB :
 
 ```
@@ -175,8 +160,6 @@ systemctl enable mariadb
 systemctl restart mariadb
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 41 17" src="https://github.com/user-attachments/assets/83557c3d-3704-4394-a8a2-53015641a2ec">
-
 Nous allons maintenant créer une base de données pour LibreNMS. Pour ce faire, nous nous connectons à MariaDB avec l'utilisateur root : 
 
 ```
@@ -192,10 +175,6 @@ GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 44 43" src="https://github.com/user-attachments/assets/43f64583-5b44-4d6f-b0a6-cfddf4c5450c">
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 44 52" src="https://github.com/user-attachments/assets/3ab9a059-a7aa-4bee-9c63-ce730a5d1839">
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 53 13" src="https://github.com/user-attachments/assets/a03361a3-1cca-4bab-8a07-50cdeefa0247">
-
 ### 2.9. Configuration de PHP-FPM
 
 Nous allons maintenant configurer PHP-FPM pour l'utilisateur et le groupe LibreNMS.
@@ -206,8 +185,6 @@ Nous allons faire une copie du fichier de base dans un nouveau fichier appelé "
 cp /etc/php/8.2/fpm/pool.d/www.conf /etc/php/8.2/fpm/pool.d/librenms.conf
 nano /etc/php/8.2/fpm/pool.d/librenms.conf
 ```
-
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 55 19" src="https://github.com/user-attachments/assets/79058dd0-39b7-49e5-99c3-ed928b3cc652">
 
 Nous allons modifié le fichier "librenms.conf" en apportant les modifications suivantes :
 
@@ -267,15 +244,12 @@ Ensuite, nous supprimons la configuration par défaut de nginx pour ne conserver
 rm /etc/nginx/sites-enabled/default
 ```
 
-<img width="80%" alt="rm_default_ls" src="https://github.com/user-attachments/assets/c1bfee1a-8517-4664-99c4-4f62a4e49024" />
-
 Et nous terminons en redémarrant nginx afin d'appliquer les changements réalisés : 
 
 ```
 systemctl reload nginx
 systemctl restart php8.2-fpm
 ```
-<img width="80%" alt="start_nginx" src="https://github.com/user-attachments/assets/239a8b9b-7fc1-445d-8167-a359f77c88b8" />
 
 ### 2.11. Activation de la tabulation pour les commandes lnms
 
@@ -287,8 +261,6 @@ Pour ce faire, nous exécutons les commandes suivantes :
 ln -s /opt/librenms/lnms /usr/bin/lnms
 cp /opt/librenms/misc/lnms-completion.bash /etc/bash_completion.d/
 ```
-
-<img width="80%" alt="Enable_lnms" src="https://github.com/user-attachments/assets/e8df18ad-8c30-41dc-8eed-08dd5be3744a"/>
 
 ### 2.12. Configuration de snmpd 
 
@@ -312,18 +284,12 @@ curl -o /usr/bin/distro https://raw.githubusercontent.com/librenms/librenms-agen
 chmod +x /usr/bin/distro
 ```
 
-<img width="80%" alt="curl_snmpd" src="https://github.com/user-attachments/assets/6bfc9654-5b48-4003-a718-03d120d8ccee" />
-
-<img width="80%" alt="chmod_snmpd" src="https://github.com/user-attachments/assets/cb1bf914-e0ed-4a81-826b-9a019bcf3956" />
-
 Et nous terminons en redémarrant snmpd afin d'appliquer les changements réalisés : 
 
 ```
 systemctl enable snmpd
 systemctl restart snmpd
 ```
-
-<img width="80%" alt="restart_snmpd" src="https://github.com/user-attachments/assets/c358170f-228f-4cfe-b8f3-49b8aaeb281c" />
 
 ### 2.13. Configuration d'un Cron job
 
@@ -335,8 +301,6 @@ Pour ce faire, nous allons copier le fichier de configuration pour le cron dans 
 cp /opt/librenms/dist/librenms.cron /etc/cron.d/librenms
 ```
 
-<img width="80%" alt="cron" src="https://github.com/user-attachments/assets/7d4bef8c-303f-4e8a-ba29-ab373206fb8f" />
-
 ### 2.14. Activation du Scheduler
 
 Nous allons activer le planificateur (Scheduler) qui est utilisé pour exécuter automatiquement les tâches régulières de LibreNMS, comme les mises à jour ou les vérifications de données.
@@ -347,16 +311,12 @@ Pour ce faire, nous allons copier les fichiers du service et du timer pour le Sc
 cp /opt/librenms/dist/librenms-scheduler.service /opt/librenms/dist/librenms-scheduler.timer /etc/systemd/system/
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/6f27a5b8-5e59-4b2e-9d13-ff17cc6c9498">
-
 Nous activons et démarrons ensuite le Scheduler : 
 
 ```
 systemctl enable librenms-scheduler.timer
 systemctl start librenms-scheduler.timer
 ```
-
-<img width="80%" alt="enable_restart_scheduler" src="https://github.com/user-attachments/assets/fbd64d43-4332-43a7-a4f7-c5443240f34e" />
 
 ### 2.15. Configuration du Logrotate
 
@@ -368,8 +328,6 @@ Nous allons copier le fichier de configuration pour logrotate :
 ```
 cp /opt/librenms/misc/librenms.logrotate /etc/logrotate.d/librenms
 ```
-
-<img width="80%" alt="lograte" src="https://github.com/user-attachments/assets/e38c9f60-3972-42cc-a31c-f83bc319f661" />
 
 </details>
 
@@ -483,8 +441,6 @@ Nous nous connectons à notre hyperviseur et nous installons SNMP en exécutant 
 apt install snmpd
 ```
 
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/12a157a2-f2fb-4112-8ec9-92ff970648e9">
-
 Nous allons ensuite configurer le fichier "/etc/snmp/snmpd.conf" afin d'ajouter les paramètres nécessaires, notamment l'accès SNMP depuis la machine de monitoring.
 
 Nous remplaçons les lignes concernant les propriétés "agentAdress" et "rocommunity" par les lignes suivantes : 
@@ -501,8 +457,6 @@ Nous redémarrons ensuite le service SNMPD afin d'appliquer les changements :
 ```
 systemctl restart snmpd
 ```
-
-<img width="80%" alt="Capture_decran_2024-12-04_a_19 18 38" src="https://github.com/user-attachments/assets/e0bc3778-846f-4be5-8bd0-56a78ffd2c35">
 
 Une fois SNMP installé sur l'hyperviseur, nous retournons sur la page d'ajout d'un node, rentrons les informations nécessaires et l'ajoutons en appuyant sur le bouton "Add device". 
 
