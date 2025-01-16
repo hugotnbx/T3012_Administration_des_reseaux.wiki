@@ -48,3 +48,15 @@ Url : [https://172.16.0.124](https://172.16.0.124)
 Informations de connexion : 
 
 ![Capture d'écran 2025-01-16 182324](https://github.com/user-attachments/assets/3f2bb4f2-e454-4b61-8a75-4ef226ca3860)
+
+# Connexion RDP
+
+Connexion RDP sur 193.190.65.82:33892 : 
+
+![Capture d'écran 2024-10-21 090502](https://github.com/user-attachments/assets/725d8c0f-48bc-4feb-8d77-adc1d2a72cb3)
+
+Informations de connexion : 
+- Identifiant : stu24
+- Mot de passe : Test1234
+
+![Capture d'écran 2024-10-21 104127](https://github.com/user-attachments/assets/a63634e8-ff46-4e1b-af9b-5ce315f55b84)
