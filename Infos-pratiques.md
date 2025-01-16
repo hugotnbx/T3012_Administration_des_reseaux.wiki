@@ -22,7 +22,7 @@
 
 # Hyperviseurs professeurs
 
-Url : [https://hyp-02.lssystem.be/#v1:0:=node%2Fhyp-02:4:::::::](https://hyp-02.lssystem.be/#v1:0:=node%2Fhyp-02:4:::::::)
+Url : [https://hyp-02.lssystem.be/](https://hyp-02.lssystem.be/)
 
 Informations de connexion : 
 
