@@ -471,10 +471,11 @@ Nous pouvons maintenant observer que seul le groupe "etudiants" et donc ses util
 Le "Flexible Single Master Operation" est un modèle d'Active Directory qui permet de créer des rôles permettant de garantir que le domaine puisse assurer sa fonction première (l'authentification et les autorisations accordés aux utilisateurs) sans interruption. 
 
 Différents rôles peuvent être configurés : 
-- RID Master
-- PDC Emulator
-- Domain Naming Master
-- Infrastructure Master
+- Maitre d'attribution des noms de domaine
+- Contrôleur de schéma
+- Maitre RID
+- Maitre d'infrastructure
+- Emulateur PDC 
 
 ### 8.2. Qu’est-ce qu’une GPO ? A quoi ça sert ?
 
@@ -490,5 +491,5 @@ Une GPO permet d'attribuer certains rôles (NTP, connexion RDP) ou de configurer
 
 Il existe 3 scopes pour un Security Group : 
 - Domain local : groupe utilisable seulement dans le domaine dans lequel il a été créé
-- Global : groupe utilisable seulement dans l'Active Directory dans lequel il a été créé
+- Global : groupe utilisable dans le domaine dans lequel il a été créé et dans les domaines approuvés par le domaine de base.
 - Universal : groupe utilisable dans tout le forest de l'Active Directory
