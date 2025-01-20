@@ -81,12 +81,12 @@ Alloue un identificateur relatif à l’intérieur d’un domaine (pour un utili
 L’association de ce RID avec l’identificateur du domaine forme le SID (l’identificateur de sécurité). Le maître RID gère aussi le déplacement d’un objet d’un domaine à un autre, à l’intérieur de la forêt.
 
 # Maitre d’infrastructure
-– Gère les références objets au sein d’un domaine
-– Il est unique au sein d’un domaine
+- Gère les références objets au sein d’un domaine
+- Il est unique au sein d’un domaine
 
 # Emulateur PDC (Primary Domain Controller)
-– Modification des stratégies de groupe du domaine (éviter les conflits et les écrasements)
-– Synchroniser les horloges sur tous les contrôleurs de domaine (heure et date)
-– Gérer le verrouillage des comptes
-– Changer les mots de passe
-– Assure la compatibilité avec les contrôleurs de domaine Windows NT
+- Modification des stratégies de groupe du domaine (éviter les conflits et les écrasements)
+- Synchroniser les horloges sur tous les contrôleurs de domaine (heure et date)
+- Gérer le verrouillage des comptes
+- Changer les mots de passe
+- Assure la compatibilité avec les contrôleurs de domaine Windows NT
