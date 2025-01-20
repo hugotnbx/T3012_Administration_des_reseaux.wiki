@@ -94,3 +94,19 @@ Si il tombe, la gestion des objets déjà crée est possible mais ce n'est pas p
 - Assure la compatibilité avec les contrôleurs de domaine Windows NT
 
 Si il tombe, plus de synchronisation des horloges, impossible de modifier les GPO.
+
+# Jumbo frames (MTU > 1500) :
+Moins de paquets sont envoyés ce qui permet de réduire la charge des équipements réseau puisqu’ils ont moins de paquets à traiter. 
+Les données sont traitées plus rapidement car il y a moins de paquets à traiter.
+
+Permet également de réduire la charge du CPU car celui-ci est moins utilisé.
+Tous les équipements réseau ne supportent pas les Jumbo frames.
+Nécessite une configuration cohérente, tous les équipements réseau impliqués doivent avoir la même configuration pour les Jumbo frames.
+
+# Migration d’une VM d’un hôte d’un cluster vers un autre hôte :
+Contraintes :
+Les processeurs des hôtes doivent être compatibles.
+Les 2 hôtes doivent avoir accès au même espace de stockage partagée pour que la VM puisse retrouver ses disques virtuels.
+Les réseaux virtuels doivent être configurés de manière identique sur les 2 hôtes pour que la VM puisse continuer à communiquer avec les autres ressources.
+L’hôte cible doit disposer des ressources nécessaires pour accueillir la VM.
+
