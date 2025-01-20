@@ -60,3 +60,18 @@ Informations de connexion :
 - Mot de passe : Test1234
 
 ![Capture d'écran 2024-10-21 104127](https://github.com/user-attachments/assets/a63634e8-ff46-4e1b-af9b-5ce315f55b84)
+
+
+
+
+
+# Espace ISCSI
+
+Datacenter > Storage > Add > ISCSI
+
+Portal  > all 10.250.hypid.1
+Nodes > all
+Target > num groupe
+
+LVM et ZFS par bloc mieux pour VM
+Directory par fichier mieux pour les données
