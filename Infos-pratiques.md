@@ -80,6 +80,8 @@ Directory par fichier mieux pour les données
 Alloue un identificateur relatif à l’intérieur d’un domaine (pour un utilisateur, un groupe ou tout autre objet géré par Active Directory).
 L’association de ce RID avec l’identificateur du domaine forme le SID (l’identificateur de sécurité). Le maître RID gère aussi le déplacement d’un objet d’un domaine à un autre, à l’intérieur de la forêt.
 
+Si il tombe, la gestion des objets déjà crée est possible mais ce n'est pas possible d'en créer de nouveaux.
+
 # Maitre d’infrastructure
 - Gère les références objets au sein d’un domaine
 - Il est unique au sein d’un domaine
@@ -90,3 +92,5 @@ L’association de ce RID avec l’identificateur du domaine forme le SID (l’i
 - Gérer le verrouillage des comptes
 - Changer les mots de passe
 - Assure la compatibilité avec les contrôleurs de domaine Windows NT
+
+Si il tombe, plus de synchronisation des horloges, impossible de modifier les GPO.
